@@ -1,6 +1,6 @@
 # B33 大标记区域的带符号余项
 
-[English summary](#english-summary) · [官方题面](https://www.goldbach.tech/?lemma=L-goldbach-b33-large-marker-signed-residual) · [正式状态](https://www.goldbach.tech/api/v1/tasks/L-goldbach-b33-large-marker-signed-residual) · [讨论与复核](https://github.com/SongHongzhang/goldbach-b33-large-marker-signed-residual/issues)
+[证明计划与修订记录](notes/proof-plan.md) · [English summary](#english-summary) · [官方题面](https://www.goldbach.tech/?lemma=L-goldbach-b33-large-marker-signed-residual) · [正式状态](https://www.goldbach.tech/api/v1/tasks/L-goldbach-b33-large-marker-signed-residual) · [讨论与复核](https://github.com/SongHongzhang/goldbach-b33-large-marker-signed-residual/issues)
 
 **2026-12-14 开题，完整命题未证。** 这里记录二元哥德巴赫问题中一个特定的双线性估计。我们把纸面推导、数值检验、Lean 已核验结论和官方裁决分开标明。
 
@@ -32,6 +32,8 @@ w(a,b)w(a',b')I_n(ab+a'b'-n).
 [上层问题](https://www.goldbach.tech/?lemma=L-goldbach-frontier-type2-b3-b3-parity)需要合并两个区域。困难在于控制负贡献，同时要保留截断莫比乌斯和里的符号。只在偶数上取平均，无法得到这里要求的逐点下界。
 
 ## 研究日志
+
+- [第 81 轮 · 在标记一侧消去密度](notes/081-marker-slice.md)　固定最小长因子，再合计同侧的另一个因子，四自由整数计数可直接加上 $S>0.820305$。
 
 - [第 80 轮 · 四个自由整数的下端](notes/080-free-lengths.md)　在 $n^{0.507} < q < p\le n^{0.51}$ 中，每侧只留下四个自由整数与两个短系数。给出任意除数下端破坏密度消去的例子。
 
