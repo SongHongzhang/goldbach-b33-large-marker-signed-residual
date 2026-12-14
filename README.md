@@ -33,6 +33,8 @@ w(a,b)w(a',b')I_n(ab+a'b'-n).
 
 ## 研究日志
 
+- [第 30 轮 · 两个短商的等价下界](notes/030-short-cofactor.md)　纸面上把余项写成 $a,b\le B$ 的带权素数对之和减 $n\mathfrak S(n)$，误差为 $o(n)$。
+
 - [第 29 轮 · 平方根边界的窄段](notes/029-narrow-band.md)　用商权的稀疏性与二阶矩，消去 $X/\log^K n$ 到 $X$ 的标记对整个高标记区间的相关。
 
 - [第 28 轮 · 最小素因子配对](notes/028-prime-boundary.md)　整块交叉项的一侧只留非负权。原素数标记不变，商最多有三个素因子。
