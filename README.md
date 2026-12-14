@@ -33,6 +33,8 @@ w(a,b)w(a',b')I_n(ab+a'b'-n).
 
 ## 研究日志
 
+- [第 1 轮 · 哪些平方项相消](notes/001-signed-overlap.md)　Lean 核验了共享端点的恒等式。39,600 行算术样本同时检验了行内与行间的抵消。
+
 - [开题笔记 · 共享坐标的平方展开](notes/000-collision-budget.md)　纸面推导。比较两种误差上界，给出一个显示估计极限的例子。仍需估计真实算术行之间的抵消。
 
 ## English summary
