@@ -1,6 +1,6 @@
 # B33 大标记区域的带符号余项
 
-[证明计划与修订记录](notes/proof-plan.md) · [English summary](#english-summary) · [官方题面](https://www.goldbach.tech/?lemma=L-goldbach-b33-large-marker-signed-residual) · [正式状态](https://www.goldbach.tech/api/v1/tasks/L-goldbach-b33-large-marker-signed-residual) · [讨论与复核](https://github.com/SongHongzhang/goldbach-b33-large-marker-signed-residual/issues)
+[证明路线图与计划书](plans/proof-plan.md) · [English summary](#english-summary) · [官方题面](https://www.goldbach.tech/?lemma=L-goldbach-b33-large-marker-signed-residual) · [正式状态](https://www.goldbach.tech/api/v1/tasks/L-goldbach-b33-large-marker-signed-residual) · [讨论与复核](https://github.com/SongHongzhang/goldbach-b33-large-marker-signed-residual/issues)
 
 **2026-12-14 开题，完整命题未证。** 这里记录二元哥德巴赫问题中一个特定的双线性估计。我们把纸面推导、数值检验、Lean 已核验结论和官方裁决分开标明。
 
