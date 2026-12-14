@@ -33,6 +33,8 @@ w(a,b)w(a',b')I_n(ab+a'b'-n).
 
 ## 研究日志
 
+- [第 38 轮 · 两侧都只留平方根以上的分母](notes/038-concentrated.md)　结合窄标记段估计，两侧可同时限制到 $v>U/Y$、 $pv>\sqrt n Y$，其中 $Y=\exp(L^\delta)$。
+
 - [第 37 轮 · 双侧投影与中心化](notes/037-bilateral-projection.md)　可在两侧分别调节小分母的权，逐整数只损失任意次对数小量。包含 $p$ 不整除频率时的负权。
 
 - [第 36 轮 · 按倍数反演匹配共振](notes/036-multiple-projection.md)　对整个右标记区间，左标记不超过 $(2N)^\rho$ 时全圆相关的例外指数为 $2\rho-7/8$。在 $\rho=0.455$ 处降到 $0.035$。
