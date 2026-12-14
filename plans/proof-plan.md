@@ -29,6 +29,8 @@ flowchart TD
     M --> R
     M --> W["移位或其平方有适当约数<br/>消去对应范围内所有缺口项"]
     W --> R
+    M --> LQ["差值的周期权谱估计<br/>换尖点后按分母合并倒数相位"]
+    LQ --> LZ["检验短差值和两个公因子<br/>能否去掉移位约数条件"]
     M -->|其余缺口项| N["有短缺口因子时换出自由整数<br/>两侧各有一短一长的自由整数配对可消去"]
     N --> O["从两个长除数中再取自由整数<br/>联合截断后消去密度"]
     O --> I["含缺口的带符号计数<br/>全部短因子总指数小于 0.00470"]
@@ -42,13 +44,13 @@ flowchart TD
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,P,Q,R,M,N,O,W paper
-    class E,F,G,K,J,V,I pending
+    class B,C,D,P,Q,R,M,N,O,W,LQ paper
+    class E,F,G,K,J,V,I,LZ pending
     class X1,X2,X3,X4,X5,X6,X7,X8 excluded
-    linkStyle 0,3,4,7,11,27,28,29 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
+    linkStyle 0,3,4,7,11,29,30,31 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
 
-**平方根以上的剩余计数。** $H_2$ 和 $H_3$ 在 $\alpha+\rho\le1.0468$ 时归入[四素因子计数](../notes/086-asymmetric-markers.md)。向上到 $1.05$，用[粗数换权](../notes/087-rough-markers.md)后，除同样的四素因子外，还可能有素因子的指数落入两个短缺口。在这些组合中[换出自由整数](../notes/088-gap-factors.md)后，两侧各有一个短缺口位置和一个长位置的配对可消去。再[分解两个长除数](../notes/089-joint-prefixes.md)，所有短因子的总乘积小于 $n^{0.00470}$。若 $n$ 或 $n^2$ 有适当约数，[移位分解](../notes/090-shift-absorption.md)可在相应范围直接消去全部缺口项。对不满足约数条件的整数，下一步保留差值指标的同余约束再作谱估计。三个区域仍保留共同移位，只需要合计下界。
+**平方根以上的剩余计数。** $H_2$ 和 $H_3$ 在 $\alpha+\rho\le1.0468$ 时归入[四素因子计数](../notes/086-asymmetric-markers.md)。向上到 $1.05$，用[粗数换权](../notes/087-rough-markers.md)后，除同样的四素因子外，还可能有素因子的指数落入两个短缺口。在这些组合中[换出自由整数](../notes/088-gap-factors.md)后，两侧各有一个短缺口位置和一个长位置的配对可消去。再[分解两个长除数](../notes/089-joint-prefixes.md)，所有短因子的总乘积小于 $n^{0.00470}$。若 $n$ 或 $n^2$ 有适当约数，[移位分解](../notes/090-shift-absorption.md)可在相应范围直接消去全部缺口项。对不满足约数条件的整数，已得到独立的[周期权谱估计](../notes/091-twist-energy.md)。下一步检验实际差值权和长度范围。三个区域仍保留共同移位，只需要合计下界。
 
 ### 图中各条路线为什么被排除
 
@@ -156,3 +158,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-15 · 第 90 轮 · 由移位本身缩短谱指标
 
 [差值系数补零与平方指标分解](../notes/090-shift-absorption.md)利用了移位的约数。若 $n$ 有指数在 $[0.027,0.073]$ 的约数，四素因子归约扩至 $\alpha+\rho\le1.05$。若 $n^2$ 有指数在 $[1.047,1.063]$ 的约数，归约扩至 $1.049$。原自由整数归约仍适用于其余情形。下一步对差值的同余条件作有限傅里叶展开，检验变换后能否同时保持二范数和较短的指标范围。
+
+### 2026-12-15 · 第 91 轮 · 保留第二端的周期结构
+
+此前把差值只当作带重数的序列，改进依赖于移位有适当约数。[按分母合并倒数相位](../notes/091-twist-energy.md)将第二端的主要长度损失从 $\sqrt{MN/F}$ 改为 $\sqrt{MD/N}$，另付 $D^{0.11}$。这里 $D$ 是周期，要求水平平方自由且为周期的倍数。下一步检查缺口项和四素因子配对的实际权能否用这一估计。
