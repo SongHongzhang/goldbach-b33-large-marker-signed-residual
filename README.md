@@ -33,6 +33,8 @@ w(a,b)w(a',b')I_n(ab+a'b'-n).
 
 ## 研究日志
 
+- [第 62 轮 · 小差值与短段的衔接](notes/062-close-frequencies.md)　纸面逐行消去 $q\le n^{0.494}$、 $pq\le n^{1.00005}$。短变量估计在 $q\le\sqrt n$ 时覆盖任意固定小正幂到 $n^{0.065}$。
+
 - [第 61 轮 · 在谱平均中保留大移位](notes/061-spectral-average.md)　以短端四次矩配合固定指标的谱二次矩。水平 $F\asymp\sqrt z$、 $(F,z)=1$ 且 $M^2,N\le F$ 时，移位部分的平方损失降至 $z^{7/64}$。
 
 - [第 60 轮 · 交换两侧的平均项](notes/060-swap-means.md)　在第 59 轮的范围内，只须考虑 $ak\le(pq/n)^2n^{2\varepsilon}$。这同时限制了两个余因子以及 $pd$ 与 $qj$ 的比值。
