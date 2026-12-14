@@ -1,0 +1,8 @@
+*.olean
+*.ilean
+*.log
+*.env
+.env
+.lake/
+__pycache__/
+node_modules/

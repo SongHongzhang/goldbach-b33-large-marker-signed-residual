@@ -1,0 +1,40 @@
+# B33 大标记区域的带符号余项
+
+[English summary](#english-summary) · [官方题面](https://www.goldbach.tech/?lemma=L-goldbach-b33-large-marker-signed-residual) · [正式状态](https://www.goldbach.tech/api/v1/tasks/L-goldbach-b33-large-marker-signed-residual) · [讨论与复核](https://github.com/SongHongzhang/goldbach-b33-large-marker-signed-residual/issues)
+
+**2026-12-14 开题，完整命题未证。** 这里记录二元哥德巴赫问题中一个特定的双线性估计。我们把纸面推导、数值检验、Lean 已核验结论和官方裁决分开标明。
+
+## 目标
+
+给定充分大的偶数 $n$，设 $U=\lfloor n^{1/16}\rfloor$， $B_2=\lfloor n^{1/3}\rfloor$， $B_3=\lfloor n^{2/3}\rfloor$。在正整数对 $B_2 < a \le B_3$， $b>U$， $ab\le n$ 上定义
+
+```math
+w(a,b)=-\Lambda(b)\sum_{\substack{d\mid a\\ d\le U}}\mu(d).
+```
+
+这里 $\mu$ 是莫比乌斯函数， $\Lambda$ 是冯·曼戈尔特函数，后者在素数幂上也有贡献。令 $H=256 B_2\lfloor\log_2(n+2)\rfloor^2$，从单位区间中去掉下列宽弧的并集，再计算傅里叶积分。
+
+```math
+W_n=\bigcup_{\substack{1\le q\le B_2,\ 0\le c\le q\\ (c,q)=1}}
+\left\{t\in\mathbb R:\left|t-\frac cq\right|\le\frac H{qn}\right\},
+\qquad
+I_n(h)=\int_{[0,1]\setminus W_n}e^{2\pi i h t}\,dt .
+```
+
+取两组上述整数对，星号表示同时满足 $\min(b,b')>n^{7/16}$ 和 $\max(b,b')>n^{59/128}$。这是[小标记区域](https://www.goldbach.tech/api/v1/tasks/L-goldbach-b33-small-marker-signed-residual)的严格补集。要证对每个 $\varepsilon>0$，所有充分大的偶数 $n$ 都满足
+
+```math
+\Re F(n)\ge -\varepsilon n,\qquad
+F(n)=\sum_{(a,b),(a',b')}^{*}
+w(a,b)w(a',b')I_n(ab+a'b'-n).
+```
+
+[上层问题](https://www.goldbach.tech/?lemma=L-goldbach-frontier-type2-b3-b3-parity)需要合并两个区域。困难在于控制负贡献，同时要保留截断莫比乌斯和里的符号。只在偶数上取平均，无法得到这里要求的逐点下界。
+
+## 研究日志
+
+- [开题笔记 · 共享坐标的平方展开](notes/000-collision-budget.md)　纸面推导。比较两种误差上界，给出一个显示估计极限的例子。仍需估计真实算术行之间的抵消。
+
+## English summary
+
+This project tracks the large-marker part of the B33 signed residual in the binary Goldbach problem. The target is a one-sided lower bound for every sufficiently large even integer. The opening note isolates the cost of repeated indices in an auxiliary square expansion. The full estimate remains open here. Independent checks, counterexamples and alternative approaches are welcome.
