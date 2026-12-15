@@ -68,6 +68,11 @@ flowchart TD
     MM --> LF["α − ρ ≥ 0.00005 时换商只带对侧除数<br/>大侧短端提高至 0.18745"]
     LF --> RH["两侧粗合数按大素因子对数加权<br/>扩大短端后大侧仅留一或两枚"]
     RH --> DR
+    LF --> YS["α − ρ ≥ 0.06255 时只取短因子<br/>大侧短端提高至 0.24995"]
+    YS --> S0["四素数项<br/>D ＜ 0.0231，I ＞ 0.0394"]
+    YS --> S1["修正只余四类余因子<br/>D，I 都大于 0.05255"]
+    S0 --> DR
+    S1 --> DR
     MM --> JD["短因子与同侧除数联合赋权<br/>双侧改权后扣一次乘积密度"]
     JD -.-> X16["⑯ 联合权直接用原短端<br/>同组限制使两个窗口都无法命中"]
     JD -.-> X17["⑰ 同时消去负部和补偿密度<br/>四种标记的交错差保留原权"]
@@ -96,17 +101,17 @@ flowchart TD
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1 paper
     class H,F,G,K,J,V,U,OG,AG,DR pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17 excluded
-    linkStyle 0,3,4,7,11,40,46,54,61,62,66,68,72,73,74,77,84 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
+    linkStyle 0,3,4,7,11,40,46,54,66,67,71,73,77,78,79,82,89 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
 
 **小标记不超过平方根。** [跨两侧合选子积](../notes/099-joint-short.md)结合[逐模三变量比较](../notes/101-staged-markers.md)和[三变量的实际长度](../notes/102-box-lengths.md)，在 $\alpha+\rho\le S$ 时给出任意次对数节省，任意固定 $S < 197/176$。缩短左除数后，未命中任何合格子积的小标记只有一个长自由因子。余下高乘积情形要检查两次完成中短因子的合计长度。
 
 **平方根以上的剩余计数。** 在两个标记都超过平方根时，[提出内组的最大平方约数](../notes/093-square-windows.md)后，[一同变换正负差值](../notes/097-signed-transform.md)可用于标记展开的中间步骤。任取固定有理数 $0 < \delta\le0.00005$，在 $\alpha+\rho\le17/16-2\delta$ 内可[归约到四枚素因子](../notes/098-quarter-window.md)，最小指数 $u>1/4-\delta/2$。保留 $S,T$ 两条限制，另要求两模数的指数差 $v < \delta+2(u-1/4)+2(u-1/4)_+$。平衡边界和更高乘积仍待估计。三个区域保留共同移位，只需合计下界。
 
-**完整除数的另一种归约。** 在 $\rho>0.507,\ \alpha+\rho\le1.0855$ 时，[同时展开两种标记权的差](../notes/115-wide-correction.md)，保留完整的 $\mu(d)\mu(j)$。所得四素数项不裁剪，修正要求 $\min(\xi,i)>0.0394+\tau$。可再[消去标记短因子](../notes/117-rough-positions.md)，此时各位置的最小素因子超过 $n^{0.0392}$。合并分划后，[按同类有序素数求和](../notes/119-type-bounds.md)的系数绝对值至多为一。还可[分两次检查内组](../notes/120-wide-divisors.md)，在除数中保留一枚大素数和一个无权整数。另一选择是先在原始宽区间修正中[交换最长自由整数与商](../notes/122-wide-swap.md)。这要求在分划前处理，不能直接在带素因子限制的变量上使用。再[重算保留的分划](../notes/123-separated-weight.md)，得到两个单侧权的乘积，完整除数不再受联合窗口限制。[配对除数](../notes/124-divisor-pair.md)还允许去掉最小素因子限制。也可[逐个处理短系数混合项](../notes/125-mixed-marker.md)，每侧减去任意支在 $n^{0.12495}$ 内的约数级系数与无权整数的卷积，再研究两个差权的合计。[换商前后的窗口相接](../notes/127-joint-density.md)后，短因子到 $n^{0.06655}$ 时可与完整除数联合赋权。双侧改权须从差权合计里扣掉改权密度。另一选择是[利用标记指数差换商](../notes/129-longer-short-factor.md)，在 $\alpha-\rho\ge0.00005$ 时把大侧短端扩大到 $0.18745$，两侧改用带大素因子的非负粗合数权。
+**完整除数的另一种归约。** 在 $\rho>0.507,\ \alpha+\rho\le1.0855$ 时，[同时展开两种标记权的差](../notes/115-wide-correction.md)，保留完整的 $\mu(d)\mu(j)$。所得四素数项不裁剪，修正要求 $\min(\xi,i)>0.0394+\tau$。可再[消去标记短因子](../notes/117-rough-positions.md)，此时各位置的最小素因子超过 $n^{0.0392}$。合并分划后，[按同类有序素数求和](../notes/119-type-bounds.md)的系数绝对值至多为一。还可[分两次检查内组](../notes/120-wide-divisors.md)，在除数中保留一枚大素数和一个无权整数。另一选择是先在原始宽区间修正中[交换最长自由整数与商](../notes/122-wide-swap.md)。这要求在分划前处理，不能直接在带素因子限制的变量上使用。再[重算保留的分划](../notes/123-separated-weight.md)，得到两个单侧权的乘积，完整除数不再受联合窗口限制。[配对除数](../notes/124-divisor-pair.md)还允许去掉最小素因子限制。也可[逐个处理短系数混合项](../notes/125-mixed-marker.md)，每侧减去任意支在 $n^{0.12495}$ 内的约数级系数与无权整数的卷积，再研究两个差权的合计。[换商前后的窗口相接](../notes/127-joint-density.md)后，短因子到 $n^{0.06655}$ 时可与完整除数联合赋权。双侧改权须从差权合计里扣掉改权密度。另一选择是[利用标记指数差换商](../notes/129-longer-short-factor.md)，在 $\alpha-\rho\ge0.00005$ 时把大侧短端扩大到 $0.18745$，两侧改用带大素因子的非负粗合数权。当 $\alpha-\rho\ge0.06255$ 时，[大侧短端再增十六分之一](../notes/130-second-gap.md)。按完整除数指数 $D=\log_n d,\ I=\log_n j$ 分成两项，各自的区间端点都与标记分解无关。
 
 **全和的另一条路线。** 在删去低标记整条带之后，可以直接使用[奇特征投影](../notes/094-odd-projection.md)。高导子奇特征能量的上界与三块合计下界各自足够。结合一般导子的 Weyl 界与[大值集上的混合矩](../notes/100-conductor-moments.md)，已经可以删去导子不超过 $n^c$ 的部分，其中 $0 < c < 13/16$ 固定。若另加 Dirichlet GRH，门槛可推到 $n^{1-o(1)}$。两种情况下仍缺少与对角量系数一相匹配的上界。也可[加入偶特征并估计主特征](../notes/095-frequency-layers.md)，在模 $n$ 的傅里叶展开中同时去掉约化分母不超过相应门槛的频率，余项是复平方的带符号和。
 
@@ -342,3 +347,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 129 轮 · 用指数差填上大侧的第一处缺口
 
 [新的换商选择](../notes/129-longer-short-factor.md)把大侧的短因子与对侧除数放入内组。用最小素因子展开并在首次越界处停止，原标记可换成合数中越过短端的素因子对数和。四枚中等素数或八枚小素数构成的大标记可以消掉。下一步检验能否再越过第二处缺口，同时保留两侧完整除数。
+
+### 2026-12-16 · 第 130 轮 · 第二处缺口和四类余因子
+
+[只取大标记的短因子作内组](../notes/130-second-gap.md)，再按除数大小选择不同的粗数权。四素数项与修正的左除数区间已分离，后者的小标记必有一枚大素数，余因子的四类系数为一、负一、一、负二。下一步合并同长的素数和两素数乘积，检查哪一段能在保留相反符号时直接估计。
