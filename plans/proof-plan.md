@@ -139,10 +139,12 @@ flowchart TD
     OSX --> CRX
     TWX --> DUX["两种左列都可选出互素位置<br/>实际修正项的整数对角可消去"]
     DUX --> CRX
+    OSX --> DTX["右列先减小模密度<br/>有理数平移交叉平方和由闭路矩控制"]
+    DTX --> CRX
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
@@ -478,3 +480,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 152 轮 · 在实际修正项上消去整数对角
 
 [左侧每个位置用更小的素数段](../notes/152-unit-diagonal.md)，五枚以内的尾素数乘积仍严格大于右模数。把商移到外层后，至少一个互素位置能在每个区间内抵消。该选择保持原反射计数的精度，两种左列均适用。下一步分开处理整数相等与模意义下的反射，后者仍缺高导子估计。
+
+### 2026-12-16 · 第 153 轮 · 同时限制一族高导子交叉项
+
+[乘法平移的闭路矩](../notes/153-dilation-trace.md)允许左侧保留实际的长模数。先对右列减去小模周期项，合计非零移位后，只需控制整数比例相等的矩阵。超过给定对数阈值的平移至多有对数幂个，指定的反射仍可能例外。下一步把左侧一个小因子移到反射中，在短输入窗重新计算两份右列的内积。
