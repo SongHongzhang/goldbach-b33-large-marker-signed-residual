@@ -158,15 +158,16 @@ flowchart TD
     DLX --> ESX["公共素数按局部系数分配<br/>成对频率给出两个模逆正弦和"]
     ESX --> SSN["左取单素数，缩小两模数和频率<br/>只留接近或超过右内组长度的频率"]
     SSN --> TSN["两短部都入内组，频率只与短部互素<br/>相对上端由外组乘积确定"]
-    TSN --> DR
+    TSN --> SWN["光滑切段后改用长内组<br/>频率指数至少 13/64 减任意固定小量"]
+    SWN --> DR
     SHX -.-> X21["㉑ 逐项换列后只用长模计数非负<br/>短模基准远超线性尺度"]
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21 excluded
-    linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,151 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
+    linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,152 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
 
 **小标记不超过平方根。** [跨两侧合选子积](../notes/099-joint-short.md)结合[逐模三变量比较](../notes/101-staged-markers.md)和[三变量的实际长度](../notes/102-box-lengths.md)，在 $\alpha+\rho\le S$ 时给出任意次对数节省，任意固定 $S < 197/176$。缩短左除数后，未命中任何合格子积的小标记只有一个长自由因子。余下高乘积情形要检查两次完成中短因子的合计长度。
@@ -581,3 +582,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 174 轮 · 频率只需与两侧短因子互素
 
 [本轮推导](../notes/174-tail-groups.md)把两个短部同时放入内组。若频率带走内组大素数，可补入一枚外组素数，故高频只需与短部互素。以频率除以内组乘积后，下端为任意小负幂，上端由外组乘积除以 n 再乘对数幂给出。下一步用更长的内组和正负差值合并估计检验剩余区间。
+
+### 2026-12-16 · 第 175 轮 · 用两种内组限制剩余频率的长度
+
+[本轮推导](../notes/175-smooth-window.md)把两种内组用于同一个光滑频率段。长组不含短部，缩模后的模数差仍使合乘大筛第二项较小。留下的段同时满足碰撞及周期权两条限制。下一步检查新下端怎样限制较远区的标记、除数位置和两带宽度，再找能处理上端的估计。
