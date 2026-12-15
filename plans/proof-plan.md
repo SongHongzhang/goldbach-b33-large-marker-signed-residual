@@ -146,11 +146,12 @@ flowchart TD
     PCX --> RLX
     RLX --> PJX["固定短截点展开左商，右余因子限于两条等宽带<br/>可保留右商截断和"]
     PJX --> SWX["按右标记与短因子的符号改选左列<br/>修正项只剩 K(W) 带符号"]
-    SWX --> DR
+    SWX --> SHX["右除数位置只取单素数<br/>长模数计数减非负短模基准"]
+    SHX --> DR
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
@@ -518,3 +519,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 160 轮 · 按右侧符号改选左列
 
 [按右标记分行并允许短因子带任意有界权](../notes/160-switch-left.md)，单素数列与非负合数列之和仍可删除。由此将修正项的符号集中到右除数位置。下一步在保持调和抵消的前提下比较该位置的单素数计数与两素数计数，不能按其正负分别换列。
+
+### 2026-12-16 · 第 161 轮 · 用短模数给单素数计数定基准
+
+[同一组参数上比较长模数与短模数](../notes/161-short-modulus.md)，在平方后合并四份密度。左商重展后，两素数项的偏差落入现有窗口。修正项现在只需比较单素数计数与明确的短模基准。下一步在短模上去掉剩余类条件，比较保留莫比乌斯符号与逐项选列时的主项大小。
