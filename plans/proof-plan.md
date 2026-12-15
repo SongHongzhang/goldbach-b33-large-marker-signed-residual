@@ -46,7 +46,8 @@ flowchart TD
     DS --> RC["两自由整数修正 · 短积指数 &lt; 0.01028<br/>用完整粗数筛展开标记"]
     RC --> DR["四素数主项与修正的合计下界"]
     DS --> SP["同时展开两种标记权<br/>无缺口部分抵消，短积指数 &lt; 0.0154"]
-    SP --> DR
+    SP --> JW["给两自由除数各赋权重一<br/>同时限制权重三和四的子积"]
+    JW --> DR
     DR --> K
     GR --> V["其余 α + ρ > 1.0778<br/>高乘积区仍待估计"]
     V --> K
@@ -66,10 +67,10 @@ flowchart TD
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW paper
     class H,F,G,K,J,V,U,OG,AG,DR pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10 excluded
-    linkStyle 0,3,4,7,11,42,43,44,47,54 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
+    linkStyle 0,3,4,7,11,43,44,45,48,55 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
 
 **小标记不超过平方根。** [跨两侧合选子积](../notes/099-joint-short.md)结合[逐模三变量比较](../notes/101-staged-markers.md)和[三变量的实际长度](../notes/102-box-lengths.md)，在 $\alpha+\rho\le S$ 时给出任意次对数节省，任意固定 $S < 197/176$。缩短左除数后，未命中任何合格子积的小标记只有一个长自由因子。余下高乘积情形要检查两次完成中短因子的合计长度。
@@ -233,6 +234,6 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 
 平衡处的间距可通过[短莫比乌斯卷积](../notes/106-divisor-steps.md)缩小。对 $\rho>0.507,\ \alpha+\rho\le1.0778$，除四素数计数外只需保留两个自由除数和两份短系数的修正。完整除数与自由部分用两道不同阈值，以便去密度。修正要求 $3\alpha+5\rho>4.2496$，按[完整粗数筛](../notes/107-rough-cross.md)换权后，两个纯双素数标记恰好抵消。仍可能只出现一枚较小的素因子。
 
-### 2026-12-16 · 第 108 轮 · 同时比较两种标记的分组系数
+### 2026-12-16 · 第 108 至 110 轮 · 同时比较两种标记的分组系数
 
-[十五阶展开](../notes/108-short-polynomial.md)在短积超过单因子截点时仍能恢复系数。直接在第 106 轮的差中使用，无缺口部分的两次负号精确相消，余下自由整数必须带有缺口子积。下一步用有效分组的个数和短积总长进一步限制修正。
+[十五阶展开](../notes/108-short-polynomial.md)在短积超过单因子截点时仍能恢复系数。直接在第 106 轮的差中使用，无缺口部分的两次负号精确相消，余下自由整数必须带有缺口子积。[整数权重](../notes/109-group-weights.md)给出 $1/2\le1-B_pB_q\le1$。[把两个自由除数一起检验](../notes/110-joint-ranks.md)后，所有权重三子积的自由补积指数都超过 $0.99994$。莫比乌斯权及位置数的交错符号仍在。下一步检验较长自由整数可否通过两次完成消去，并核对剩余构型。
