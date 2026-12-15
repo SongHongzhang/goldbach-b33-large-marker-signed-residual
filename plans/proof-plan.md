@@ -148,13 +148,14 @@ flowchart TD
     PJX --> SWX["按右标记与短因子的符号改选左列<br/>修正项只剩 K(W) 带符号"]
     SWX --> SHX["右除数位置只取单素数<br/>长模数计数减非负短模基准"]
     SHX --> DR
+    SHX -.-> X21["㉑ 逐项换列后只用长模计数非负<br/>短模基准远超线性尺度"]
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
     class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX pending
-    class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20 excluded
-    linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
+    class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21 excluded
+    linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,140 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
 
 **小标记不超过平方根。** [跨两侧合选子积](../notes/099-joint-short.md)结合[逐模三变量比较](../notes/101-staged-markers.md)和[三变量的实际长度](../notes/102-box-lengths.md)，在 $\alpha+\rho\le S$ 时给出任意次对数节省，任意固定 $S < 197/176$。缩短左除数后，未命中任何合格子积的小标记只有一个长自由因子。余下高乘积情形要检查两次完成中短因子的合计长度。
@@ -218,6 +219,8 @@ flowchart TD
 **⑲ 已经取出两枚除数素数时，直接恢复四行粗数权。** [密度计算](../notes/134-rough-density.md)显示，在整个较远区，未加额外裁剪的粗数计数须扣掉 $256M_\Omega n\mathfrak S(n)$，其中 $M_\Omega>0$。这一反例只涉及丢掉补偿的操作，保留完整截断和时仍能消去密度。
 
 **⑳ 在自由整数多项式中换位并重分短因子。** [固定两侧自由位置和短积](../notes/147-short-parity.md)时，次数和短积的刘维尔符号决定所有非零分配的符号，加入边界限制仍同号。改变分解的次数或短积不受此限制。
+
+**㉑ 按短因子逐项换列后丢开长模计数。** [模平均和内部参数盒](../notes/162-baseline-size.md)给出整个较远区的短模基准量级 $n(\log n)^2\varphi(n)/n$。只用长模计数非负不能推出所需下界。该估计不排除保留短因子抵消后重新比较。
 
 **仍待解决的部分。** [第 34 轮](../notes/034-box-energy.md)至[第 36 轮](../notes/036-multiple-projection.md)缩小了例外集，尚需控制每个指定偶数。图中的橙色步骤仍然开放。以上反例均未否定冻结命题。
 
@@ -523,3 +526,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 161 轮 · 用短模数给单素数计数定基准
 
 [同一组参数上比较长模数与短模数](../notes/161-short-modulus.md)，在平方后合并四份密度。左商重展后，两素数项的偏差落入现有窗口。修正项现在只需比较单素数计数与明确的短模基准。下一步在短模上去掉剩余类条件，比较保留莫比乌斯符号与逐项选列时的主项大小。
+
+### 2026-12-16 · 第 162 轮 · 短模基准比线性尺度大多少
+
+[逐项换列的成本](../notes/162-baseline-size.md)来自正负两份短因子调和和。完整较远区中，单独短模基准超出线性尺度，须保留更多抵消。下一步把短因子的小素数部分先合并，按合计系数选列，再估计非负计数。
