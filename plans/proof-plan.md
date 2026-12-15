@@ -57,7 +57,9 @@ flowchart TD
     WC -.-> X12["⑫ 宽区间沿用二分之一下界<br/>两枚短因子可分别与同一大因子配组"]
     WC --> TC["按短对分组<br/>分组因子至少三分之一"]
     TC --> RP["用一个缺口控制所有小素因子<br/>标记短因子消失，保留完整两除数"]
-    RP --> DR
+    RP --> PP["固定素因子集合并合计分划<br/>整数系数由至多两枚小素因子的删除决定"]
+    PP -.-> X13["⑬ 由分组因子为正推出合并系数非负<br/>分划的符号随块数改变"]
+    PP --> DR
     GR --> V["其余 α + ρ > 1.0855<br/>高乘积区仍待估计"]
     V --> K
     F -.-> X6["⑥ 裁剪后直接删密度<br/>可能漏掉线性主项"]
@@ -76,10 +78,10 @@ flowchart TD
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP paper
     class H,F,G,K,J,V,U,OG,AG,DR pending
-    class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12 excluded
-    linkStyle 0,3,4,7,11,40,46,52,53,54,57,64 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
+    class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13 excluded
+    linkStyle 0,3,4,7,11,40,46,50,54,55,56,59,66 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
 
 **小标记不超过平方根。** [跨两侧合选子积](../notes/099-joint-short.md)结合[逐模三变量比较](../notes/101-staged-markers.md)和[三变量的实际长度](../notes/102-box-lengths.md)，在 $\alpha+\rho\le S$ 时给出任意次对数节省，任意固定 $S < 197/176$。缩短左除数后，未命中任何合格子积的小标记只有一个长自由因子。余下高乘积情形要检查两次完成中短因子的合计长度。
@@ -115,6 +117,8 @@ flowchart TD
 **⑪ 仅靠更换求和方向。** [第 111 轮](../notes/111-oriented-pair.md)的谱界在两个正部之前已有 $\kappa-1/2$。取 $\alpha=0.5388,\rho=0.5384,\xi=i=0.0625,\tau=\sigma=0$，两侧各有指数 $0.195$ 的 $Y$ 及一枚 $Z$。这符合权重三、四的长度限制，却有 $\kappa=0.515$。这只排除用该上界覆盖所有构型，未否定其它平均估计。
 
 **⑫ 把原分组下界推广到宽区间。** [第 116 轮的长度例](../notes/116-wide-cuts.md)在两个短因子指数均为 $0.041$ 时得到 $1-B_pB_q=1/3$。这排除了在第 115 轮修正中统一取 $1/2$，原有较窄范围的结论不受影响。实际带符号和还涉及莫比乌斯函数。
+
+**⑬ 由分组因子正性推出分划合计非负。** [第 118 轮](../notes/118-prime-partitions.md)把全部有缺口的分划相加。两侧各八枚短素因子时，合并系数在给出的长度样本为 $-475$，各四枚 $X$ 时为 $5$。这排除仅从因子正性得出统一符号，未估计整体加权和。
 
 **仍待解决的部分。** [第 34 轮](../notes/034-box-energy.md)至[第 36 轮](../notes/036-multiple-projection.md)缩小了例外集，尚需控制每个指定偶数。图中的橙色步骤仍然开放。以上反例均未否定冻结命题。
 
@@ -268,3 +272,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 117 轮 · 修正转成粗数上的和
 
 [用缺口两侧的禁区约束所有位置](../notes/117-rough-positions.md)，再对短因子逐个作莫比乌斯求和，统一得到 $\tau=0$。此时每个位置带最小素因子限制，旧的无权完成不再直接适用。下一步将同一素因子集合上的各个分划一起计权。
+
+### 2026-12-16 · 第 118 轮 · 改在素因子集合上计权
+
+[全部分划抵消后扣除无缺口分划](../notes/118-prime-partitions.md)，只剩至多取走两枚小素因子后的切分数。修正不再需要枚举有序位置，但系数变号。下一步按素因子类型计算正负权的范围及其重数。
