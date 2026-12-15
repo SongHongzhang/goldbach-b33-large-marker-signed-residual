@@ -144,11 +144,12 @@ flowchart TD
     DTX --> ACX["固定共同截距并保留外组倍数<br/>可移出指数至 0.0139 的独立素数"]
     ACX --> RLX["保留两个固定素数作谱水平，上端到 0.0355<br/>双筛删去上端修正，左商至多十枚素因子"]
     PCX --> RLX
-    RLX --> DR
+    RLX --> PJX["固定短截点展开左商，右余因子限于两条等宽带<br/>可保留右商截断和"]
+    PJX --> DR
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
@@ -508,3 +509,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 158 轮 · 用固定素数提高谱水平
 
 [在第二次完成中保留两个整倍数](../notes/158-fixed-level.md)，按频率差的实际周期使用谱估计，再分解移位指标。粗数门槛的平方现已超过除数上端。下一步检验用粗数上的完整除数和表示左权，核对短除数的抵消和端点。
+
+### 2026-12-16 · 第 159 轮 · 粗数商与联合限制同时保留
+
+[在左除数的窄段外重展粗数商](../notes/159-projected-bands.md)，短截点与两个除数无关。投影后得到两条等宽带，仍可合并右商。下一步按实际带宽检验多个小素因子共用同一窗口时的额外限制。
