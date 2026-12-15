@@ -56,6 +56,8 @@ flowchart TD
     LG --> WC["完整两除数与四素数项<br/>修正含缺口子积，短积指数 &lt; 0.0231"]
     WC -.-> X12["⑫ 宽区间沿用二分之一下界<br/>两枚短因子可分别与同一大因子配组"]
     WC --> TC["按短对分组<br/>分组因子至少三分之一"]
+    TC --> WS["先交换最长自由整数与商<br/>每侧余下的自由指数大于 0.12495"]
+    WS --> DR
     TC --> RP["用一个缺口控制所有小素因子<br/>标记短因子消失，保留完整两除数"]
     RP --> PP["固定素因子集合并合计分划<br/>整数系数由至多两枚小素因子的删除决定"]
     PP -.-> X13["⑬ 由分组因子为正推出合并系数非负<br/>分划的符号随块数改变"]
@@ -80,17 +82,17 @@ flowchart TD
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS paper
     class H,F,G,K,J,V,U,OG,AG,DR pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14 excluded
-    linkStyle 0,3,4,7,11,40,46,50,52,56,57,58,61,68 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
+    linkStyle 0,3,4,7,11,40,46,52,54,58,59,60,63,70 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
 
 **小标记不超过平方根。** [跨两侧合选子积](../notes/099-joint-short.md)结合[逐模三变量比较](../notes/101-staged-markers.md)和[三变量的实际长度](../notes/102-box-lengths.md)，在 $\alpha+\rho\le S$ 时给出任意次对数节省，任意固定 $S < 197/176$。缩短左除数后，未命中任何合格子积的小标记只有一个长自由因子。余下高乘积情形要检查两次完成中短因子的合计长度。
 
 **平方根以上的剩余计数。** 在两个标记都超过平方根时，[提出内组的最大平方约数](../notes/093-square-windows.md)后，[一同变换正负差值](../notes/097-signed-transform.md)可用于标记展开的中间步骤。任取固定有理数 $0 < \delta\le0.00005$，在 $\alpha+\rho\le17/16-2\delta$ 内可[归约到四枚素因子](../notes/098-quarter-window.md)，最小指数 $u>1/4-\delta/2$。保留 $S,T$ 两条限制，另要求两模数的指数差 $v < \delta+2(u-1/4)+2(u-1/4)_+$。平衡边界和更高乘积仍待估计。三个区域保留共同移位，只需合计下界。
 
-**完整除数的另一种归约。** 在 $\rho>0.507,\ \alpha+\rho\le1.0855$ 时，[同时展开两种标记权的差](../notes/115-wide-correction.md)，保留完整的 $\mu(d)\mu(j)$。所得四素数项不裁剪，修正要求 $\min(\xi,i)>0.0394+\tau$。可再[消去标记短因子](../notes/117-rough-positions.md)，此时各位置的最小素因子超过 $n^{0.0392}$。合并分划后，[按同类有序素数求和](../notes/119-type-bounds.md)的系数绝对值至多为一。还可[分两次检查内组](../notes/120-wide-divisors.md)，在除数中保留一枚大素数和一个无权整数。较窄区间的权重排序与换商条件只对原来的表示成立。
+**完整除数的另一种归约。** 在 $\rho>0.507,\ \alpha+\rho\le1.0855$ 时，[同时展开两种标记权的差](../notes/115-wide-correction.md)，保留完整的 $\mu(d)\mu(j)$。所得四素数项不裁剪，修正要求 $\min(\xi,i)>0.0394+\tau$。可再[消去标记短因子](../notes/117-rough-positions.md)，此时各位置的最小素因子超过 $n^{0.0392}$。合并分划后，[按同类有序素数求和](../notes/119-type-bounds.md)的系数绝对值至多为一。还可[分两次检查内组](../notes/120-wide-divisors.md)，在除数中保留一枚大素数和一个无权整数。另一选择是先在原始宽区间修正中[交换最长自由整数与商](../notes/122-wide-swap.md)。这要求在分划前处理，不能直接在带素因子限制的变量上使用。
 
 **全和的另一条路线。** 在删去低标记整条带之后，可以直接使用[奇特征投影](../notes/094-odd-projection.md)。高导子奇特征能量的上界与三块合计下界各自足够。结合一般导子的 Weyl 界与[大值集上的混合矩](../notes/100-conductor-moments.md)，已经可以删去导子不超过 $n^c$ 的部分，其中 $0 < c < 13/16$ 固定。若另加 Dirichlet GRH，门槛可推到 $n^{1-o(1)}$。两种情况下仍缺少与对角量系数一相匹配的上界。也可[加入偶特征并估计主特征](../notes/095-frequency-layers.md)，在模 $n$ 的傅里叶展开中同时去掉约化分母不超过相应门槛的频率，余项是复平方的带符号和。
 
@@ -288,3 +290,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 121 轮 · 指定位置不能提供相反权
 
 [合并同侧素数](../notes/121-prime-choice.md)只改变对数因子，未改变整数权的符号。转回分划前的自由整数，先交换最长位置与商，再检查哪些分划仍须相加。
+
+### 2026-12-16 · 第 122 轮 · 先用无权性，再合并分划
+
+[换商后改选内组](../notes/122-wide-swap.md)，使每侧去掉最大自由整数后的余指数都超过 $0.12495$。下一步在此条件下重算分划和，原有整数权公式仍可独立使用。
