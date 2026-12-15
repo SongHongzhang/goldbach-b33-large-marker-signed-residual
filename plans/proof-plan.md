@@ -44,13 +44,14 @@ flowchart TD
     OC --> AC["加入偶特征并单估主特征<br/>同时去掉小分母频率"]
     AC --> AG["大分母上保留复平方的相位<br/>需证明其和除以 n ≥ −o(n)"]
     AG --> J
+    AG -.-> X10["⑩ 奇偶配对后分别取绝对值<br/>两支平方质量均超支"]
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
     class B,C,D,P,Q,R,M,LQ,LZ,O,OC,AC paper
     class E,F,G,K,J,V,U,OG,AG pending
-    class X1,X2,X3,X4,X5,X6,X7,X8,X9 excluded
-    linkStyle 0,3,4,7,11,24,25,26,29 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
+    class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10 excluded
+    linkStyle 0,3,4,7,11,24,25,26,29,36 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
 
 **平方根以上的剩余计数。** [内组提出平方因子](../notes/093-square-windows.md)后，[周期权谱估计](../notes/091-twist-energy.md)和[差值同余](../notes/092-periodic-difference.md)可用于标记展开的中间步骤。对 $\alpha+\rho\le1.0578$，用三条联合限制保留四素因子计数，四枚素数都超过 $n^{0.24535}$。上端降至 $1.053$ 或 $1.05$ 时可分别保留更强的 $0.2458$ 或 $0.2462$。下一步研究最小素因子指数靠近四分之一时的平衡情形，也可走下述全和路线。三个区域保留共同移位，只需合计下界。
@@ -76,6 +77,8 @@ flowchart TD
 **⑧ 只靠行列和与逐行线性相位。** [第 32 轮](../notes/032-recursive-signs.md)构造两族符号相反的短商。[第 33 轮](../notes/033-matched-rows.md)用它们构造非负比较矩阵，精确匹配行列和且各行指数和很小，带符号总量却可偏移 $-4n+o(n)$。反例仅否定这些统计量的充分性，真实素数对还有共同的算术约束。
 
 **⑨ 只用反射矩阵和收缩标量的张量度量。** [交换两列的例子](../notes/094-odd-projection.md)保持全部局部值、几何值和无穷处范数。在同一实权 $(1,-1)$ 上，二次型从 $2$ 变成 $-2$。这排除只靠这些大小判断任意权的符号。联合编码对角量和反射项、使用原权的额外算术性质仍有可能。
+
+**⑩ 分母配对后分别取绝对值。** 对 $n=2p$，[两支的二阶矩](../notes/096-parity-mass.md)都与 $n(\log n)^2$ 同阶。偶数支缩短的除数区间仍含完整的半段公因子贡献。这个障碍只涉及分别取绝对值，保留相位的目标仍然开放。
 
 **仍待解决的部分。** [第 34 轮](../notes/034-box-energy.md)至[第 36 轮](../notes/036-multiple-projection.md)缩小了例外集，尚需控制每个指定偶数。图中的橙色步骤仍然开放。以上反例均未否定冻结命题。
 
@@ -177,3 +180,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 94 至 95 轮 · 全和改为奇特征能量或加性频率的复平方
 
 原路线先逐行删项再分三区。[分层的奇特征投影](../notes/094-odd-projection.md)直接保留交换两个加数时的奇部，对角量可精确扣除。对一个自由因子用临界线估计，对其余变量用特征正交，删去小导子。[按最大公因子将加性频率限制到单位群](../notes/095-frequency-layers.md)，加入主特征并一次投影后，得到大分母上的等价目标。下一步用 $n=2p$ 检验能否在模 $p,2p$ 两组之间保留相位抵消。原来的分区路线仍独立有效。
+
+### 2026-12-16 · 第 96 轮 · 奇偶配对的限制
+
+[配对两种分母](../notes/096-parity-mass.md)后交叉项消失，但两支的平方质量各自都太大。排除在此处拆开取绝对值的方案。下一步在分区路线的差值求和中同时保留正负号，检查例外谱的首项。
