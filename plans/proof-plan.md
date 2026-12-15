@@ -124,11 +124,13 @@ flowchart TD
     BCX --> BCS["修正项改为四块与六块卷积<br/>各块独立去粗，仍须合计"]
     BCS --> DR
     BCS --> FWX["同时移出两侧短因子<br/>总指数小于 0.00995，按四段自由整数合并"]
-    FWX --> DR
+    FWX --> JLX["保留实际窗口上端<br/>α + ρ ≤ 1.0780375 时删掉修正项"]
+    JLX --> JLQ["余下修正拆开两除数<br/>两个自由整数与标记短因子共用截点"]
+    JLQ --> DR
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
@@ -148,7 +150,7 @@ flowchart TD
 
 **精确分母上的零差。** 两份修正右权在[所有非零移位](../notes/141-period-reflection.md)上均省任意次对数。[按精确分母合计误差绝对值](../notes/142-exact-grid.md)，允许各分母独立平移。未平移时差投影主项是实际对角乘 $\varphi(M)/N$，反射投影无主项。[各单位层的本原导子](../notes/143-primitive-layers.md)上，奇偶投影各取导子主项的一半，误差绝对值可合计。换回左权时，一枚大素因子与其补积可能同时越过分组上端。
 
-**较远区的另一种交叉计数。** [两侧同时改为有序卷积](../notes/144-block-convolution.md)，用 $A,B,C$ 表示三个区间上的截断和。修正项的左权是 $A^2/2-B^4/4$，右权是 $A(B+C)$，仍保留两个标记的对数与完整除数。四枚同带素数给出系数 $-3$，只取第一项会得到 $+3$。[改用四段自由整数](../notes/145-free-words.md)时，两种分拆合计给有序四个 $X$ 位置系数 $1/4$。每侧只剩一个短系数。下一步将两除数的短因子也放入同一窗口检验。
+**较远区的另一种交叉计数。** [两侧同时改为有序卷积](../notes/144-block-convolution.md)，用 $A,B,C$ 表示三个区间上的截断和。修正项的左权是 $A^2/2-B^4/4$，右权是 $A(B+C)$，仍保留两个标记的对数与完整除数。四枚同带素数给出系数 $-3$，只取第一项会得到 $+3$。[改用四段自由整数](../notes/145-free-words.md)时，两种分拆合计给有序四个 $X$ 位置系数 $1/4$。每侧只剩一个短系数。[按两个完整除数的实际长度扩大窗口](../notes/146-joint-lengths.md)后，乘积指数不超过 $1.0780375$ 的部分只需保留四素数项。余下修正的两除数可同时展开，用一个联合限制控制全部短因子。
 
 **原权分区也可按导子截断。** [合并非零移位后分两段数差值](../notes/140-marker-variance.md)，较小标记上端 $s\le93/169$ 时，可去掉 $0 < c < \min(1,2-2s)$ 对应的低导子或共同网格低分母，前缀一致。 $H_1$ 可取每个固定 $c < 1$， $H_2$ 可到 $c < 0.9532$。大导子和超出标记上端的部分仍需合计。
 
@@ -434,3 +436,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 144 至 145 轮 · 两侧改为独立块的卷积
 
 [左右同时使用截断和](../notes/144-block-convolution.md)后，右边存在缺口子积使两边都没有极短素因子。左边若无大素因子，只可能有四枚同带素数。按有序配对修正系数后，各块可单独解除粗数条件。[六块项与四块项重合的部分](../notes/145-free-words.md)在有序自由整数上可以合并，利用右侧短块控制全体短因子。下一步核对两除数的联合截点和符号。
+
+### 2026-12-16 · 第 146 轮 · 较远区的修正只留乘积较大的一段
+
+[保留窗口上端的三个分支](../notes/146-joint-lengths.md)后，缺口子积迫使两个除数的指数都超过 $0.0582357$。原来用固定上端留下的低乘积部分可直接删去。余下修正中，先限制完整除数，再改用两个自由整数，恢复密度时仍有完整的短变量区间。下一步检查自由位置及短因子分配能否抵消。
