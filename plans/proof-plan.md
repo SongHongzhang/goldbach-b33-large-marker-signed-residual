@@ -132,10 +132,13 @@ flowchart TD
     MWX --> DR
     MWX --> PCX["两个除数各取一枚大素数<br/>任意非空一组位置单独抵消密度"]
     PCX --> DR
+    PCX --> TWX["平移素数的 Mellin 积分<br/>先分离硬截点，仍可消去密度"]
+    MC --> TWX
+    TWX --> CRX
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
@@ -155,7 +158,7 @@ flowchart TD
 
 **精确分母上的零差。** 两份修正右权在[所有非零移位](../notes/141-period-reflection.md)上均省任意次对数。[按精确分母合计误差绝对值](../notes/142-exact-grid.md)，允许各分母独立平移。未平移时差投影主项是实际对角乘 $\varphi(M)/N$，反射投影无主项。[各单位层的本原导子](../notes/143-primitive-layers.md)上，奇偶投影各取导子主项的一半，误差绝对值可合计。换回左权时，一枚大素因子与其补积可能同时越过分组上端。
 
-**较远区的另一种交叉计数。** [两侧同时改为有序卷积](../notes/144-block-convolution.md)，用 $A,B,C$ 表示三个区间上的截断和。修正项的左权是 $A^2/2-B^4/4$，右权是 $A(B+C)$，仍保留两个标记的对数与完整除数。四枚同带素数给出系数 $-3$，只取第一项会得到 $+3$。[改用四段自由整数](../notes/145-free-words.md)时，两种分拆合计给有序四个 $X$ 位置系数 $1/4$。每侧只剩一个短系数。[按两个完整除数的实际长度扩大窗口](../notes/146-joint-lengths.md)后，乘积指数不超过 $1.0780375$ 的部分只需保留四素数项。余下修正的两除数可同时展开，用一个联合限制控制全部短因子。[改选左侧的六种短系数](../notes/148-marker-weights.md)还可以只用非负的两素数与三素数标记，或用两素数项减去一项四素数修正。[统一的小素数卷积](../notes/149-prime-center.md)允许在拆开两除数后指定任意一个或多个素数位置消去密度。
+**较远区的另一种交叉计数。** [两侧同时改为有序卷积](../notes/144-block-convolution.md)，用 $A,B,C$ 表示三个区间上的截断和。修正项的左权是 $A^2/2-B^4/4$，右权是 $A(B+C)$，仍保留两个标记的对数与完整除数。四枚同带素数给出系数 $-3$，只取第一项会得到 $+3$。[改用四段自由整数](../notes/145-free-words.md)时，两种分拆合计给有序四个 $X$ 位置系数 $1/4$。每侧只剩一个短系数。[按两个完整除数的实际长度扩大窗口](../notes/146-joint-lengths.md)后，乘积指数不超过 $1.0780375$ 的部分只需保留四素数项。余下修正的两除数可同时展开，用一个联合限制控制全部短因子。[改选左侧的六种短系数](../notes/148-marker-weights.md)还可以只用非负的两素数与三素数标记，或用两素数项减去一项四素数修正。[统一的小素数卷积](../notes/149-prime-center.md)允许在拆开两除数后指定任意一个或多个素数位置消去密度。[带虚幂的素数近似](../notes/150-twisted-center.md)把密度抵消扩到分离外部乘积比较之后。
 
 **原权分区也可按导子截断。** [合并非零移位后分两段数差值](../notes/140-marker-variance.md)，较小标记上端 $s\le93/169$ 时，可去掉 $0 < c < \min(1,2-2s)$ 对应的低导子或共同网格低分母，前缀一致。 $H_1$ 可取每个固定 $c < 1$， $H_2$ 可到 $c < 0.9532$。大导子和超出标记上端的部分仍需合计。
 
@@ -459,3 +462,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 149 轮 · 在任一素数位置消去密度
 
 [同一段小素数](../notes/149-prime-center.md)在缺口内可移出，在缺口外可加入，新增项的偏差均由窗口估计控制。现在可按每个标记配对独立选择抵消密度的位置，单独保留四素数修正也适用。下一步在同一位置试重复卷积差分并检查带虚幂的变换。
+
+### 2026-12-16 · 第 150 轮 · 解除分离后虚幂的限制
+
+[在任意固定多项式高度上保留素数调和主项](../notes/150-twisted-center.md)后，两种抵消密度的权都可带位置虚幂。相对截点要求一个余因子内使用同频率。下一步在单位层和精确分母上试用单侧的密度抵消。
