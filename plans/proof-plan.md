@@ -118,7 +118,7 @@ flowchart TD
     HVX --> K
     SVX --> EGX["两份修正右权按和与差分开<br/>全网格精确分母只留真实零差"]
     EGX --> PLX["按单位层重算小模密度<br/>精确导子奇偶投影各得对角主项一半"]
-    PLX --> CRX["带回左权<br/>检验高导子的交叉项"]
+    PLX --> CRX["实际左模数指数大于 0.6277857<br/>仍需高导子交叉估计"]
     CRX --> DR
     YS --> BCX["左标记也用截断莫比乌斯和<br/>四枚 X 素数需修正三种配对"]
     BCX --> BCS["修正项改为四块与六块卷积<br/>各块独立去粗，仍须合计"]
@@ -134,11 +134,13 @@ flowchart TD
     PCX --> DR
     PCX --> TWX["平移素数的 Mellin 积分<br/>先分离硬截点，仍可消去密度"]
     MC --> TWX
-    TWX --> CRX
+    TWX --> OSX["只在右列抵消密度<br/>左模数指数至 0.6265 可按全导子合计"]
+    PLX --> OSX
+    OSX --> CRX
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
@@ -466,3 +468,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 150 轮 · 解除分离后虚幂的限制
 
 [在任意固定多项式高度上保留素数调和主项](../notes/150-twisted-center.md)后，两种抵消密度的权都可带位置虚幂。相对截点要求一个余因子内使用同频率。下一步在单位层和精确分母上试用单侧的密度抵消。
+
+### 2026-12-16 · 第 151 轮 · 交叉投影只需一侧抵消
+
+[单侧交叉估计](../notes/151-one-sided.md)把小移位按非零倍数合计，单位层保留两份调和分母。由此在左模数指数不超过 0.6265 的上述区间内，另一列可以保留原素数权。第 146 轮实际修正项仍在覆盖区以外，下一步单独检验其真实对角能否消去。
