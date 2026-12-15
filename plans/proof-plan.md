@@ -56,7 +56,8 @@ flowchart TD
     LG --> WC["完整两除数与四素数项<br/>修正含缺口子积，短积指数 &lt; 0.0231"]
     WC -.-> X12["⑫ 宽区间沿用二分之一下界<br/>两枚短因子可分别与同一大因子配组"]
     WC --> TC["按短对分组<br/>分组因子至少三分之一"]
-    TC --> DR
+    TC --> RP["用一个缺口控制所有小素因子<br/>标记短因子消失，保留完整两除数"]
+    RP --> DR
     GR --> V["其余 α + ρ > 1.0855<br/>高乘积区仍待估计"]
     V --> K
     F -.-> X6["⑥ 裁剪后直接删密度<br/>可能漏掉线性主项"]
@@ -75,17 +76,17 @@ flowchart TD
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP paper
     class H,F,G,K,J,V,U,OG,AG,DR pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12 excluded
-    linkStyle 0,3,4,7,11,40,46,51,52,53,56,63 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
+    linkStyle 0,3,4,7,11,40,46,52,53,54,57,64 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
 
 **小标记不超过平方根。** [跨两侧合选子积](../notes/099-joint-short.md)结合[逐模三变量比较](../notes/101-staged-markers.md)和[三变量的实际长度](../notes/102-box-lengths.md)，在 $\alpha+\rho\le S$ 时给出任意次对数节省，任意固定 $S < 197/176$。缩短左除数后，未命中任何合格子积的小标记只有一个长自由因子。余下高乘积情形要检查两次完成中短因子的合计长度。
 
 **平方根以上的剩余计数。** 在两个标记都超过平方根时，[提出内组的最大平方约数](../notes/093-square-windows.md)后，[一同变换正负差值](../notes/097-signed-transform.md)可用于标记展开的中间步骤。任取固定有理数 $0 < \delta\le0.00005$，在 $\alpha+\rho\le17/16-2\delta$ 内可[归约到四枚素因子](../notes/098-quarter-window.md)，最小指数 $u>1/4-\delta/2$。保留 $S,T$ 两条限制，另要求两模数的指数差 $v < \delta+2(u-1/4)+2(u-1/4)_+$。平衡边界和更高乘积仍待估计。三个区域保留共同移位，只需合计下界。
 
-**完整除数的另一种归约。** 在 $\rho>0.507,\ \alpha+\rho\le1.0855$ 时，[同时展开两种标记权的差](../notes/115-wide-correction.md)，保留完整的 $\mu(d)\mu(j)$。所得四素数项不裁剪，修正要求 $\min(\xi,i)>0.0394+\tau$。较窄区间的权重排序与换商条件只对原来的表示成立。
+**完整除数的另一种归约。** 在 $\rho>0.507,\ \alpha+\rho\le1.0855$ 时，[同时展开两种标记权的差](../notes/115-wide-correction.md)，保留完整的 $\mu(d)\mu(j)$。所得四素数项不裁剪，修正要求 $\min(\xi,i)>0.0394+\tau$。可再[消去标记短因子](../notes/117-rough-positions.md)，此时各位置的最小素因子超过 $n^{0.0392}$。较窄区间的权重排序与换商条件只对原来的表示成立。
 
 **全和的另一条路线。** 在删去低标记整条带之后，可以直接使用[奇特征投影](../notes/094-odd-projection.md)。高导子奇特征能量的上界与三块合计下界各自足够。结合一般导子的 Weyl 界与[大值集上的混合矩](../notes/100-conductor-moments.md)，已经可以删去导子不超过 $n^c$ 的部分，其中 $0 < c < 13/16$ 固定。若另加 Dirichlet GRH，门槛可推到 $n^{1-o(1)}$。两种情况下仍缺少与对角量系数一相匹配的上界。也可[加入偶特征并估计主特征](../notes/095-frequency-layers.md)，在模 $n$ 的傅里叶展开中同时去掉约化分母不超过相应门槛的频率，余项是复平方的带符号和。
 
@@ -263,3 +264,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 116 轮 · 按短对区分分组
 
 [短对使旧权重规则失效](../notes/116-wide-cuts.md)。若分组因子低于 $1/2$，一侧含两枚大因子，另一侧为 $GGYZ$ 且两枚 $G$ 的总指数小于 $0.0856$。下一步检查短对能否借助必有的缺口子积转成素数变量。
+
+### 2026-12-16 · 第 117 轮 · 修正转成粗数上的和
+
+[用缺口两侧的禁区约束所有位置](../notes/117-rough-positions.md)，再对短因子逐个作莫比乌斯求和，统一得到 $\tau=0$。此时每个位置带最小素因子限制，旧的无权完成不再直接适用。下一步将同一素因子集合上的各个分划一起计权。
