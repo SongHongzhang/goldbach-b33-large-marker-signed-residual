@@ -142,11 +142,13 @@ flowchart TD
     OSX --> DTX["右列先减小模密度<br/>有理数平移交叉平方和由闭路矩控制"]
     DTX --> CRX
     DTX --> ACX["固定共同截距并保留外组倍数<br/>可移出指数至 0.0139 的独立素数"]
-    ACX --> DR
+    ACX --> RLX["两带分别计碰撞，素因子上端到 0.0164<br/>左商只留粗数和除数上端修正"]
+    PCX --> RLX
+    RLX --> DR
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
@@ -490,3 +492,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 154 轮 · 从整群平移改为固定截距
 
 [两份右列共用截距](../notes/154-affine-cross.md)时，不同的素数只给一个移位。柯西前保留两个整倍数条件，指数上端可达 0.0139，足以处理左除数的短因子。下一步在实际修正项中选首枚合格素数，并检查短因子与左商合并后的端点。
+
+### 2026-12-16 · 第 155 轮 · 将左短因子合回商
+
+[左商的粗数分解](../notes/155-rough-left.md)用右列的实际内外长度改进碰撞界。取右侧抵消、不加两除数联合限制，左短因子与商可先合并。主项留下一个素数除数和至多 23 枚素因子的粗数商，莫比乌斯截断只在左除数上端出现。下一步用两份右列的实际长度检验哪些粗数因子还能移出，并核对上端修正。
