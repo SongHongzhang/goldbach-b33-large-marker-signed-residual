@@ -116,11 +116,14 @@ flowchart TD
     P --> MVX
     MVX --> HVX["小标记范围保留更高导子<br/>与其余范围合计仍需下界"]
     HVX --> K
+    SVX --> EGX["两份修正右权按和与差分开<br/>全网格精确分母只留真实零差"]
+    EGX --> CRX["带回左权<br/>检验高导子的交叉项"]
+    CRX --> DR
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX paper
-    class H,F,G,K,J,V,U,OG,AG,DR,HVX pending
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX paper
+    class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
@@ -136,6 +139,8 @@ flowchart TD
 **修正项的周期方差。** [按商的差值求和](../notes/137-shift-variance.md)可把修正项的门槛推至每个固定的 $c < 1$，但零差仍留下与周期成正比的误差。
 
 **四素数项的周期方差。** [移位和泊松频率相乘](../notes/138-pooled-shifts.md)，在平方之前合计全部非零差。两个除数同时作内组时，门槛可取任意固定 $0 < c < 0.97705$。再取较小素因子可到 $0.9883674$。
+
+**精确分母上的零差。** 两份修正右权在[所有非零移位](../notes/141-period-reflection.md)上均省任意次对数。[按精确分母合计误差绝对值](../notes/142-exact-grid.md)，允许各分母独立平移。未平移时差投影主项是实际对角乘 $\varphi(M)/N$，反射投影无主项。下一步转到每个单位层的本原导子，再检验左权能否保留同一消去。
 
 **原权分区也可按导子截断。** [合并非零移位后分两段数差值](../notes/140-marker-variance.md)，较小标记上端 $s\le93/169$ 时，可去掉 $0 < c < \min(1,2-2s)$ 对应的低导子或共同网格低分母，前缀一致。 $H_1$ 可取每个固定 $c < 1$， $H_2$ 可到 $c < 0.9532$。大导子和超出标记上端的部分仍需合计。
 
@@ -413,3 +418,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 140 轮 · 原素数标记的导子与共同分母范围
 
 [按差值直接计算重数平方和](../notes/140-marker-variance.md)降低了长频率区的代价，移位合并从较远区的改权计数扩至原权的三个区域。下一步检验导子接近模数时，能否从带符号配对中剥离周期方差的零差项。
+
+### 2026-12-16 · 第 141 至 142 轮 · 从小导子截断转到全网格
+
+[保留实际移位](../notes/141-period-reflection.md)后最短移位也有谱余量。[先补密度零点再作整网格正交](../notes/142-exact-grid.md)免去约数个数的损失。右侧自相关可越过原来的分母门槛，下一步分离奇偶导子，定位换回左权时丢失的条件。
