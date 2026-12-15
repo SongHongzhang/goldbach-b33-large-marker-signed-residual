@@ -61,6 +61,9 @@ flowchart TD
     FW --> DP["配对最小素因子两侧的除数<br/>去掉粗数限制，保留合数上的截断和"]
     DP --> DR
     LG --> MM["逐个删除混合项<br/>每侧可减去任意短系数与自由整数的卷积"]
+    MM --> SM["两侧使用平方筛权<br/>合数标记非负，余商仍有符号"]
+    SM -.-> X15["⑮ 只靠平方筛权压低负部<br/>唯一标记分拆的负质量已达线性规模"]
+    SM --> DR
     MM --> DR
     TC --> RP["用一个缺口控制所有小素因子<br/>标记短因子消失，保留完整两除数"]
     RP --> PP["固定素因子集合并合计分划<br/>整数系数由至多两枚小素因子的删除决定"]
@@ -86,10 +89,10 @@ flowchart TD
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM paper
     class H,F,G,K,J,V,U,OG,AG,DR pending
-    class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14 excluded
-    linkStyle 0,3,4,7,11,40,46,56,58,62,63,64,67,74 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
+    class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15 excluded
+    linkStyle 0,3,4,7,11,40,46,54,59,61,65,66,67,70,77 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
 
 **小标记不超过平方根。** [跨两侧合选子积](../notes/099-joint-short.md)结合[逐模三变量比较](../notes/101-staged-markers.md)和[三变量的实际长度](../notes/102-box-lengths.md)，在 $\alpha+\rho\le S$ 时给出任意次对数节省，任意固定 $S < 197/176$。缩短左除数后，未命中任何合格子积的小标记只有一个长自由因子。余下高乘积情形要检查两次完成中短因子的合计长度。
@@ -129,6 +132,8 @@ flowchart TD
 **⑬ 由分组因子正性推出分划合计非负。** [第 118 轮](../notes/118-prime-partitions.md)把全部有缺口的分划相加。两侧各八枚短素因子时，合并系数在给出的长度样本为 $-475$，各四枚 $X$ 时为 $5$。这排除仅从因子正性得出统一符号，未估计整体加权和。
 
 **⑭ 在同侧交换指定素数求抵消。** [第 121 轮](../notes/121-prime-choice.md)证明所有合格选择的标记子积留在同一分段，删除权与切分数都不变。至多五种选择只能相加。不同素数集合和不同短积之间的抵消仍待研究。
+
+**⑮ 用平方筛权单独压低负部。** [第 126 轮](../notes/126-square-marker.md)取两边各两枚素数作合数标记，每个加数分拆都只有唯一标记对。对几乎所有偶数，正负绝对质量各至少为常数倍的 $n$，与平方筛系数无关。这个障碍限于宽区间中单独估计负部，并未估计符号之差。
 
 **仍待解决的部分。** [第 34 轮](../notes/034-box-energy.md)至[第 36 轮](../notes/036-multiple-projection.md)缩小了例外集，尚需控制每个指定偶数。图中的橙色步骤仍然开放。以上反例均未否定冻结命题。
 
@@ -310,3 +315,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 125 轮 · 短系数可独立选择
 
 [混合项的直接估计](../notes/125-mixed-marker.md)只在一侧换商，长位置不足时才改用两次完成。两项混合和分别消失，选短系数时无需依赖莫比乌斯抵消。下一步用平方筛权检查能否同时控制标记的符号和两个除数的合计。
+
+### 2026-12-16 · 第 126 轮 · 平方只能控制标记本身的符号
+
+[平方筛权与唯一标记分拆](../notes/126-square-marker.md)说明按标记独立选择非负权不足以消去线性负部。下一步让短系数同时依赖同侧完整除数，先计算两侧改权时必须扣除的密度。
