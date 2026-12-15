@@ -42,7 +42,10 @@ flowchart TD
     MV --> MS["上端随完整模数变化<br/>按顺序加入两个除数"]
     MS --> RF2["四素数计数<br/>保留 S 与模数差限制"]
     RF2 --> K
-    GR --> V["其余 α + ρ > 17/16 − 2δ<br/>高乘积区仍待估计"]
+    GR --> DS["较平衡部分 · 先检验除数子积间距<br/>莫比乌斯卷积拆除数"]
+    DS --> DR["四素数主项与两自由整数修正<br/>修正的短系数乘积指数 &lt; 0.01028"]
+    DR --> K
+    GR --> V["其余 α + ρ > 1.0778<br/>高乘积区仍待估计"]
     V --> K
     F -.-> X6["⑥ 裁剪后直接删密度<br/>可能漏掉线性主项"]
     F -.-> X7["⑦ 移动截点保逐项非负<br/>同一分拆仍可为负"]
@@ -60,10 +63,10 @@ flowchart TD
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC paper
-    class H,F,G,K,J,V,U,OG,AG pending
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS paper
+    class H,F,G,K,J,V,U,OG,AG,DR pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10 excluded
-    linkStyle 0,3,4,7,11,25,26,27,30,37 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
+    linkStyle 0,3,4,7,11,39,40,41,44,51 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
 
 **小标记不超过平方根。** [跨两侧合选子积](../notes/099-joint-short.md)结合[逐模三变量比较](../notes/101-staged-markers.md)和[三变量的实际长度](../notes/102-box-lengths.md)，在 $\alpha+\rho\le S$ 时给出任意次对数节省，任意固定 $S < 197/176$。缩短左除数后，未命中任何合格子积的小标记只有一个长自由因子。余下高乘积情形要检查两次完成中短因子的合计长度。
@@ -134,7 +137,7 @@ Z_{pq}=(\log p)(\log q)
 | --- | --- | --- |
 | $H_1$ | $\rho\le 1/2$ | 只需 $\alpha+\rho>S$，固定 $S < 197/176$，检验[长变量谱估计](../notes/064-long-spectrum.md)能否保留右侧平均 |
 | $H_2$ | $\rho>1/2,\ \alpha\le0.5234$ | 已缩至 $\rho>0.507$，四素因子分支仍带两个莫比乌斯系数，先检查两侧长度接近时的合计偏差 |
-| $H_3$ | $\rho>1/2,\ \alpha>0.5234$ | 先扣除[平方根右侧的可控区域](../notes/103-root-right.md)。[两段之间](../notes/104-middle-four.md)单独归约到四素数。其余 $\alpha+\rho\le17/16-2\delta$ 时已归约到四素因子，无需移位有指定大小的约数。[移动子积上端](../notes/105-moving-ceiling.md)在部分区域把归约扩至 $1.0778$。更大乘积仍需处理，尤其是两指数都约为 $0.6$ 的部分 |
+| $H_3$ | $\rho>1/2,\ \alpha>0.5234$ | 先扣除[平方根右侧的可控区域](../notes/103-root-right.md)。[两段之间](../notes/104-middle-four.md)单独归约到四素数。其余 $\alpha+\rho\le17/16-2\delta$ 时已归约到四素因子，无需移位有指定大小的约数。[移动子积上端](../notes/105-moving-ceiling.md)在部分区域把归约扩至 $1.0778$。更平衡的部分已分离出[双自由整数修正](../notes/106-divisor-steps.md)。更大乘积仍需处理，尤其是两指数都约为 $0.6$ 的部分 |
 
 ### 全和的备用路线
 
@@ -222,3 +225,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 105 轮 · 按完整模数差调节子积上端
 
 此前子积上端固定在四分之一以下，乘积指数到 $17/16$ 附近出现两个缺口。[按顺序加入两除数](../notes/105-moving-ceiling.md)后，完整模数差可以支付越过四分之一的代价。在 $\rho>0.507$ 且 $3\alpha+5\rho\le4.2494$ 时，四素数归约可扩至 $\alpha+\rho\le1.0778$。更平衡时仍缺余量，下一步检验能否把除数再分解以缩短相邻子积的距离。
+
+### 2026-12-16 · 第 106 轮 · 分解除数并保留双自由整数修正
+
+平衡处的间距可通过[短莫比乌斯卷积](../notes/106-divisor-steps.md)缩小。对 $\rho>0.507,\ \alpha+\rho\le1.0778$，除四素数计数外只需保留两个自由除数和两份短系数的修正。完整除数与自由部分用两道不同阈值，以便去密度。修正要求 $3\alpha+5\rho>4.2496$，下一步用完整粗数筛展开修正中的素数标记，检查两个长度缺口。
