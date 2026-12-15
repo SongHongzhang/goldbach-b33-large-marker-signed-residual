@@ -137,10 +137,12 @@ flowchart TD
     TWX --> OSX["只在右列抵消密度<br/>左模数指数至 0.6265 可按全导子合计"]
     PLX --> OSX
     OSX --> CRX
+    TWX --> DUX["两种左列都可选出互素位置<br/>实际修正项的整数对角可消去"]
+    DUX --> CRX
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
@@ -472,3 +474,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 151 轮 · 交叉投影只需一侧抵消
 
 [单侧交叉估计](../notes/151-one-sided.md)把小移位按非零倍数合计，单位层保留两份调和分母。由此在左模数指数不超过 0.6265 的上述区间内，另一列可以保留原素数权。第 146 轮实际修正项仍在覆盖区以外，下一步单独检验其真实对角能否消去。
+
+### 2026-12-16 · 第 152 轮 · 在实际修正项上消去整数对角
+
+[左侧每个位置用更小的素数段](../notes/152-unit-diagonal.md)，五枚以内的尾素数乘积仍严格大于右模数。把商移到外层后，至少一个互素位置能在每个区间内抵消。该选择保持原反射计数的精度，两种左列均适用。下一步分开处理整数相等与模意义下的反射，后者仍缺高导子估计。
