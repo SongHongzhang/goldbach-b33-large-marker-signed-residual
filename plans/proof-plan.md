@@ -54,7 +54,9 @@ flowchart TD
     DR --> K
     GR --> LG["ρ > 0.507，α + ρ ≤ 1.0855<br/>保留大公因子的四次根，直接展开差"]
     LG --> WC["完整两除数与四素数项<br/>修正含缺口子积，短积指数 &lt; 0.0231"]
-    WC --> DR
+    WC -.-> X12["⑫ 宽区间沿用二分之一下界<br/>两枚短因子可分别与同一大因子配组"]
+    WC --> TC["按短对分组<br/>分组因子至少三分之一"]
+    TC --> DR
     GR --> V["其余 α + ρ > 1.0855<br/>高乘积区仍待估计"]
     V --> K
     F -.-> X6["⑥ 裁剪后直接删密度<br/>可能漏掉线性主项"]
@@ -73,10 +75,10 @@ flowchart TD
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC paper
     class H,F,G,K,J,V,U,OG,AG,DR pending
-    class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11 excluded
-    linkStyle 0,3,4,7,11,40,49,50,51,54,61 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
+    class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12 excluded
+    linkStyle 0,3,4,7,11,40,46,51,52,53,56,63 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
 
 **小标记不超过平方根。** [跨两侧合选子积](../notes/099-joint-short.md)结合[逐模三变量比较](../notes/101-staged-markers.md)和[三变量的实际长度](../notes/102-box-lengths.md)，在 $\alpha+\rho\le S$ 时给出任意次对数节省，任意固定 $S < 197/176$。缩短左除数后，未命中任何合格子积的小标记只有一个长自由因子。余下高乘积情形要检查两次完成中短因子的合计长度。
@@ -110,6 +112,8 @@ flowchart TD
 **⑩ 分母配对后分别取绝对值。** 对 $n=2p$，[两支的二阶矩](../notes/096-parity-mass.md)都与 $n(\log n)^2$ 同阶。偶数支缩短的除数区间仍含完整的半段公因子贡献。这个障碍只涉及分别取绝对值，保留相位的目标仍然开放。
 
 **⑪ 仅靠更换求和方向。** [第 111 轮](../notes/111-oriented-pair.md)的谱界在两个正部之前已有 $\kappa-1/2$。取 $\alpha=0.5388,\rho=0.5384,\xi=i=0.0625,\tau=\sigma=0$，两侧各有指数 $0.195$ 的 $Y$ 及一枚 $Z$。这符合权重三、四的长度限制，却有 $\kappa=0.515$。这只排除用该上界覆盖所有构型，未否定其它平均估计。
+
+**⑫ 把原分组下界推广到宽区间。** [第 116 轮的长度例](../notes/116-wide-cuts.md)在两个短因子指数均为 $0.041$ 时得到 $1-B_pB_q=1/3$。这排除了在第 115 轮修正中统一取 $1/2$，原有较窄范围的结论不受影响。实际带符号和还涉及莫比乌斯函数。
 
 **仍待解决的部分。** [第 34 轮](../notes/034-box-energy.md)至[第 36 轮](../notes/036-multiple-projection.md)缩小了例外集，尚需控制每个指定偶数。图中的橙色步骤仍然开放。以上反例均未否定冻结命题。
 
@@ -255,3 +259,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 114 至 115 轮 · 扩大计数归约的乘积范围
 
 在大公因子分支[保留第二个四次根](../notes/114-retained-root.md)，使超过四分之一的附加代价完全消失。在 $h\le0.2105$ 时，内组上端可取 $\min(0.2631,0.24995+v/4)$。[短积上的二次卷积展开](../notes/115-wide-correction.md)让十五阶恒等式仍可用于更宽范围，得到完整除数的另一种归约。下一步检查两个短自由整数仍能合成短积时的分组权，并缩小修正的构型。
+
+### 2026-12-16 · 第 116 轮 · 按短对区分分组
+
+[短对使旧权重规则失效](../notes/116-wide-cuts.md)。若分组因子低于 $1/2$，一侧含两枚大因子，另一侧为 $GGYZ$ 且两枚 $G$ 的总指数小于 $0.0856$。下一步检查短对能否借助必有的缺口子积转成素数变量。
