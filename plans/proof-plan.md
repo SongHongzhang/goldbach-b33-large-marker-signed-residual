@@ -127,13 +127,14 @@ flowchart TD
     FWX --> JLX["保留实际窗口上端<br/>α + ρ ≤ 1.0780375 时删掉修正项"]
     JLX --> JLQ["余下修正拆开两除数<br/>两个自由整数与标记短因子共用截点"]
     JLQ --> DR
+    JLQ -.-> X20["⑳ 固定自由位置只重分短因子<br/>刘维尔符号保持不变"]
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
     class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX pending
-    class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19 excluded
-    linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
+    class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20 excluded
+    linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
 
 **小标记不超过平方根。** [跨两侧合选子积](../notes/099-joint-short.md)结合[逐模三变量比较](../notes/101-staged-markers.md)和[三变量的实际长度](../notes/102-box-lengths.md)，在 $\alpha+\rho\le S$ 时给出任意次对数节省，任意固定 $S < 197/176$。缩短左除数后，未命中任何合格子积的小标记只有一个长自由因子。余下高乘积情形要检查两次完成中短因子的合计长度。
@@ -195,6 +196,8 @@ flowchart TD
 **⑱ 直接用窗口、换商和两次完成删除全部修正。** [四种长度例子](../notes/132-free-remainder.md)都能避开内组窗口。即使让大素数位置自由，外部指数仍至少为 $0.5553$，在中央区间单次换商后的碰撞指数也超过 $0.27$。这里只排除沿用原分解直接套三个长度判据，带符号合计仍可能有抵消。
 
 **⑲ 已经取出两枚除数素数时，直接恢复四行粗数权。** [密度计算](../notes/134-rough-density.md)显示，在整个较远区，未加额外裁剪的粗数计数须扣掉 $256M_\Omega n\mathfrak S(n)$，其中 $M_\Omega>0$。这一反例只涉及丢掉补偿的操作，保留完整截断和时仍能消去密度。
+
+**⑳ 在自由整数多项式中换位并重分短因子。** [固定两侧自由位置和短积](../notes/147-short-parity.md)时，次数和短积的刘维尔符号决定所有非零分配的符号，加入边界限制仍同号。改变分解的次数或短积不受此限制。
 
 **仍待解决的部分。** [第 34 轮](../notes/034-box-energy.md)至[第 36 轮](../notes/036-multiple-projection.md)缩小了例外集，尚需控制每个指定偶数。图中的橙色步骤仍然开放。以上反例均未否定冻结命题。
 
@@ -440,3 +443,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 146 轮 · 较远区的修正只留乘积较大的一段
 
 [保留窗口上端的三个分支](../notes/146-joint-lengths.md)后，缺口子积迫使两个除数的指数都超过 $0.0582357$。原来用固定上端留下的低乘积部分可直接删去。余下修正中，先限制完整除数，再改用两个自由整数，恢复密度时仍有完整的短变量区间。下一步检查自由位置及短因子分配能否抵消。
+
+### 2026-12-16 · 第 147 轮 · 排除同一组自由位置内的抵消
+
+[短积的每种有序分拆都有相同符号](../notes/147-short-parity.md)。即使同时改变除数里的自由整数，也无法靠这两类置换得到反号项。下一步回到允许独立选择短系数的阶段，检查能否消去含多个素因子的整类标记。
