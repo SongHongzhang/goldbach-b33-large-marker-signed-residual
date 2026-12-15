@@ -43,7 +43,8 @@ flowchart TD
     MS --> RF2["四素数计数<br/>保留 S 与模数差限制"]
     RF2 --> K
     GR --> DS["较平衡部分 · 先检验除数子积间距<br/>莫比乌斯卷积拆除数"]
-    DS --> DR["四素数主项与两自由整数修正<br/>修正的短系数乘积指数 &lt; 0.01028"]
+    DS --> RC["两自由整数修正 · 短积指数 &lt; 0.01028<br/>用完整粗数筛展开标记"]
+    RC --> DR["四素数主项与粗合数修正<br/>修正中至少一枚素因子在三个短区间内"]
     DR --> K
     GR --> V["其余 α + ρ > 1.0778<br/>高乘积区仍待估计"]
     V --> K
@@ -63,10 +64,10 @@ flowchart TD
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC paper
     class H,F,G,K,J,V,U,OG,AG,DR pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10 excluded
-    linkStyle 0,3,4,7,11,39,40,41,44,51 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
+    linkStyle 0,3,4,7,11,40,41,42,45,52 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
 
 **小标记不超过平方根。** [跨两侧合选子积](../notes/099-joint-short.md)结合[逐模三变量比较](../notes/101-staged-markers.md)和[三变量的实际长度](../notes/102-box-lengths.md)，在 $\alpha+\rho\le S$ 时给出任意次对数节省，任意固定 $S < 197/176$。缩短左除数后，未命中任何合格子积的小标记只有一个长自由因子。余下高乘积情形要检查两次完成中短因子的合计长度。
@@ -226,6 +227,6 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 
 此前子积上端固定在四分之一以下，乘积指数到 $17/16$ 附近出现两个缺口。[按顺序加入两除数](../notes/105-moving-ceiling.md)后，完整模数差可以支付越过四分之一的代价。在 $\rho>0.507$ 且 $3\alpha+5\rho\le4.2494$ 时，四素数归约可扩至 $\alpha+\rho\le1.0778$。更平衡时仍缺余量，下一步检验能否把除数再分解以缩短相邻子积的距离。
 
-### 2026-12-16 · 第 106 轮 · 分解除数并保留双自由整数修正
+### 2026-12-16 · 第 106 至 107 轮 · 分解除数并保留粗合数修正
 
-平衡处的间距可通过[短莫比乌斯卷积](../notes/106-divisor-steps.md)缩小。对 $\rho>0.507,\ \alpha+\rho\le1.0778$，除四素数计数外只需保留两个自由除数和两份短系数的修正。完整除数与自由部分用两道不同阈值，以便去密度。修正要求 $3\alpha+5\rho>4.2496$，下一步用完整粗数筛展开修正中的素数标记，检查两个长度缺口。
+平衡处的间距可通过[短莫比乌斯卷积](../notes/106-divisor-steps.md)缩小。对 $\rho>0.507,\ \alpha+\rho\le1.0778$，除四素数计数外只需保留两个自由除数和两份短系数的修正。完整除数与自由部分用两道不同阈值，以便去密度。修正要求 $3\alpha+5\rho>4.2496$，按[完整粗数筛](../notes/107-rough-cross.md)换权后，两个纯双素数标记恰好抵消。下一步检查出现缺口子积时能否把每个素因子位置换成带短系数的自由整数。
