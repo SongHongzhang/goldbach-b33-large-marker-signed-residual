@@ -47,7 +47,10 @@ flowchart TD
     RC --> DR["四素数主项与修正的合计下界"]
     DS --> SP["同时展开两种标记权<br/>无缺口部分抵消，短积指数 &lt; 0.0154"]
     SP --> JW["给两自由除数各赋权重一<br/>同时限制权重三和四的子积"]
-    JW --> DR
+    JW --> OP["两侧各取最长标记自由整数<br/>两次完成后余权重合计至少六"]
+    OP -.-> X11["⑪ 仅靠更换求和方向<br/>外部乘积指数达到一半时无节省"]
+    OP --> SQ["交换最长自由整数与同侧商<br/>比较两份密度，每侧余权重至少二"]
+    SQ --> DR
     DR --> K
     GR --> V["其余 α + ρ > 1.0778<br/>高乘积区仍待估计"]
     V --> K
@@ -67,10 +70,10 @@ flowchart TD
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ paper
     class H,F,G,K,J,V,U,OG,AG,DR pending
-    class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10 excluded
-    linkStyle 0,3,4,7,11,43,44,45,48,55 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
+    class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11 excluded
+    linkStyle 0,3,4,7,11,40,46,47,48,51,58 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
 
 **小标记不超过平方根。** [跨两侧合选子积](../notes/099-joint-short.md)结合[逐模三变量比较](../notes/101-staged-markers.md)和[三变量的实际长度](../notes/102-box-lengths.md)，在 $\alpha+\rho\le S$ 时给出任意次对数节省，任意固定 $S < 197/176$。缩短左除数后，未命中任何合格子积的小标记只有一个长自由因子。余下高乘积情形要检查两次完成中短因子的合计长度。
@@ -100,6 +103,8 @@ flowchart TD
 **⑨ 只用反射矩阵和收缩标量的张量度量。** [交换两列的例子](../notes/094-odd-projection.md)保持全部局部值、几何值和无穷处范数。在同一实权 $(1,-1)$ 上，二次型从 $2$ 变成 $-2$。这排除只靠这些大小判断任意权的符号。联合编码对角量和反射项、使用原权的额外算术性质仍有可能。
 
 **⑩ 分母配对后分别取绝对值。** 对 $n=2p$，[两支的二阶矩](../notes/096-parity-mass.md)都与 $n(\log n)^2$ 同阶。偶数支缩短的除数区间仍含完整的半段公因子贡献。这个障碍只涉及分别取绝对值，保留相位的目标仍然开放。
+
+**⑪ 仅靠更换求和方向。** [第 111 轮](../notes/111-oriented-pair.md)的谱界在两个正部之前已有 $\kappa-1/2$。取 $\alpha=0.5388,\rho=0.5384,\xi=i=0.0625,\tau=\sigma=0$，两侧各有指数 $0.195$ 的 $Y$ 及一枚 $Z$。这符合权重三、四的长度限制，却有 $\kappa=0.515$。这只排除用该上界覆盖所有构型，未否定其它平均估计。
 
 **仍待解决的部分。** [第 34 轮](../notes/034-box-energy.md)至[第 36 轮](../notes/036-multiple-projection.md)缩小了例外集，尚需控制每个指定偶数。图中的橙色步骤仍然开放。以上反例均未否定冻结命题。
 
@@ -237,3 +242,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 108 至 110 轮 · 同时比较两种标记的分组系数
 
 [十五阶展开](../notes/108-short-polynomial.md)在短积超过单因子截点时仍能恢复系数。直接在第 106 轮的差中使用，无缺口部分的两次负号精确相消，余下自由整数必须带有缺口子积。[整数权重](../notes/109-group-weights.md)给出 $1/2\le1-B_pB_q\le1$。[把两个自由除数一起检验](../notes/110-joint-ranks.md)后，所有权重三子积的自由补积指数都超过 $0.99994$。莫比乌斯权及位置数的交错符号仍在。下一步检验较长自由整数可否通过两次完成消去，并核对剩余构型。
+
+### 2026-12-16 · 第 111 至 112 轮 · 让最长的自由整数改作商
+
+[比较两个求和方向](../notes/111-oriented-pair.md)能消去外部乘积指数不超过 $0.49998$ 的部分，但换向无法越过一半。[交换最长自由整数与商](../notes/112-swap-quotient.md)改变了参与碰撞估计的模数。两份密度通过同一个调和积分比较后，余权重零和一的单侧都可消去。现在余权重合计至少六且每侧至少二。下一步在余权重二时少放一个除数，检验新碰撞界。
