@@ -155,15 +155,16 @@ flowchart TD
     PPX --> JBX["两侧标记的子积共用窄带<br/>按右标记位置和左长度消去短模基准"]
     JBX --> FCX["两边所有大素数都减去整除平均<br/>只余两个互素精确分母与短截断和"]
     FCX --> DLX["两个精确分母接近 pU、qU<br/>公因子至多为 exp((log n)^ε)"]
-    DLX --> DR
+    DLX --> ESX["公共素数按局部系数分配<br/>成对频率给出两个模逆正弦和"]
+    ESX --> DR
     SHX -.-> X21["㉑ 逐项换列后只用长模计数非负<br/>短模基准远超线性尺度"]
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21 excluded
-    linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,148 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
+    linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,149 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
 
 **小标记不超过平方根。** [跨两侧合选子积](../notes/099-joint-short.md)结合[逐模三变量比较](../notes/101-staged-markers.md)和[三变量的实际长度](../notes/102-box-lengths.md)，在 $\alpha+\rho\le S$ 时给出任意次对数节省，任意固定 $S < 197/176$。缩短左除数后，未命中任何合格子积的小标记只有一个长自由因子。余下高乘积情形要检查两次完成中短因子的合计长度。
@@ -566,3 +567,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 171 轮 · 两个精确分母都集中在除数上端
 
 [把短截断并入分母](../notes/171-denom-localization.md)，两侧系数都由除数上端的互素莫比乌斯和给出。大公因子可平均删除，新分母不一定互素。下一步在最小公倍数上合并频率，先计算公共素数造成的局部系数，再截到低频。
+
+### 2026-12-16 · 第 172 轮 · 把两个精确分母的相关写成两端的正弦和
+
+[先分配每枚公共素数，再给两端各取半权](../notes/172-endpoint-sines.md)，得到互素模数上的两个同号正弦项，频率限于两模数之积除以 n 再乘对数幂。下一步检验小频率能否用互反后的合计和模逆平均控制，避免对两项过早取绝对值。
