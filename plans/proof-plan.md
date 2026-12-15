@@ -149,14 +149,16 @@ flowchart TD
     SWX --> SHX["右除数位置只取单素数<br/>长模数计数减非负短模基准"]
     SHX --> SSX["先合并光滑除数再按右商选列<br/>两份非负计数均为 o(n log n)"]
     SSX --> DR
+    SHX --> SEX["保留短因子符号，计算右除数上端的主项<br/>单素数上界等价于合数下界"]
+    SEX --> DR
     SHX -.-> X21["㉑ 逐项换列后只用长模计数非负<br/>短模基准远超线性尺度"]
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21 excluded
-    linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,141 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
+    linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,143 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
 
 **小标记不超过平方根。** [跨两侧合选子积](../notes/099-joint-short.md)结合[逐模三变量比较](../notes/101-staged-markers.md)和[三变量的实际长度](../notes/102-box-lengths.md)，在 $\alpha+\rho\le S$ 时给出任意次对数节省，任意固定 $S < 197/176$。缩短左除数后，未命中任何合格子积的小标记只有一个长自由因子。余下高乘积情形要检查两次完成中短因子的合计长度。
@@ -535,3 +537,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 163 轮 · 先合并光滑除数，再选左标记
 
 [先合并小素数除数](../notes/163-smooth-switch.md)，用反演把依赖于右商的选列重新写成可估的模数权。光滑部分的截断和可还原到原来的支集与二阶矩。两份非负计数均降至 $o(n\log n)$，仍须比较它们的差。下一步保留合计中的符号，检验短模基准是否只由右除数上端决定。
+
+### 2026-12-16 · 第 164 轮 · 带符号基准只取右除数上端的截面
+
+[带符号短模基准](../notes/164-signed-endpoint.md)在两种左列上都化为正截面积分乘奇异级数。于是同一修正既可由单素数标记的上界控制，也可由合数标记的下界控制。下一步在每个左标记长度上按局部比例合并两列，检查是否能消去整个短模基准。
