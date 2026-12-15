@@ -108,10 +108,12 @@ flowchart TD
     MC --> RCX["保留整数截点消去主特征<br/>只在右侧用四次与二十八次矩"]
     S0 --> RCX
     RCX --> DR
+    RCX --> SVX["修正项展开周期方差<br/>非零移位按三角权合计，任意固定 c ＜ 1"]
+    SVX --> DR
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX paper
     class H,F,G,K,J,V,U,OG,AG,DR pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
@@ -124,6 +126,8 @@ flowchart TD
 **完整除数的另一种归约。** 在 $\rho>0.507,\ \alpha+\rho\le1.0855$ 时，[同时展开两种标记权的差](../notes/115-wide-correction.md)，保留完整的 $\mu(d)\mu(j)$。所得四素数项不裁剪，修正要求 $\min(\xi,i)>0.0394+\tau$。可再[消去标记短因子](../notes/117-rough-positions.md)，此时各位置的最小素因子超过 $n^{0.0392}$。合并分划后，[按同类有序素数求和](../notes/119-type-bounds.md)的系数绝对值至多为一。还可[分两次检查内组](../notes/120-wide-divisors.md)，在除数中保留一枚大素数和一个无权整数。另一选择是先在原始宽区间修正中[交换最长自由整数与商](../notes/122-wide-swap.md)。这要求在分划前处理，不能直接在带素因子限制的变量上使用。再[重算保留的分划](../notes/123-separated-weight.md)，得到两个单侧权的乘积，完整除数不再受联合窗口限制。[配对除数](../notes/124-divisor-pair.md)还允许去掉最小素因子限制。也可[逐个处理短系数混合项](../notes/125-mixed-marker.md)，每侧减去任意支在 $n^{0.12495}$ 内的约数级系数与无权整数的卷积，再研究两个差权的合计。[换商前后的窗口相接](../notes/127-joint-density.md)后，短因子到 $n^{0.06655}$ 时可与完整除数联合赋权。双侧改权须从差权合计里扣掉改权密度。另一选择是[利用标记指数差换商](../notes/129-longer-short-factor.md)，在 $\alpha-\rho\ge0.00005$ 时把大侧短端扩大到 $0.18745$，两侧改用带大素因子的非负粗合数权。当 $\alpha-\rho\ge0.06255$ 时，[大侧短端再增十六分之一](../notes/130-second-gap.md)。按完整除数指数 $D=\log_n d,\ I=\log_n j$ 分成两项，各自的区间端点都与标记分解无关。修正中可将右侧四类余因子[合成一个截断和](../notes/131-gap-weights.md)，再用[一个或两个自由整数](../notes/132-free-remainder.md)保留符号。若改为保留整个截断和，则可在[两个除数中同时取一枚大素数](../notes/133-prime-divisors.md)。双侧取素数后也可用[相对截点](../notes/135-matched-cuts.md)保留余因子上的素数结构，仍需处理解数对余因子的依赖。
 
 **较远区的特征配对。** [按原区域单估主特征](../notes/136-right-conductor.md)，非主特征只需在右侧取得幂次节省。两项可只留导子大于 $n^c$ 的反射配对， $0 < c < 0.488525\times42/23$ 固定。左右权不同，仍须估计大导子的带符号乘积。
+
+**修正项的周期方差。** [按商的差值求和](../notes/137-shift-variance.md)可把修正项的门槛推至每个固定的 $c < 1$，但零差仍留下与周期成正比的误差。
 
 **全和的另一条路线。** 在删去低标记整条带之后，可以直接使用[奇特征投影](../notes/094-odd-projection.md)。高导子奇特征能量的上界与三块合计下界各自足够。结合一般导子的 Weyl 界与[大值集上的混合矩](../notes/100-conductor-moments.md)，已经可以删去导子不超过 $n^c$ 的部分，其中 $0 < c < 13/16$ 固定。若另加 Dirichlet GRH，门槛可推到 $n^{1-o(1)}$。两种情况下仍缺少与对角量系数一相匹配的上界。也可[加入偶特征并估计主特征](../notes/095-frequency-layers.md)，在模 $n$ 的傅里叶展开中同时去掉约化分母不超过相应门槛的频率，余项是复平方的带符号和。
 
@@ -387,3 +391,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 136 轮 · 较远区的单侧特征矩与主特征
 
 [右侧分开标记与除数](../notes/136-right-conductor.md)后，较远区两项都缩到高导子配对。下一步把右侧平方展开为同余差，检验非零移位的密度能否与常数投影相消。
+
+### 2026-12-16 · 第 137 轮 · 用非零移位的密度控制修正项的周期方差
+
+[非零移位的密度抵消常数投影](../notes/137-shift-variance.md)，两个不同的余因子带各有可用的内组。四素数项缺少这种内组，下一步将全部移位与泊松频率合并。
