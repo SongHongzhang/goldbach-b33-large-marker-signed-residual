@@ -141,10 +141,12 @@ flowchart TD
     DUX --> CRX
     OSX --> DTX["右列先减小模密度<br/>有理数平移交叉平方和由闭路矩控制"]
     DTX --> CRX
+    DTX --> ACX["固定共同截距并保留外组倍数<br/>可移出指数至 0.0139 的独立素数"]
+    ACX --> DR
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
@@ -484,3 +486,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 153 轮 · 同时限制一族高导子交叉项
 
 [乘法平移的闭路矩](../notes/153-dilation-trace.md)允许左侧保留实际的长模数。先对右列减去小模周期项，合计非零移位后，只需控制整数比例相等的矩阵。超过给定对数阈值的平移至多有对数幂个，指定的反射仍可能例外。下一步把左侧一个小因子移到反射中，在短输入窗重新计算两份右列的内积。
+
+### 2026-12-16 · 第 154 轮 · 从整群平移改为固定截距
+
+[两份右列共用截距](../notes/154-affine-cross.md)时，不同的素数只给一个移位。柯西前保留两个整倍数条件，指数上端可达 0.0139，足以处理左除数的短因子。下一步在实际修正项中选首枚合格素数，并检查短因子与左商合并后的端点。
