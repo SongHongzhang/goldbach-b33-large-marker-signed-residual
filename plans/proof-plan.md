@@ -165,10 +165,13 @@ flowchart TD
     MBN --> RIN["右素数区间两端的对数比固定<br/>整个修正项只用长支，除数条件独立"]
     RIN --> DR
     SHX -.-> X21["㉑ 逐项换列后只用长模计数非负<br/>短模基准远超线性尺度"]
+    RIN --> PBX["每个短因子单独抵消短支<br/>换列后比较同一商上的两段素数"]
+    SHX --> PBX
+    PBX --> DR
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
@@ -602,3 +605,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 178 轮 · 让右素数区间的两端保持固定的对数比
 
 [本轮推导](../notes/178-ratio-interval.md)补回旧联合带外可估计的长短差。把右素数区间的下端取为上端的 11/12 次方，素数倒数和的主项与短因子无关，故整个修正项的短支可消去。两种左列都适用，右标记与莫比乌斯系数仍有符号。下一步检验能否从新的右商权得到额外的局部抵消，并查明其与粗数左列的相关。
+
+### 2026-12-16 · 第 179 轮 · 每个短因子上的两段素数精确抵消
+
+[本轮推导](../notes/179-prime-balance.md)把右素数的一段改成两段，按实际倒数和的比值逐短因子消去基准。允许先按符号换列，两段都只用单素数。剩余目标是比较同一商上的两份非负计数。下一步先合并光滑除数，检验计数的规模。
