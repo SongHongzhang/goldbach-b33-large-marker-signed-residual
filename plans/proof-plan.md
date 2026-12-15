@@ -161,15 +161,16 @@ flowchart TD
     TSN --> SWN["光滑切段后改用长内组<br/>频率指数至少 13/64 减任意固定小量"]
     SWN --> FFN["完整同余类给出无互素限制的频率<br/>长短差中右短因子出现移动下端"]
     FCX --> FFN
-    FFN --> DR
+    FFN --> MBN["移动下端可使局部基准变负<br/>有内根时加权消掉该处基准"]
+    MBN --> DR
     SHX -.-> X21["㉑ 逐项换列后只用长模计数非负<br/>短模基准远超线性尺度"]
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21 excluded
-    linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,154 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
+    linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,155 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
 
 **小标记不超过平方根。** [跨两侧合选子积](../notes/099-joint-short.md)结合[逐模三变量比较](../notes/101-staged-markers.md)和[三变量的实际长度](../notes/102-box-lengths.md)，在 $\alpha+\rho\le S$ 时给出任意次对数节省，任意固定 $S < 197/176$。缩短左除数后，未命中任何合格子积的小标记只有一个长自由因子。余下高乘积情形要检查两次完成中短因子的合计长度。
@@ -592,3 +593,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 176 轮 · 从完整同余计数得到没有互素限制的频率
 
 [本轮推导](../notes/176-free-frequencies.md)回到完整整除计数减密度，原移位与两分母同除公因子，全部正频率直接适用两种内组。新限制可带回粗数商上的整数计数。下一步核对移动下端对短模基准的影响，尤其是内部边界是否也有主项。
+
+### 2026-12-16 · 第 177 轮 · 移动下端的第二个主项
+
+[本轮推导](../notes/177-moving-boundary.md)计算右短因子下端的主项。根右斜率为一时局部系数为负，直接沿用原基准会漏项。有内根的部分可在两支同加非负权，使该部分的短模主项逐点为零。下一步检验没有内根的部分能否换用其它可删区，或保留完整基准后比较长支。
