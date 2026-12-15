@@ -120,10 +120,13 @@ flowchart TD
     EGX --> PLX["按单位层重算小模密度<br/>精确导子奇偶投影各得对角主项一半"]
     PLX --> CRX["带回左权<br/>检验高导子的交叉项"]
     CRX --> DR
+    YS --> BCX["左标记也用截断莫比乌斯和<br/>四枚 X 素数需修正三种配对"]
+    BCX --> BCS["修正项改为四块与六块卷积<br/>各块独立去粗，仍须合计"]
+    BCS --> DR
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
@@ -141,7 +144,9 @@ flowchart TD
 
 **四素数项的周期方差。** [移位和泊松频率相乘](../notes/138-pooled-shifts.md)，在平方之前合计全部非零差。两个除数同时作内组时，门槛可取任意固定 $0 < c < 0.97705$。再取较小素因子可到 $0.9883674$。
 
-**精确分母上的零差。** 两份修正右权在[所有非零移位](../notes/141-period-reflection.md)上均省任意次对数。[按精确分母合计误差绝对值](../notes/142-exact-grid.md)，允许各分母独立平移。未平移时差投影主项是实际对角乘 $\varphi(M)/N$，反射投影无主项。[各单位层的本原导子](../notes/143-primitive-layers.md)上，奇偶投影各取导子主项的一半，误差绝对值可合计。下一步检验左权能否保留同一消去。
+**精确分母上的零差。** 两份修正右权在[所有非零移位](../notes/141-period-reflection.md)上均省任意次对数。[按精确分母合计误差绝对值](../notes/142-exact-grid.md)，允许各分母独立平移。未平移时差投影主项是实际对角乘 $\varphi(M)/N$，反射投影无主项。[各单位层的本原导子](../notes/143-primitive-layers.md)上，奇偶投影各取导子主项的一半，误差绝对值可合计。换回左权时，一枚大素因子与其补积可能同时越过分组上端。
+
+**较远区的另一种交叉计数。** [两侧同时改为有序卷积](../notes/144-block-convolution.md)，用 $A,B,C$ 表示三个区间上的截断和。修正项的左权是 $A^2/2-B^4/4$，右权是 $A(B+C)$，仍保留两个标记的对数与完整除数。四枚同带素数给出系数 $-3$，只取第一项会得到 $+3$。下一步检验六块项的实际支持和两种分拆能否共同抵消。
 
 **原权分区也可按导子截断。** [合并非零移位后分两段数差值](../notes/140-marker-variance.md)，较小标记上端 $s\le93/169$ 时，可去掉 $0 < c < \min(1,2-2s)$ 对应的低导子或共同网格低分母，前缀一致。 $H_1$ 可取每个固定 $c < 1$， $H_2$ 可到 $c < 0.9532$。大导子和超出标记上端的部分仍需合计。
 
@@ -423,3 +428,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 141 至 143 轮 · 从小导子截断转到全网格
 
 [保留实际移位](../notes/141-period-reflection.md)后最短移位也有谱余量。[先补密度零点再作整网格正交](../notes/142-exact-grid.md)免去约数个数的损失。[单位条件容斥和导子反演](../notes/143-primitive-layers.md)只损失固定次对数。右侧自相关可越过原来的分母和导子门槛，下一步定位换回左权时丢失的条件。
+
+### 2026-12-16 · 第 144 轮 · 两侧改为独立块的卷积
+
+[左右同时使用截断和](../notes/144-block-convolution.md)后，右边存在缺口子积使两边都没有极短素因子。左边若无大素因子，只可能有四枚同带素数。按有序配对修正系数后，各块可单独解除粗数条件。下一步拆出六块项与四块项重合的部分。
