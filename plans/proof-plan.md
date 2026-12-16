@@ -447,13 +447,14 @@ flowchart TD
     MM301 --> MD301["待证 R′ · 所有窗口都未命中的有理移位平均"]
     MD301 --> RR303["按真实分母合并权，R 足以越过交点"]
     RR303 --> H
+    MD301 -.-> X38["㊳ 对未命中项逐个取绝对值<br/>三素数项的实部正负两侧都超标"]
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
     class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC,CWW,AMP,CUF,ALLF,EXR,USM,CLY,CDDV,CND,HBT,EBT,TBT,PCP,PCI,PCG,MDT,MDG,DLG,DLF,ART,SHP,QEG,RDR,TPG,IDV,RCP,MSP,SWI,SWV,SPA,PED,SHR,TSW,WIT,ERM,SMC260,RBG261,TPD262,INW263,DMX264,QMT265,MW266,SM267,SI268,HT269,RS270,TS272,MA273,SF275,RM276,PW278,DH278,ES281,SF283,PB284,WD287,BC288,SB289,SS290,SH291,PG292,AB293,SL294,RM295,LF296,SG297,UB298,MW299,MM301,RR303,SDM paper
     class MD301,UT298,H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU,DLT,ARK,LNR,TPB,IDH pending
-    class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26,X27,X28,X29,X30,X31,X32,X33,X34,X35,X36,X37 excluded
-    linkStyle 0,3,4,7,11,41,47,55,66,69,74,75,79,81,85,86,87,90,97,120,157,165,170,176,179,194,310,315,326,339,342,386,392,401,406,407,433 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
+    class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26,X27,X28,X29,X30,X31,X32,X33,X34,X35,X36,X37,X38 excluded
+    linkStyle 0,3,4,7,11,41,47,55,66,69,74,75,79,81,85,86,87,90,97,120,157,165,170,176,179,194,310,315,326,339,342,386,392,401,406,407,433,438 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
 
 **双侧约数反演。** [由大素数的商反演两侧的权](../notes/249-short-interpolation.md)给出直接处理完整矩形的另一条路线。取 $D$ 为平方根除以充分大的固定次对数。消去含大于 $n/D$ 的素因子的点后，余权的反射下界与原目标等价。[可移动的除数区间](../notes/252-sparse-windows.md)与[逐行分离](../notes/253-conductor-reassembly.md)还可直接删去命中区间的点。恰有一枚小素因子的正值至少有三枚短素因子，粗数正值至少有四枚。[按约数个数排序](../notes/254-sparse-parts.md)还可同时删去小素因子部分落入调和稀疏集合的点。[两个截点配对](../notes/255-paired-edges.md)把含极小素因子的非零点限制到两段除数窗口。[放宽双线性权的长度](../notes/256-short-rows.md)后，最大素因子不超过 $U$ 的行也能处理。[允许少数素数通过筛](../notes/257-tolerant-sieve.md)后，在不同小素因子数至多 $0.003\log L$ 时，删极小素因子与近根除数无需小素因子部分的大小限制。[合并同一除数的系数](../notes/258-witness-weights.md)后，含极小素因子这支可提高到 $0.0034\log L$。[缩短反演截点并合并模数](../notes/259-edge-removal.md)后，对含极小素因子的点，不限种数即可去掉 $D$ 窗口。只剩 $U$ 窗口的带符号和。[用最小公倍数截断，提出整个光滑部分](../notes/260-smooth-cut.md)后， $U$ 窗口只需在剩下的粗因子上找除数。[只限制粗因子的种数](../notes/261-rough-budget.md)时，在 $Y=\exp(L^{0.015})$ 的例子中只要求 $(Y,U]$ 内至多 $0.0015\log L$ 种素因子。[用两个素因子的差分消去三因子代价](../notes/262-two-prime-difference.md)后，同一例子中种数上限升为 $0.00165\log L$。[在反演系数内部再找一个短窗口](../notes/263-inner-window.md)，最小素因子在 $Y$ 与 $\exp(L^{0.016})$ 之间的点可另按 $0.0036\log L$ 的上限删除。[用短区间约数个数的最大值控制整个余权](../notes/264-divisor-maximum.md)，将逐点代价改成 $L(1+\omega(m))^2 Q(m)^3$，其中 $Q$ 只数区间比不超过最小素因子的平方自由约数。[固定一个约数，按约分后素因子的跨度估计三次矩](../notes/265-window-moment.md)，三次矩不再损失固定次对数，指定近根窗口的上限提高到 $0.0037\log L$ 且只计到筛限。[合并随光滑部分移动的窗口](../notes/266-moving-window.md)后，可只用一侧的调和和控制两种反射，近根处可对两个素因子段分别限制种数。[短区间约数最大值的调和矩精确指数](../notes/267-sharp-moment.md)给出权重限制的准确边界。三次矩的临界值是 $3/7$，一阶矩为 $1$。[保留小素因子段的截断积分，去掉近根条件](../notes/268-smooth-integral.md)后，小段非空时可直接在 $U$ 窗口限制两段种数。[用完全乘性权恢复截断和的全部支集指数](../notes/269-harmonic-tilt.md)后，移动窗口的允许指数由 $\eta/2$ 提高到 $\eta$，指定近根窗口的种数上限可取 $0.010\log L$。[从补除数的实际截点扩大平方根窄带](../notes/270-reverse-scale.md)后，反演允许 $0 < \xi < \delta < \eta/(2-\eta)$，删点另验各自条件。[平方根窄带的非负上界在四种符号下都达到同一指数](../notes/271-band-obstruction.md)。超过该宽度必须改变第 53 轮的放宽步骤或保留抵消。[筛前保留两枚标记](../notes/272-three-sieve.md)后，第 79 轮短变量估计与第 252 轮三重筛给出 $0 < \xi < \delta < \eta$。
@@ -483,6 +484,8 @@ flowchart TD
 ㉝ [真实移位方程中四种符号的匹配下界](../notes/274-stable-signs.md)。对几乎所有偶数，即使保留原移位方程，两个商的每种符号搭配也达到第 273 轮的面积指数。一侧换成粗数时，另一侧的两种符号各达到第 272 轮的指数。只对这些非负量作上界不能再省固定次对数，带符号的差仍可研究。
 
 ㊱ [幂区间组合的共同见证](../notes/286-band-signs.md)。所有允许的幂区间在同一批三因子见证上逐点给出原截断和，系数和为一的组合无法改变。因而几乎所有偶数上只靠这种组合压低单个负符号质量不可行，未排除不同符号抵消。
+
+㊳ [三素数项的正负部](../notes/305-prime-mass.md)。把绝对值移到未命中的三重和内，即使只选分母一和真实移位，正部与负部各自的合计均至少为 $n^{1/11}/\log^5(2n)$ 的常数倍。不能仅用未命中项的稀少性。这不否定带符号的平均 (R′)。
 
 ㊲ [临界盒的合并权](../notes/299-merged-weights.md)。若第一、二因子的乘积可任意赋权，第三因子也可任取符号，则在两个素因子构成的模数上，正比例的单位参数使和至少为模数除以对数平方的量级。这里可逐单位参数选乘积权。此下界没有排除三份光滑权，也未单独排除只放宽其中一组的估计。
 
@@ -1295,4 +1298,8 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 
 ### 2026-12-16 · 第 301–304 轮 · 保留小模数的平均
 
-[导子分组](../notes/300-conductor-mean.md)改进了联合例外数，仍可能漏掉指定移位。[混合平均](../notes/301-mixed-moduli.md)改为固定大素数，在平方内同时留下小模数和一个乘积因子，允许逐模选单位参数。令 $B=n^{1/176}$。[首次达到下界](../notes/302-divisor-window.md)把单个素因子的条件放宽到三边乘积有任一 $[B^{22},B^{26}]$ 内的约数。未命中项包括三边均为大素数的情形。[实际分母](../notes/303-rational-residue.md)把越过交点的充分条件缩到未命中项在真实有理移位上的加权平均 (R)，可同时合计两种模数因子和分母。[移动窗口](../notes/304-moving-windows.md)利用小模数的所有可用分解，得到等价条件 (R′)。下一步按余下乘积的素因子结构复核临界形状。全体逐模估计 (U) 仍是一条独立的充分路线。
+[导子分组](../notes/300-conductor-mean.md)改进了联合例外数，仍可能漏掉指定移位。[混合平均](../notes/301-mixed-moduli.md)改为固定大素数，在平方内同时留下小模数和一个乘积因子，允许逐模选单位参数。令 $B=n^{1/176}$。[首次达到下界](../notes/302-divisor-window.md)把单个素因子的条件放宽到三边乘积有任一 $[B^{22},B^{26}]$ 内的约数。未命中项包括三边均为大素数的情形。[实际分母](../notes/303-rational-residue.md)把越过交点的充分条件缩到未命中项在真实有理移位上的加权平均 (R)，可同时合计两种模数因子和分母。[移动窗口](../notes/304-moving-windows.md)利用小模数的所有可用分解，得到等价条件 (R′)。全体逐模估计 (U) 仍是一条独立的充分路线。
+
+### 2026-12-16 · 第 305 轮 · 未命中项仍须保留符号
+
+[三素数下界](../notes/305-prime-mass.md)排除逐项取绝对值。乘积在几乎所有所选模数的单位群上均方分布良好，但核的正、负两侧都大。下一步保留小模数间的交叉项，检验对整条最短边做混合平均时的非零频。
