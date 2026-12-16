@@ -216,11 +216,17 @@ flowchart TD
     RSC --> CMT["固定左权后估计不同平移的内积<br/>得到公共三角多项式乘子界"]
     CMT --> HAC["公共整数倍上的区间并<br/>端点和系数只付区间数平方根"]
     HAC --> DR
+    S1 --> OSC["回到原右除数的莫比乌斯和<br/>不同目标整数共用左权"]
+    OSC --> GES["任意固定对数精度<br/>每倍比段修正项至多对数幂个例外"]
+    CMT --> GES
+    GES --> XSG["仍须逐个控制例外整数<br/>以及四素数项"]
+    S0 --> XSG
+    XSG --> DR
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC paper
-    class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX pending
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES paper
+    class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169,175,178,193 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
@@ -731,3 +737,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 210–212 轮 · 原频率上的公共区间
 
 [非零移位相关](../notes/210-right-shifts.md)在完整周期上只余相同的既约频率，缺位项的计数误差可统一分组。由此得到[公共乘子界](../notes/211-common-multiplier.md)和[公共区间并估计](../notes/212-hard-arcs.md)。在公共整数倍的原频率上可删正幂条总长足够小的区间，仍缺满圆的合计。逐模独立选取的左商弧不能直接代入该式。下一步检验两种截频的交集和变动目标整数时的大相关个数，单个指定整数仍须另证。
+
+### 2026-12-16 · 第 214 轮 · 原修正项的全频例外集
+
+[两类截频的交集](../notes/213-joint-arcs.md)在对数幂个区间上可控，仍缺满圆合计。回到第 130 轮的原修正项，保留右除数两截点之间的莫比乌斯权，直接消去小模密度。不同目标整数的右列可在非零差上作内积，左侧截点则可统一分离。由此得到[全频修正项的对数幂例外集](../notes/214-signed-exceptions.md)。这改变了不在例外集中的整数所需的估计，仍未控制指定偶数。下一步检验四素数项能否取得同类界，另须排除例外整数上的负贡献。
