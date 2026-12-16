@@ -33,7 +33,7 @@ A(m,ad)&=\sum_{\substack{j\mid u\\B < adj\le D}}
 
 这里 $\mathrm{rad}(a)$ 为不同素因子的乘积。允许 $ad>U$，也允许 $a>D$。新权在 $a$ 为素数时还原上轮的权。
 
-## 为什么只剩 $a$ 的倍数
+## 为什么只剩光滑部分的倍数
 
 令 $f(r)=\mathbf1_{r\mid m}$。对正整数 $t$ 置
 
