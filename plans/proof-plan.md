@@ -222,10 +222,13 @@ flowchart TD
     GES --> XSG["仍须逐个控制例外整数<br/>以及四素数项"]
     S0 --> XSG
     XSG --> DR
+    S0 --> SPC["固定一个目标整数<br/>将其余目标的移位放入同一个平方"]
+    SPC --> SPC2["单指标谱估计<br/>四素数项例外指数 0.08545 加任意小量"]
+    SPC2 --> XSG
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2 paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169,175,178,193 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
@@ -741,3 +744,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 214 轮 · 原修正项的全频例外集
 
 [两类截频的交集](../notes/213-joint-arcs.md)在对数幂个区间上可控，仍缺满圆合计。回到第 130 轮的原修正项，保留右除数两截点之间的莫比乌斯权，直接消去小模密度。不同目标整数的右列可在非零差上作内积，左侧截点则可统一分离。由此得到[全频修正项的对数幂例外集](../notes/214-signed-exceptions.md)。这改变了不在例外集中的整数所需的估计，仍未控制指定偶数。下一步检验四素数项能否取得同类界，另须排除例外整数上的负贡献。
+
+### 2026-12-16 · 第 215 轮 · 从等差移位到任意例外集
+
+四素数项不能沿用修正项的小内组。改把[任意不同的非零移位](../notes/215-sparse-shifts.md)放在一次平方内，差值只作一个谱指标。结合第 214 轮，较远区原计数在每个倍比段只剩至多规模为段长的 0.08545 次方乘任意小幂次的例外集。完全碰撞仍限制可用的最小集合大小。下一步检验原素数标记的适用范围，逐个偶数仍须处理碰撞或另取路线。
