@@ -336,13 +336,14 @@ flowchart TD
     ARK -.-> X29["㉙ 只靠三比值、奇性和二四次矩<br/>短分数模型在光滑核上仍触线"]
     ARK --> SHP["六次矩控制真实相位<br/>高度低于 √(q/2) 的单位方向已省"]
     SHP --> QEG["核上分组与原模能量<br/>只余接近原模数的约数"]
-    QEG --> RDR["待估非单位叉积和单条短关系<br/>素数模只剩后者及其倍数"]
-    RDR --> OG
+    QEG --> RDR["叉积约分与提升质量<br/>任意模数只剩一条独立短关系"]
+    RDR --> LNR["待排除同时出现的大量有序对<br/>第二条独立关系长出固定幂次"]
+    LNR --> OG
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC,CWW,AMP,CUF,ALLF,EXR,USM,CLY,CDDV,CND,HBT,EBT,TBT,PCP,PCI,PCG,MDT,MDG,DLG,DLF,ART,SHP,QEG paper
-    class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU,DLT,ARK,RDR pending
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC,CWW,AMP,CUF,ALLF,EXR,USM,CLY,CDDV,CND,HBT,EBT,TBT,PCP,PCI,PCG,MDT,MDG,DLG,DLF,ART,SHP,QEG,RDR paper
+    class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU,DLT,ARK,LNR pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26,X27,X28,X29 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169,175,178,193,309,314,325 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
@@ -365,7 +366,7 @@ flowchart TD
 
 **原权分区也可按导子截断。** [合并非零移位后分两段数差值](../notes/140-marker-variance.md)，较小标记上端 $s\le93/169$ 时，可去掉 $0 < c < \min(1,2-2s)$ 对应的低导子或共同网格低分母，前缀一致。 $H_1$ 可取每个固定 $c < 1$， $H_2$ 可到 $c < 0.9532$。大导子和超出标记上端的部分仍需合计。
 
-**全和的另一条路线。** 在删去低标记整条带之后，可以直接使用[奇特征投影](../notes/094-odd-projection.md)。高导子奇特征能量的上界与三块合计下界各自足够。结合一般导子的 Weyl 界与[大值集上的混合矩](../notes/100-conductor-moments.md)，已经可以删去导子不超过 $n^c$ 的部分，其中 $0 < c < 13/16$ 固定。[分开导子中重数至少三的素数幂](../notes/228-conductor-split.md)后，对这些素数幂之积不超过 $n^{19/252}$ 的导子，可把范围扩大到任意固定 $0 < c < 6/7$。[保留重素因子的最后一层](../notes/229-conductor-layers.md)后，这个限制可放宽为仅计每个素数重数超过二次的部分，乘积至多 $n^{19/84}$。[分组差分与高素数幂上的逆立方相位](../notes/231-smooth-conductor.md)给出另一类可删导子。只要最大素因子比 $n^{13/48}$ 小一个固定幂次，导子指数可取到任意固定 $c < 6/7$。[让差分和平移共用同一个乘子](../notes/232-shared-multiplier.md)把这一限制缩到只看重数至少三的素因子。[把各层的大值集中到同一份本原特征清单](../notes/233-extreme-characters.md)后，在 $c < 6/7$ 段一度只需另估对数幂个本原特征的原权能量。[在原始系数中截出大素数立方的短商范围](../notes/234-cubic-window.md)把这一小组特征的原始系数限制到标记指数至少 $73/112-o(1)$、约化短除数指数至少 $1/21-o(1)$ 的部分。[乘上单位再作两次差分，消去大素数立方的例外](../notes/235-cubic-amplifier.md)现已消去这组例外。对任何固定 $0 < c < 6/7$，全部 $f\le n^c$ 的原权奇能量都有幂次节省。[中盒的大值层与可用的导子约数](../notes/237-critical-layers.md)进一步将具有 $f^\rho\le d\le f^{1/9-\rho}$ 的约数的导子扩至 $6/7+\delta(\rho)$，其中 $0 < \rho < 1/18$。[只剩三个等长的光滑因子能同时取到上限](../notes/238-balanced-triple.md)进一步表明，固定 $0 < \epsilon < 1/16$，只要去掉标记大于 $n^{2/3-\epsilon}$ 且短除数小于 $n^\epsilon$ 的交集，相应原权对所有导子都可越过 $6/7$。[用同一前缀比较三个整数的乘积与负乘积](../notes/239-prefix-collisions.md)给出越过 $6/7$ 的一个充分条件。三个不超过 $H$ 的正整数之积在相反单位类中的次数差，其平方和须比 $H^6/\varphi(f)$ 小固定幂次，这里 $H$ 的指数在 $7/18$ 附近。[用多组倍数同时检验三次迹](../notes/241-many-dilates.md)排除了这个临界层，故无条件越过 $6/7$，无需导子的额外约数或删去顶端权。[把原长度和矩阵长度分开估计](../notes/242-two-lengths.md)进一步得到每个固定 $c < 13/15$ 的全部原权估计。[三次迹只需检验同一集合中的三个比值](../notes/243-three-ratios.md)将端点集中到三个同层单位比的短线性关系。[真实相位与整数方向](../notes/245-rational-directions.md)消去高度小于 $\sqrt{q/2}$ 的全部本原单位方向。[降模后的能量](../notes/246-quotient-energy.md)排除比原模数小固定幂次的约数。若另加 Dirichlet GRH，门槛可推到 $n^{1-o(1)}$。这些估计仍缺少与对角量系数一相匹配的上界。也可[加入偶特征并估计主特征](../notes/095-frequency-layers.md)，在模 $n$ 的傅里叶展开中同时去掉约化分母不超过相应门槛的频率，余项是复平方的带符号和。
+**全和的另一条路线。** 在删去低标记整条带之后，可以直接使用[奇特征投影](../notes/094-odd-projection.md)。高导子奇特征能量的上界与三块合计下界各自足够。结合一般导子的 Weyl 界与[大值集上的混合矩](../notes/100-conductor-moments.md)，已经可以删去导子不超过 $n^c$ 的部分，其中 $0 < c < 13/16$ 固定。[分开导子中重数至少三的素数幂](../notes/228-conductor-split.md)后，对这些素数幂之积不超过 $n^{19/252}$ 的导子，可把范围扩大到任意固定 $0 < c < 6/7$。[保留重素因子的最后一层](../notes/229-conductor-layers.md)后，这个限制可放宽为仅计每个素数重数超过二次的部分，乘积至多 $n^{19/84}$。[分组差分与高素数幂上的逆立方相位](../notes/231-smooth-conductor.md)给出另一类可删导子。只要最大素因子比 $n^{13/48}$ 小一个固定幂次，导子指数可取到任意固定 $c < 6/7$。[让差分和平移共用同一个乘子](../notes/232-shared-multiplier.md)把这一限制缩到只看重数至少三的素因子。[把各层的大值集中到同一份本原特征清单](../notes/233-extreme-characters.md)后，在 $c < 6/7$ 段一度只需另估对数幂个本原特征的原权能量。[在原始系数中截出大素数立方的短商范围](../notes/234-cubic-window.md)把这一小组特征的原始系数限制到标记指数至少 $73/112-o(1)$、约化短除数指数至少 $1/21-o(1)$ 的部分。[乘上单位再作两次差分，消去大素数立方的例外](../notes/235-cubic-amplifier.md)现已消去这组例外。对任何固定 $0 < c < 6/7$，全部 $f\le n^c$ 的原权奇能量都有幂次节省。[中盒的大值层与可用的导子约数](../notes/237-critical-layers.md)进一步将具有 $f^\rho\le d\le f^{1/9-\rho}$ 的约数的导子扩至 $6/7+\delta(\rho)$，其中 $0 < \rho < 1/18$。[只剩三个等长的光滑因子能同时取到上限](../notes/238-balanced-triple.md)进一步表明，固定 $0 < \epsilon < 1/16$，只要去掉标记大于 $n^{2/3-\epsilon}$ 且短除数小于 $n^\epsilon$ 的交集，相应原权对所有导子都可越过 $6/7$。[用同一前缀比较三个整数的乘积与负乘积](../notes/239-prefix-collisions.md)给出越过 $6/7$ 的一个充分条件。三个不超过 $H$ 的正整数之积在相反单位类中的次数差，其平方和须比 $H^6/\varphi(f)$ 小固定幂次，这里 $H$ 的指数在 $7/18$ 附近。[用多组倍数同时检验三次迹](../notes/241-many-dilates.md)排除了这个临界层，故无条件越过 $6/7$，无需导子的额外约数或删去顶端权。[把原长度和矩阵长度分开估计](../notes/242-two-lengths.md)进一步得到每个固定 $c < 13/15$ 的全部原权估计。[三次迹只需检验同一集合中的三个比值](../notes/243-three-ratios.md)将端点集中到三个同层单位比的短线性关系。[真实相位与整数方向](../notes/245-rational-directions.md)消去高度小于 $\sqrt{q/2}$ 的全部本原单位方向。[降模后的能量](../notes/246-quotient-energy.md)排除比原模数小固定幂次的约数。[叉积和提升](../notes/247-lifted-planes.md)进一步把任意模数的端点限制到只有一条短关系的大量有序对。若另加 Dirichlet GRH，门槛可推到 $n^{1-o(1)}$。这些估计仍缺少与对角量系数一相匹配的上界。也可[加入偶特征并估计主特征](../notes/095-frequency-layers.md)，在模 $n$ 的傅里叶展开中同时去掉约化分母不超过相应门槛的频率，余项是复平方的带符号和。
 
 ### 图中各条路线为什么被排除
 
@@ -983,3 +984,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 246 轮 · 按单位群的核分组，估计降模后的能量
 
 [按单位群的核分组，估计降模后的能量](../notes/246-quotient-energy.md)把同一约数的所有提升先合计，在原模数使用特征组的能量估计。只余与原模数指数相同的约数。下一步检验两条短关系的叉积约分与非单位因子。
+
+### 2026-12-16 · 第 247 轮 · 合数模也只剩一条独立短关系
+
+[合数模也只剩一条独立短关系](../notes/247-lifted-planes.md)用平面格指数确定约去叉积公因子后的模数。指数小时保留提升的相位，指数大时用特征组能量控制平方质量。端点需要大量不同的有序对，每对都没有第二条独立短关系。下一步让两对共用一个单位，消去这个单位并检验所得关系的重数。
