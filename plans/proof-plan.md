@@ -397,11 +397,13 @@ flowchart TD
 
     RS270 --> TS272["筛前换成粗数，保留两枚标记<br/>每对倍比段省 1+η 次对数"]
     TS272 --> IDH
+    TS272 --> MA273["两个商分别提出短因子<br/>逐项绝对值按标记对数面积计费"]
+    MA273 --> K
     SDM --> IDH
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC,CWW,AMP,CUF,ALLF,EXR,USM,CLY,CDDV,CND,HBT,EBT,TBT,PCP,PCI,PCG,MDT,MDG,DLG,DLF,ART,SHP,QEG,RDR,TPG,IDV,RCP,MSP,SWI,SWV,SPA,PED,SHR,TSW,WIT,ERM,SMC260,RBG261,TPD262,INW263,DMX264,QMT265,MW266,SM267,SI268,HT269,RS270,TS272,SDM paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC,CWW,AMP,CUF,ALLF,EXR,USM,CLY,CDDV,CND,HBT,EBT,TBT,PCP,PCI,PCG,MDT,MDG,DLG,DLF,ART,SHP,QEG,RDR,TPG,IDV,RCP,MSP,SWI,SWV,SPA,PED,SHR,TSW,WIT,ERM,SMC260,RBG261,TPD262,INW263,DMX264,QMT265,MW266,SM267,SI268,HT269,RS270,TS272,MA273,SDM paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU,DLT,ARK,LNR,TPB,IDH pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26,X27,X28,X29,X30,X31,X32 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169,175,178,193,309,314,325,338,341,385 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
@@ -528,7 +530,7 @@ Z_{pq}=(\log p)(\log q)
 ```
 
 1. [第 3 轮](../notes/003-sparse-removal.md)至[第 6 轮](../notes/006-large-denominators.md)处理素数幂、对角和宽弧。借[第 11 轮](../notes/011-inverse-fourth-moment.md)消去两个标记均不超过 $Y$ 的小方形。[第 76 轮的整带估计](../notes/076-full-threshold.md)也覆盖该方形。
-2. 先按矩形从整方形中删去两个标记至少有一个不超过 $n^{0.4618}$ 的部分，补回交集后才按 $q < p$ 排序。保留 $p\le n/(B_2+1)$。随后在每一行删去[第 72 轮](../notes/072-tilted-region.md)、第 78 和第 79 轮的适用区域，再删[第 53 轮](../notes/053-root-band.md)的平方根窄带，宽度按[第 272 轮](../notes/272-three-sieve.md)取 $\delta < \eta$。也可删去 $\rho\le0.507$ 内只占 $L^{1+\eta-\epsilon}$ 对倍比段的区域，其中 $\epsilon>0$ 固定，各段内允许逐行取区间。
+2. 先按矩形从整方形中删去两个标记至少有一个不超过 $n^{0.4618}$ 的部分，补回交集后才按 $q < p$ 排序。保留 $p\le n/(B_2+1)$。随后在每一行删去[第 72 轮](../notes/072-tilted-region.md)、第 78 和第 79 轮的适用区域，再删[第 53 轮](../notes/053-root-band.md)的平方根窄带，宽度按[第 272 轮](../notes/272-three-sieve.md)取 $\delta < \eta$。也可删去 $\rho\le0.507$ 内只占 $L^{1+\eta-\epsilon}$ 对倍比段的区域，其中 $\epsilon>0$ 固定，各段内允许逐行取区间。[按对数面积](../notes/273-marker-area.md)还可删去至多 $n^{o(1)}$ 个矩形所覆盖的区域，只需面积至多 $L^{2\eta-\epsilon}$，此时不限标记大小次序。
 3. 记 $\alpha=\log_n p,\ \rho=\log_n q$。所余 $Z_{pq}$ 按下表分三组。依前两步， $\Re F=2(H_1+H_2+H_3)+o(n)$。目标是三者合计至少为 $-o(n)$，分别估计每块只是充分条件。
 
 | 部分 | 所余区域的划分 | 尚待解决 |
@@ -1155,3 +1157,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 272 轮 · 筛前换权并保留两枚标记
 
 [保留两枚标记，同时筛左商与两个素数](../notes/272-three-sieve.md)。在取绝对值前用短变量估计消去补除数残段。整带和反演的宽度指数上限由 $\eta/(2-\eta)$ 提到 $\eta$。下一步检验随行移动的细窗口。
+
+### 2026-12-16 · 第 273 轮 · 对两个商同时作粗数分解
+
+[按两个标记的对数面积估计四种符号的总质量](../notes/273-marker-area.md)不依赖单侧换权，允许两个标记都超过 $n^{0.507}$。每个短因子承担一份指定倍数调和和，筛后得到 $L^{-2\eta+o(1)}$ 乘对数面积。下一步检验真实移位方程的匹配下界。
