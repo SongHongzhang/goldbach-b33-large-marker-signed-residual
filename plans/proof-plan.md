@@ -235,11 +235,16 @@ flowchart TD
     SPC --> ARP
     ARP --> ARU["第三块上端及各例外整数仍待证"]
     ARU --> K
+    ARC --> SPE["短等差段中按实际频率计重<br/>第二块至多 N 的 0.240192 次幂项时<br/>例外指数降至 0.0468 加任意小量"]
+    SPC2 --> SPE
+    ARP --> SPE
+    SPE --> SPH["逐段控制不排除指定偶数<br/>待查不同起点的大相关差值"]
+    SPH --> ARU
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP paper
-    class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU pending
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE paper
+    class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU,SPH pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169,175,178,193 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
@@ -766,3 +771,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 217 轮 · 平方根上方的原标记
 
 [分两次分离截点](../notes/217-above-root.md)，先在原除数上求密度，再对任意不同的移位合计。把一份右除数留在内组时，整个第二块在任意固定对数精度下的例外指数为 0.1093 加任意小量。内组取一时范围更宽，代价是例外指数增加 1/16。第三块的小标记上端及逐偶数下界均未解决。下一步考察上端的外变量与差值平均，避免将特殊例外集当作等差移位。
+
+### 2026-12-16 · 第 218 轮 · 从全局例外数到短等差段
+
+[实际出现的频率对](../notes/218-sparse-pairs.md)在同一非零差上重复时，内因子整除两频率之差。短差另按剩余类计数，两份完整除数都可进内组。第二块在任意公差、至多 $N^{0.240192}$ 项内的例外指数为 $0.0468$ 加任意小量，较远区至多 $N^{0.301248}$ 项时为 $0.02295$ 加任意小量。不能直接改写为全局指数。下一步检验是否存在所有起点共用的异常差值集合。
