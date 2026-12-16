@@ -266,10 +266,14 @@ flowchart TD
     HBL --> FBE["任意公差且项数指数超过 2/7<br/>整个余项的例外数有幂次节省"]
     FBC --> FBE
     FBE --> ARU
+    FBE --> PSB["每对盒的正测度控制任意起点<br/>等差频率上的平方积分"]
+    LGH --> PSB
+    PSB --> PSM["固定低阶幂和并用带权离散限制<br/>多项式参数长度指数超过 2 除以 7k"]
+    PSM --> ARU
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169,175,178,193 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
@@ -833,3 +837,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 226 轮 · 光滑商四次矩与四个同时取等的指数
 
 [光滑商四次矩与四个同时取等的指数](../notes/226-fourth-balance.md)以光滑商的临界线四次矩替换六次矩。与标记端的大值界合并后，可消去商长度。任意公差等差段的非平凡范围扩到项数指数超过 $2/7$。下端四个上界指数同时触及预算，须检查短除数和导子的进一步限制。仍缺指定偶数的下界。
+
+### 2026-12-16 · 第 227 轮 · 从等差段到整系数多项式的取值
+
+[从等差段到整系数多项式的取值](../notes/227-polynomial-samples.md)将每个盒对的局部质量转为等差频率上的二次型上界。固定低阶幂和可避免各组频率必须分离的额外假设。二次参数长度指数超过 $1/7$ 时已有幂次节省。尚不能由加性能量下界推出稠密多项式取样。下一步回到指定偶数的奇投影，对照导子和短除数的范围。
