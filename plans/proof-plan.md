@@ -301,16 +301,13 @@ flowchart TD
     MDT --> DLG["矩阵长度随原长选择<br/>特征较多时用原长估计能量"]
     DLG --> DLF["所有导子指数小于 13/15<br/>全部原权有固定幂次节省"]
     DLF --> DLT["端点仅余标记乘除数指数 10/13<br/>自由商 5/13，特征数 9/13"]
-    DLT --> OG
     DLT --> ART["三次迹必须有三个同层比值<br/>模长指数 7/13，层大小 8/13"]
     ART --> ARK["待排除短线性关系计数达上限<br/>两个单位与它们的商都在同一层"]
-    ARK --> OG
     ARK -.-> X29["㉙ 只靠三比值、奇性和二四次矩<br/>短分数模型在光滑核上仍触线"]
     ARK --> SHP["六次矩控制真实相位<br/>高度低于 √(q/2) 的单位方向已省"]
     SHP --> QEG["核上分组与原模能量<br/>只余接近原模数的约数"]
     QEG --> RDR["叉积约分与提升质量<br/>任意模数只剩一条独立短关系"]
     RDR --> LNR["待排除同时出现的大量有序对<br/>第二条独立关系长出固定幂次"]
-    LNR --> OG
     LNR --> TPG["素数模两步消元<br/>同时考察首端和它的逆"]
     TPG --> TPB["待排除短倍数集中或<br/>两边共同分母高度均过平方根"]
     TPB --> OG
@@ -322,7 +319,6 @@ flowchart TD
     RCP --> IDH
     IDV --> MSP["两枚短素因子中仅一枚不超过 U<br/>正值必有近根除数"]
     MSP -.-> X31["㉛ 把近根条件推给全部两短素因子<br/>两枚均小有远离近根的正例"]
-    MSP --> IDH
     MSP --> SWI["三重上界筛与乘积同余<br/>可移动除数区间对标记及自身均小"]
     SWI --> SWV["合回小导子系数与乘法大筛<br/>反演权对双线性权已省"]
     SWV --> SDM["用最大素因子分离行权<br/>两侧直接删去命中点"]
@@ -333,18 +329,15 @@ flowchart TD
     SHR --> TSW
     TSW --> WIT["合并两种除数见证的系数<br/>D 窗口恢复完整反演系数"]
     WIT --> ERM["缩短反演截点并合并模数<br/>极小素因子支只剩 U 窗口，不限种数"]
-    SHR --> ERM
     ERM --> SMC260["用最小公倍数截断反演<br/>提出完整光滑部分，只对粗因子求和"]
     SMC260 --> RBG261["对移动截点的支集积分<br/>只限制粗因子种数，双侧删点"]
     RBG261 --> TPD262["两个最小素因子给出四项差分<br/>用下截点分层，粗因子筛的系数降至二"]
     TPD262 --> INW263["在 D 窗口内按各约数的最小素因子配对<br/>扩大两种窗口一起删点的范围"]
     INW263 --> DMX264["保留剩余选择的莫比乌斯符号<br/>整个余权由三份短区间最大值控制"]
     DMX264 --> QMT265["短区间最大值的带权三次矩<br/>任意指定窗口的筛系数降至二"]
-    TSW --> QMT265
     QMT265 --> MW266["先合并随光滑部分移动的窗口<br/>主项只付并集的对数长度"]
     MW266 --> SM267["固定层段外的选择并求高阶矩<br/>任意正阶的调和指数有匹配上下界"]
     SM267 --> SI268["积分保留小段的截断和<br/>另一段只用二次矩，去掉近根条件"]
-    RBG261 --> SI268
     SI268 --> HT269["光滑数上的完全乘性二次型<br/>指定倍数倒数和取得全部支集指数"]
     HT269 --> RS270["补除数按真实截点积分<br/>扩大跨平方根的整段估计"]
     RS270 -.-> X32["㉜ 只缩小筛后的非负上界<br/>四种符号搭配都有匹配下界"]
@@ -353,7 +346,6 @@ flowchart TD
     TS272 --> IDH
     TS272 --> MA273["两个商分别提出短因子<br/>逐项绝对值按标记对数面积计费"]
     MA273 --> K
-    SDM --> IDH
     MA273 -.-> X33["㉝ 真实方程上只估各符号的质量<br/>几乎所有偶数都有匹配下界"]
     TS272 --> SF275["素数模先减平均<br/>每个非零左商值分别换权"]
     SF275 --> RM276["任意独立右除数权<br/>逐模偏差与公因子密度"]
@@ -377,12 +369,10 @@ flowchart TD
     PG292 --> AB293["同目标比较两条直线，碰撞乘积含互素短因子<br/>逐短因子选右权，适用粗数和首个短素因子"]
     AB293 --> SL294["逐行约分与双投影，固定因子移入水平<br/>全部短整数至指数 0.080，右标记平方乘短段长度须留间隔"]
     SL294 --> RM295["两行共用除数整除非零行列式，补回平均<br/>实际计数逐短因子与右标记选权、取绝对值"]
-    PB284 --> RM295
     RM295 --> LF296["按右标记对左商值层取绝对值<br/>至指数 15/32 留对数间隔，可提高粗数门槛"]
     LF296 --> K
     SG297 --> UB298["局部零指标分组，大非单位部分和过短段已消去"]
     UB298 --> UT298["待证 U：单位频率的光滑三重和<br/>模数指数约 6/11，三边约 5/22、5/22、2/11"]
-    UT298 --> H
     UT298 --> MW299["乘积二次矩给出所有光滑窗共用的单位例外集"]
     MW299 --> H
     UT298 -.-> X37["㊲ 任意乘积权加任意短边符号<br/>正比例的单位参数达到临界大小"]
@@ -413,7 +403,6 @@ flowchart TD
     BN319 --> PA317
     FK319 --> GR321["无伸缩时先恢复完整正半定矩阵<br/>每个固定行分别选择相位"]
     GR321 --> ZR321["待证 · 中段逐对绝对平均<br/>或无行权的长变量四次和"]
-    ZR321 --> MD301
     PR313 --> CL322["先对小模数用柯西<br/>长变量对可按行删除，排除短比值"]
     CL322 --> HC322["待证 · 仅需长变量内积的一次绝对平均<br/>每对先合计剩余的小模数"]
     ZR321 --> HC322
@@ -429,7 +418,6 @@ flowchart TD
     MM301 --> RT326["按目标整数重数使用三重和最大均方<br/>全部分母和光滑权共用例外集"]
     RT326 --> EX326["每个倍比段至多 X 的 16.01/176 次幂个例外<br/>其余整数已可越过交点"]
     EX326 --> PT326["待证 · 在这些例外整数上控制实际移位<br/>完整三重和可先去掉导子过小的项"]
-    PT326 --> MD301
 
     PT326 --> ST327["沿小模数的倍数平移第二条长边<br/>前缀积分统一短边权，小模数坐标重合"]
     ST327 --> OS327["待证 · 两列相关的单侧合计<br/>可删去大素数处的短分数关系"]
@@ -512,10 +500,14 @@ flowchart TD
     PG337 --> M353["同一水平的 GL(3) 长 Weyl 和<br/>细分层同时保留所有短频率"]
     M353 --> O353["待证 · 带两个素数分母权的和<br/>中心指数从 41 降至 35.95"]
     O353 --> PO337
-    class M353,M352,M351,M350,M349,M348,M347,M346,M345,M344,M343,M342,M341,M340,M339,M338,PG337,FS336,IM335,TL334,LS332,SL331,RS330,DS328,ST327,RT326,EX326,RL323,RS324,CL322,GR321,FK319,RC314,RS316,PR313,B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC,CWW,AMP,CUF,ALLF,EXR,USM,CLY,CDDV,CND,HBT,EBT,TBT,PCP,PCI,PCG,MDT,MDG,DLG,DLF,ART,SHP,QEG,RDR,TPG,IDV,RCP,MSP,SWI,SWV,SPA,PED,SHR,TSW,WIT,ERM,SMC260,RBG261,TPD262,INW263,DMX264,QMT265,MW266,SM267,SI268,HT269,RS270,TS272,MA273,SF275,RM276,PW278,DH278,ES281,SF283,PB284,WD287,BC288,SB289,SS290,SH291,PG292,AB293,SL294,RM295,LF296,SG297,UB298,MW299,MM301,RR303,MC306,CK307,SA308,DB309,SDM paper
-    class O353,O352,O351,O350,O349,O348,O346,O345,O344,O343,O342,O341,O340,O339,O338,PO337,FO336,IO335,TO334,LH332,SK331,OS330,DX328,OS327,PT326,SP324,HC322,ZR321,BN319,PF310,PA317,PE313,CE307,MD301,UT298,H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU,DLT,ARK,LNR,TPB,IDH pending
+    M353 --> M354["水平 wj⁶，第一端网格按剩余类分组<br/>在原素数行正交吸收近邻"]
+    M339 --> M354
+    M354 --> O354["待证 · 平移两个大指标后的完整长元和<br/>第一端仍按模水平分组"]
+    O354 --> PO337
+    class M354,M353,M352,M351,M350,M349,M348,M347,M346,M345,M344,M343,M342,M341,M340,M339,M338,PG337,FS336,IM335,TL334,LS332,SL331,RS330,DS328,ST327,RT326,EX326,RL323,RS324,CL322,GR321,FK319,RC314,RS316,PR313,B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC,CWW,AMP,CUF,ALLF,EXR,USM,CLY,CDDV,CND,HBT,EBT,TBT,PCP,PCI,PCG,MDT,MDG,DLG,DLF,ART,SHP,QEG,RDR,TPG,IDV,RCP,MSP,SWI,SWV,SPA,PED,SHR,TSW,WIT,ERM,SMC260,RBG261,TPD262,INW263,DMX264,QMT265,MW266,SM267,SI268,HT269,RS270,TS272,MA273,SF275,RM276,PW278,DH278,ES281,SF283,PB284,WD287,BC288,SB289,SS290,SH291,PG292,AB293,SL294,RM295,LF296,SG297,UB298,MW299,MM301,RR303,MC306,CK307,SA308,DB309,SDM paper
+    class O354,O353,O352,O351,O350,O349,O348,O346,O345,O344,O343,O342,O341,O340,O339,O338,PO337,FO336,IO335,TO334,LH332,SK331,OS330,DX328,OS327,PT326,SP324,HC322,ZR321,BN319,PF310,PA317,PE313,CE307,MD301,UT298,H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU,DLT,ARK,LNR,TPB,IDH pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26,X27,X28,X29,X30,X31,X32,X33,X34,X35,X36,X37,X38,X39,X40,X41,X42,X43,X44,X45 excluded
-    linkStyle 0,3,4,7,11,41,47,55,64,67,70,71,75,77,81,82,83,86,93,113,145,151,155,159,161,173,281,286,297,310,313,339,345,351,354,355,376,381,390,409,410,425,460,473,478 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
+    linkStyle 0,3,4,7,11,41,47,55,64,67,70,71,75,77,81,82,83,86,93,113,145,151,155,159,161,173,281,286,295,307,310,332,337,343,346,347,366,371,380,398,399,413,448,461,466 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
 
 **双侧约数反演。** [由大素数的商反演两侧的权](../notes/249-short-interpolation.md)给出直接处理完整矩形的另一条路线。取 $D$ 为平方根除以充分大的固定次对数。消去含大于 $n/D$ 的素因子的点后，余权的反射下界与原目标等价。[可移动的除数区间](../notes/252-sparse-windows.md)与[逐行分离](../notes/253-conductor-reassembly.md)还可直接删去命中区间的点。恰有一枚小素因子的正值至少有三枚短素因子，粗数正值至少有四枚。[按约数个数排序](../notes/254-sparse-parts.md)还可同时删去小素因子部分落入调和稀疏集合的点。[两个截点配对](../notes/255-paired-edges.md)把含极小素因子的非零点限制到两段除数窗口。[放宽双线性权的长度](../notes/256-short-rows.md)后，最大素因子不超过 $U$ 的行也能处理。[允许少数素数通过筛](../notes/257-tolerant-sieve.md)后，在不同小素因子数至多 $0.003\log L$ 时，删极小素因子与近根除数无需小素因子部分的大小限制。[合并同一除数的系数](../notes/258-witness-weights.md)后，含极小素因子这支可提高到 $0.0034\log L$。[缩短反演截点并合并模数](../notes/259-edge-removal.md)后，对含极小素因子的点，不限种数即可去掉 $D$ 窗口。只剩 $U$ 窗口的带符号和。[用最小公倍数截断，提出整个光滑部分](../notes/260-smooth-cut.md)后， $U$ 窗口只需在剩下的粗因子上找除数。[只限制粗因子的种数](../notes/261-rough-budget.md)时，在 $Y=\exp(L^{0.015})$ 的例子中只要求 $(Y,U]$ 内至多 $0.0015\log L$ 种素因子。[用两个素因子的差分消去三因子代价](../notes/262-two-prime-difference.md)后，同一例子中种数上限升为 $0.00165\log L$。[在反演系数内部再找一个短窗口](../notes/263-inner-window.md)，最小素因子在 $Y$ 与 $\exp(L^{0.016})$ 之间的点可另按 $0.0036\log L$ 的上限删除。[用短区间约数个数的最大值控制整个余权](../notes/264-divisor-maximum.md)，将逐点代价改成 $L(1+\omega(m))^2 Q(m)^3$，其中 $Q$ 只数区间比不超过最小素因子的平方自由约数。[固定一个约数，按约分后素因子的跨度估计三次矩](../notes/265-window-moment.md)，三次矩不再损失固定次对数，指定近根窗口的上限提高到 $0.0037\log L$ 且只计到筛限。[合并随光滑部分移动的窗口](../notes/266-moving-window.md)后，可只用一侧的调和和控制两种反射，近根处可对两个素因子段分别限制种数。[短区间约数最大值的调和矩精确指数](../notes/267-sharp-moment.md)给出权重限制的准确边界。三次矩的临界值是 $3/7$，一阶矩为 $1$。[保留小素因子段的截断积分，去掉近根条件](../notes/268-smooth-integral.md)后，小段非空时可直接在 $U$ 窗口限制两段种数。[用完全乘性权恢复截断和的全部支集指数](../notes/269-harmonic-tilt.md)后，移动窗口的允许指数由 $\eta/2$ 提高到 $\eta$，指定近根窗口的种数上限可取 $0.010\log L$。[从补除数的实际截点扩大平方根窄带](../notes/270-reverse-scale.md)后，反演允许 $0 < \xi < \delta < \eta/(2-\eta)$，删点另验各自条件。[平方根窄带的非负上界在四种符号下都达到同一指数](../notes/271-band-obstruction.md)。超过该宽度必须改变第 53 轮的放宽步骤或保留抵消。[筛前保留两枚标记](../notes/272-three-sieve.md)后，第 79 轮短变量估计与第 252 轮三重筛给出 $0 < \xi < \delta < \eta$。
@@ -1530,3 +1522,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 353 轮 · 把所有短频率放进同一水平的长 Weyl 和
 
 [把所有短频率放进同一水平的长 Weyl 和](../notes/353-fine-weyl.md)。两个局部和恰好给出长 Weyl 和的一个细分层。把所有频率放在同一水平上，保留任意端点权，得到中心指数为 35.95 的充分上界。下一步检验两端既约分母能否通过短傅里叶级数选出，先查最小层造成的间距与频带。
+
+### 2026-12-16 · 第 354 轮 · 用两个短于主指标的平移选出既约分母
+
+[用两个短于主指标的平移选出既约分母](../notes/354-grid-filter.md)。把第一端的网格按模水平分组，只删掉可能相撞的分子。第二端随之缩短，两端权都能用短于主指标的平移插入完整长元和。下一步检验第一端网格分组能否改成完整长元上的单个行列式同余权，并核算在模水平的加性或乘法变换下的二次范数。
