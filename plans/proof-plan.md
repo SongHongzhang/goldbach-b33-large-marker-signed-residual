@@ -512,7 +512,7 @@ flowchart TD
     O359 --> PO337
     M359 --> M360["单位特征平均与实比值频率<br/>两端系数只依赖素数整除"]
     M360 -.-> X48["㊽ 任意平移向量的算子界<br/>零坐标集中给出 101.28 次幂"]
-    M360 --> O360["待证 · 平凡特征，实频率局部平均<br/>长元的混合符号、实权与谱界"]
+    M360 --> O360["待证 · 长元比值相位可提出，首项四符号相同<br/>混合符号、实权与谱界"]
     O360 --> O359
     class M360,M359,M358,M356,M355,M354,M353,M352,M351,M350,M349,M348,M347,M346,M345,M344,M343,M342,M341,M340,M339,M338,PG337,FS336,IM335,TL334,LS332,SL331,RS330,DS328,ST327,RT326,EX326,RL323,RS324,CL322,GR321,FK319,RC314,RS316,PR313,B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC,CWW,AMP,CUF,ALLF,EXR,USM,CLY,CDDV,CND,HBT,EBT,TBT,PCP,PCI,PCG,MDT,MDG,DLG,DLF,ART,SHP,QEG,RDR,TPG,IDV,RCP,MSP,SWI,SWV,SPA,PED,SHR,TSW,WIT,ERM,SMC260,RBG261,TPD262,INW263,DMX264,QMT265,MW266,SM267,SI268,HT269,RS270,TS272,MA273,SF275,RM276,PW278,DH278,ES281,SF283,PB284,WD287,BC288,SB289,SS290,SH291,PG292,AB293,SL294,RM295,LF296,SG297,UB298,MW299,MM301,RR303,MC306,CK307,SA308,DB309,SDM paper
     class O360,O359,O356,O355,O354,O353,O352,O351,O350,O349,O348,O346,O345,O344,O343,O342,O341,O340,O339,O338,PO337,FO336,IO335,TO334,LH332,SK331,OS330,DX328,OS327,PT326,SP324,HC322,ZR321,BN319,PF310,PA317,PE313,CE307,MD301,UT298,H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU,DLT,ARK,LNR,TPB,IDH pending
@@ -1567,6 +1567,6 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 
 [保留同类素数的提升碰撞](../notes/362-class-lift.md)。从逐个特征改为先平均来自模 j 的特征，留下素数、误差与比值的同余限制。余下特征陪集和实频率仍可逐个估计。比值高度至多 8.35 次幂的大分母支已在预算内。精确命中时两种扭曲都消失。[中间模数的分配](../notes/363-modulus-share.md)给出按模 j 的三次方平均后 23.4 次幂的范围，全部有限特征平均后为 65.1 次幂。
 
-### 2026-12-16 · 第 364 至 365 轮 · 去掉有限特征扭曲
+### 2026-12-16 · 第 364 至 366 轮 · 去掉有限特征扭曲
 
-[实频率平均替代有限特征投影](../notes/364-window-shift.md)。辅助单位提升数整除非零行列式的商。实频率平均长度与投影模数的乘积达 111.05 次幂时，任意中心的全部大分母误配都在预算内。取投影模数一可直接对照平凡特征的迹公式。[长元符号与短元](../notes/365-weyl-sign.md)确定目标为相反符号。对支集两坐标至少为 2/M 的共同测试函数，短元消失，对角仅余截尾。精确支没有获得节省，下一步查比值扭曲的长元积分，仍需选符号、合成权并估计谱侧。
+[实频率平均替代有限特征投影](../notes/364-window-shift.md)。辅助单位提升数整除非零行列式的商。实频率平均长度与投影模数的乘积达 111.05 次幂时，任意中心的全部大分母误配都在预算内。取投影模数一可直接对照平凡特征的迹公式。[长元符号与短元](../notes/365-weyl-sign.md)确定目标为相反符号。对支集两坐标至少为 2/M 的共同测试函数，短元消失，对角仅余截尾。[比值扭曲](../notes/366-twisted-kernel.md)精确分出横向二次相位。固定紧集上的首项与符号无关，下一项可区分两个异号方向，尚不能选出异号之和。下一步查四阶导数。仍要合成实权、控制参数范围并估计谱侧。
