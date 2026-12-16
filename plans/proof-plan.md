@@ -191,10 +191,12 @@ flowchart TD
     ULN --> BTN["反演后的短因子整块分组<br/>逐格删带外偏差，静态带只余长支"]
     JBX --> BTN
     BTN --> DR
+    BTN --> MLN["标记截面先平均，最小三枚作差分<br/>移动带只余实际长支，三枚起逐格选列"]
+    MLN --> DR
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169,175,178 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
@@ -668,3 +670,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 190 轮 · 先选列再用联合带
 
 [逐列删去带外长短差](../notes/190-band-transfer.md)可以保留按粗因子和光滑部分选取的格权。第 189 轮指定盒在静态带之外，其下界不能转用。下一步在移动带的补集上单独算短支，检验能否保持只在光滑部分为一时换列的公式。
+
+### 2026-12-16 · 第 191 轮 · 不再给移动带补宽
+
+[先对移动面取截面](../notes/191-moving-layers.md)，再以粗因子的区间质量控制第三次差分。完整移动带保留原光滑范围，三枚及以上仍可逐格选列。现在要核对两枚处的障碍，并在未命中子积的长支上比较两列。
