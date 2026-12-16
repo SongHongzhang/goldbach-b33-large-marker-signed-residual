@@ -179,10 +179,13 @@ flowchart TD
     SPN --> ULN["右素数只留上段，按不同小素因子个数分层<br/>三枚及以上可逐格删短支"]
     ULN -.-> X23["㉓ 任意粗因子权下也删两枚层<br/>短支可达线性尺度"]
     ULN --> DR
+    ULN --> RGN["保留粗因子的莫比乌斯符号<br/>短支主项只看光滑部分为一时的零点导数"]
+    RGN --> LCN["仅在光滑部分为一且粗因子很小时换列<br/>只剩上段的实际整除计数"]
+    LCN --> DR
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
@@ -636,3 +639,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 185 轮 · 逐格消去的边界
 
 [固定比归一化](../notes/184-smooth-projection.md)允许在换列前分格。[删掉下段](../notes/185-upper-layers.md)后，短支按不同小素因子个数作有限差分。在任意有界格权下只须保留零、一、二层，不能同法删除二层。下一步保留粗因子的莫比乌斯系数，计算低阶层与奇异级数的关系，再对照实际整除计数。
+
+### 2026-12-16 · 第 186 轮 · 将上段换列局限于光滑部分为一的短区间
+
+[粗因子卷积](../notes/186-rough-derivative.md)给出短支的零点导数公式。保留原符号后，光滑部分大于一的短支合计可忽略。在光滑部分为一时只须对 $a\le y^{24\log\lambda}$ 换列，就能将整个修正写成上段的长模计数。下一步在联合带内检验实际权的正负质量，区分可移到短模的子集与未控的单列偏差。
