@@ -243,13 +243,14 @@ flowchart TD
     CDD --> ARU
     G --> LGR["第三块上端接近傅里叶上界的点<br/>对外标记柯西得到三维格点"]
     LGR --> LGD["一维由十次矩排除<br/>二维强迫分母计数的平方和很大"]
-    LGD --> LGM["待用分母及导子混合矩<br/>再与小分母弧合并"]
-    LGM --> ARU
+    LGD --> LGM["光滑商与短除数分别取矩<br/>排除二维聚集"]
+    LGM --> LGA["待恢复硬截点、合计小分母弧<br/>并检验全局例外指数"]
+    LGA --> ARU
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD paper
-    class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU,LGM pending
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM paper
+    class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU,LGA pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169,175,178,193 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
@@ -788,3 +789,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 220 轮 · 高标记的大值路线
 
 [在平移网格上配对大值](../notes/220-large-grid.md)，把高标记上端的傅里叶估计转成格点计数。一维部分的指数余量为 $1/120$。若大值很多，平面法向量给出同一分母上有很多对频率。下一步用标记素数与光滑商的混合矩检验这个必要条件，再查能否改进全局例外指数。此步骤不直接解决指定偶数的下界。
+
+### 2026-12-16 · 第 221 轮 · 排除上端大值聚集
+
+[素数标记和光滑商的混合矩](../notes/221-denominator-moments.md)给出共用分母计数的上界，与前一节的必要下界冲突。主特征的极点由避弧和分母大小分头控制。由此在小弧外，接近原上确界的大值个数省固定幂次。下一步恢复完整商、交叉门槛和小分母弧，检验全局例外数。
