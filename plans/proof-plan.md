@@ -322,13 +322,14 @@ flowchart TD
     PCP --> PCI["三个整数之积在相反剩余类的次数差<br/>需平方和有固定幂次节省"]
     PCI --> PCG["若成立，全部原权奇能量可越过 6/7"]
     PCG --> OG
+    PCI -.-> X28["㉘ 固定四因子即取绝对值<br/>每组只有一个符号，合计过大"]
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
     class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC,CWW,AMP,CUF,ALLF,EXR,USM,CLY,CDDV,CND,HBT,EBT,TBT,PCP paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU,PCI,PCG pending
-    class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26,X27 excluded
-    linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169,175,178,193,309 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
+    class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26,X27,X28 excluded
+    linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169,175,178,193,309,314 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
 
 **小标记不超过平方根。** [跨两侧合选子积](../notes/099-joint-short.md)结合[逐模三变量比较](../notes/101-staged-markers.md)和[三变量的实际长度](../notes/102-box-lengths.md)，在 $\alpha+\rho\le S$ 时给出任意次对数节省，任意固定 $S < 197/176$。缩短左除数后，未命中任何合格子积的小标记只有一个长自由因子。余下高乘积情形要检查两次完成中短因子的合计长度。
@@ -408,6 +409,8 @@ flowchart TD
 **仍待解决的部分。** [第 34 轮](../notes/034-box-energy.md)至[第 36 轮](../notes/036-multiple-projection.md)缩小了例外集，尚需控制每个指定偶数。图中的橙色步骤仍然开放。以上反例均未否定冻结命题。
 
 **㉗ 在等长点继续提高普通乘积矩的阶数。** [只剩三个等长的光滑因子能同时取到上限](../notes/238-balanced-triple.md)的末节令层大小指数为 $2/3$，三个模平方指数都为 $1/6$。对任意非负整数阶，普通乘积矩的指数约束全部成立。这个检验只排除了单靠这些约束取得固定幂次节省，带系数的真实矩仍可改进。
+
+**㉘ 固定四个因子后就取绝对值。** [正负移位的公因子和唯一比值](../notes/240-signed-rays.md)证明余下两因子的比值和符号至多一种。删去小移位、大公因子等特殊情形后，绝对值总和仍至少为 $H^6 f^{-1-o(1)}$。结论只排除提前对各组取绝对值。
 
 ## 目标与范围
 
@@ -935,3 +938,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 239 轮 · 用同一前缀比较三个整数的乘积与负乘积
 
 [用同一前缀比较三个整数的乘积与负乘积](../notes/239-prefix-collisions.md)在奇特征上保留向量，分部求和后只需一个共同前缀。真实导子分层排除非本原者产生另一种障碍的可能。计数条件等价于排除一组本原奇特征的共同大值。下一步比较正负移位两侧带三因子计数权的非对角项。
+
+### 2026-12-16 · 第 240 轮 · 正负移位的公因子和唯一比值
+
+[正负移位的公因子和唯一比值](../notes/240-signed-rays.md)排除了在四因子分组内逐组抵消的设想。要比较相反剩余类，下一步回到临界大值层，在同一矩阵里考察短和平方的多组倍数。
