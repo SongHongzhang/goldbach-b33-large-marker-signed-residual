@@ -400,13 +400,14 @@ flowchart TD
     TS272 --> MA273["两个商分别提出短因子<br/>逐项绝对值按标记对数面积计费"]
     MA273 --> K
     SDM --> IDH
+    MA273 -.-> X33["㉝ 真实方程上只估各符号的质量<br/>几乎所有偶数都有匹配下界"]
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
     class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC,CWW,AMP,CUF,ALLF,EXR,USM,CLY,CDDV,CND,HBT,EBT,TBT,PCP,PCI,PCG,MDT,MDG,DLG,DLF,ART,SHP,QEG,RDR,TPG,IDV,RCP,MSP,SWI,SWV,SPA,PED,SHR,TSW,WIT,ERM,SMC260,RBG261,TPD262,INW263,DMX264,QMT265,MW266,SM267,SI268,HT269,RS270,TS272,MA273,SDM paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU,DLT,ARK,LNR,TPB,IDH pending
-    class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26,X27,X28,X29,X30,X31,X32 excluded
-    linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169,175,178,193,309,314,325,338,341,385 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
+    class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26,X27,X28,X29,X30,X31,X32,X33 excluded
+    linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169,175,178,193,309,314,325,338,341,385,391 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
 
 **双侧约数反演。** [由大素数的商反演两侧的权](../notes/249-short-interpolation.md)给出直接处理完整矩形的另一条路线。取 $D$ 为平方根除以充分大的固定次对数。消去含大于 $n/D$ 的素因子的点后，余权的反射下界与原目标等价。[可移动的除数区间](../notes/252-sparse-windows.md)与[逐行分离](../notes/253-conductor-reassembly.md)还可直接删去命中区间的点。恰有一枚小素因子的正值至少有三枚短素因子，粗数正值至少有四枚。[按约数个数排序](../notes/254-sparse-parts.md)还可同时删去小素因子部分落入调和稀疏集合的点。[两个截点配对](../notes/255-paired-edges.md)把含极小素因子的非零点限制到两段除数窗口。[放宽双线性权的长度](../notes/256-short-rows.md)后，最大素因子不超过 $U$ 的行也能处理。[允许少数素数通过筛](../notes/257-tolerant-sieve.md)后，在不同小素因子数至多 $0.003\log L$ 时，删极小素因子与近根除数无需小素因子部分的大小限制。[合并同一除数的系数](../notes/258-witness-weights.md)后，含极小素因子这支可提高到 $0.0034\log L$。[缩短反演截点并合并模数](../notes/259-edge-removal.md)后，对含极小素因子的点，不限种数即可去掉 $D$ 窗口。只剩 $U$ 窗口的带符号和。[用最小公倍数截断，提出整个光滑部分](../notes/260-smooth-cut.md)后， $U$ 窗口只需在剩下的粗因子上找除数。[只限制粗因子的种数](../notes/261-rough-budget.md)时，在 $Y=\exp(L^{0.015})$ 的例子中只要求 $(Y,U]$ 内至多 $0.0015\log L$ 种素因子。[用两个素因子的差分消去三因子代价](../notes/262-two-prime-difference.md)后，同一例子中种数上限升为 $0.00165\log L$。[在反演系数内部再找一个短窗口](../notes/263-inner-window.md)，最小素因子在 $Y$ 与 $\exp(L^{0.016})$ 之间的点可另按 $0.0036\log L$ 的上限删除。[用短区间约数个数的最大值控制整个余权](../notes/264-divisor-maximum.md)，将逐点代价改成 $L(1+\omega(m))^2 Q(m)^3$，其中 $Q$ 只数区间比不超过最小素因子的平方自由约数。[固定一个约数，按约分后素因子的跨度估计三次矩](../notes/265-window-moment.md)，三次矩不再损失固定次对数，指定近根窗口的上限提高到 $0.0037\log L$ 且只计到筛限。[合并随光滑部分移动的窗口](../notes/266-moving-window.md)后，可只用一侧的调和和控制两种反射，近根处可对两个素因子段分别限制种数。[短区间约数最大值的调和矩精确指数](../notes/267-sharp-moment.md)给出权重限制的准确边界。三次矩的临界值是 $3/7$，一阶矩为 $1$。[保留小素因子段的截断积分，去掉近根条件](../notes/268-smooth-integral.md)后，小段非空时可直接在 $U$ 窗口限制两段种数。[用完全乘性权恢复截断和的全部支集指数](../notes/269-harmonic-tilt.md)后，移动窗口的允许指数由 $\eta/2$ 提高到 $\eta$，指定近根窗口的种数上限可取 $0.010\log L$。[从补除数的实际截点扩大平方根窄带](../notes/270-reverse-scale.md)后，反演允许 $0 < \xi < \delta < \eta/(2-\eta)$，删点另验各自条件。[平方根窄带的非负上界在四种符号下都达到同一指数](../notes/271-band-obstruction.md)。超过该宽度必须改变第 53 轮的放宽步骤或保留抵消。[筛前保留两枚标记](../notes/272-three-sieve.md)后，第 79 轮短变量估计与第 252 轮三重筛给出 $0 < \xi < \delta < \eta$。
@@ -432,6 +433,8 @@ flowchart TD
 **全和的另一条路线。** 在删去低标记整条带之后，可以直接使用[奇特征投影](../notes/094-odd-projection.md)。高导子奇特征能量的上界与三块合计下界各自足够。结合一般导子的 Weyl 界与[大值集上的混合矩](../notes/100-conductor-moments.md)，已经可以删去导子不超过 $n^c$ 的部分，其中 $0 < c < 13/16$ 固定。[分开导子中重数至少三的素数幂](../notes/228-conductor-split.md)后，对这些素数幂之积不超过 $n^{19/252}$ 的导子，可把范围扩大到任意固定 $0 < c < 6/7$。[保留重素因子的最后一层](../notes/229-conductor-layers.md)后，这个限制可放宽为仅计每个素数重数超过二次的部分，乘积至多 $n^{19/84}$。[分组差分与高素数幂上的逆立方相位](../notes/231-smooth-conductor.md)给出另一类可删导子。只要最大素因子比 $n^{13/48}$ 小一个固定幂次，导子指数可取到任意固定 $c < 6/7$。[让差分和平移共用同一个乘子](../notes/232-shared-multiplier.md)把这一限制缩到只看重数至少三的素因子。[把各层的大值集中到同一份本原特征清单](../notes/233-extreme-characters.md)后，在 $c < 6/7$ 段一度只需另估对数幂个本原特征的原权能量。[在原始系数中截出大素数立方的短商范围](../notes/234-cubic-window.md)把这一小组特征的原始系数限制到标记指数至少 $73/112-o(1)$、约化短除数指数至少 $1/21-o(1)$ 的部分。[乘上单位再作两次差分，消去大素数立方的例外](../notes/235-cubic-amplifier.md)现已消去这组例外。对任何固定 $0 < c < 6/7$，全部 $f\le n^c$ 的原权奇能量都有幂次节省。[中盒的大值层与可用的导子约数](../notes/237-critical-layers.md)进一步将具有 $f^\rho\le d\le f^{1/9-\rho}$ 的约数的导子扩至 $6/7+\delta(\rho)$，其中 $0 < \rho < 1/18$。[只剩三个等长的光滑因子能同时取到上限](../notes/238-balanced-triple.md)进一步表明，固定 $0 < \epsilon < 1/16$，只要去掉标记大于 $n^{2/3-\epsilon}$ 且短除数小于 $n^\epsilon$ 的交集，相应原权对所有导子都可越过 $6/7$。[用同一前缀比较三个整数的乘积与负乘积](../notes/239-prefix-collisions.md)给出越过 $6/7$ 的一个充分条件。三个不超过 $H$ 的正整数之积在相反单位类中的次数差，其平方和须比 $H^6/\varphi(f)$ 小固定幂次，这里 $H$ 的指数在 $7/18$ 附近。[用多组倍数同时检验三次迹](../notes/241-many-dilates.md)排除了这个临界层，故无条件越过 $6/7$，无需导子的额外约数或删去顶端权。[把原长度和矩阵长度分开估计](../notes/242-two-lengths.md)进一步得到每个固定 $c < 13/15$ 的全部原权估计。[三次迹只需检验同一集合中的三个比值](../notes/243-three-ratios.md)将端点集中到三个同层单位比的短线性关系。[真实相位与整数方向](../notes/245-rational-directions.md)消去高度小于 $\sqrt{q/2}$ 的全部本原单位方向。[降模后的能量](../notes/246-quotient-energy.md)排除比原模数小固定幂次的约数。[叉积和提升](../notes/247-lifted-planes.md)进一步把任意模数的端点限制到只有一条短关系的大量有序对。[素数模两步消元](../notes/248-two-step-paths.md)要求短倍数集中或两边的共同分母高度都超过平方根。若另加 Dirichlet GRH，门槛可推到 $n^{1-o(1)}$。这些估计仍缺少与对角量系数一相匹配的上界。也可[加入偶特征并估计主特征](../notes/095-frequency-layers.md)，在模 $n$ 的傅里叶展开中同时去掉约化分母不超过相应门槛的频率，余项是复平方的带符号和。
 
 ### 图中各条路线为什么被排除
+
+㉝ [真实移位方程中四种符号的匹配下界](../notes/274-stable-signs.md)。对几乎所有偶数，即使保留原移位方程，两个商的每种符号搭配也达到第 273 轮的面积指数。一侧换成粗数时，另一侧的两种符号各达到第 272 轮的指数。只对这些非负量作上界不能再省固定次对数，带符号的差仍可研究。
 
 ㉜ [平方根窄带的非负上界在四种符号下都达到同一指数](../notes/271-band-obstruction.md)。若先按第 53 轮式 (6) 去掉移位限制并取绝对值，再只估这个非负和，则四种符号搭配都有同阶下界。无法用这一步把宽度指数推过 $\delta=\eta/(2-\eta)$。临界点的低阶因子、筛前原和和带符号抵消均未排除。
 
@@ -1161,3 +1164,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 273 轮 · 对两个商同时作粗数分解
 
 [按两个标记的对数面积估计四种符号的总质量](../notes/273-marker-area.md)不依赖单侧换权，允许两个标记都超过 $n^{0.507}$。每个短因子承担一份指定倍数调和和，筛后得到 $L^{-2\eta+o(1)}$ 乘对数面积。下一步检验真实移位方程的匹配下界。
+
+### 2026-12-16 · 第 274 轮 · 真实移位方程也有匹配下界
+
+[真实移位方程中四种符号的匹配下界](../notes/274-stable-signs.md)。用整段稳定的商权取得主弧正下界。单侧粗数替换后，整带宽度超过 $\eta$ 时只估右商负部也会超出线性预算。下一步保留右商符号，改在左商选择正负。
