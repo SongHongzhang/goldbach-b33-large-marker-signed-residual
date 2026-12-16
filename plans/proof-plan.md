@@ -238,13 +238,14 @@ flowchart TD
     ARC --> SPE["短等差段中按实际频率计重<br/>第二块至多 N 的 0.240192 次幂项时<br/>例外指数降至 0.0468 加任意小量"]
     SPC2 --> SPE
     ARP --> SPE
-    SPE --> SPH["逐段控制不排除指定偶数<br/>待查不同起点的大相关差值"]
-    SPH --> ARU
+    SPE --> SPH["对每个差同时移动两个起点<br/>按分离系数质量筛出共用差值"]
+    SPH --> CDD["任意例外子集的加性能量有下界<br/>非零差不重复时例外指数减半"]
+    CDD --> ARU
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE paper
-    class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU,SPH pending
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD paper
+    class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169,175,178,193 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
@@ -775,3 +776,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 218 轮 · 从全局例外数到短等差段
 
 [实际出现的频率对](../notes/218-sparse-pairs.md)在同一非零差上重复时，内因子整除两频率之差。短差另按剩余类计数，两份完整除数都可进内组。第二块在任意公差、至多 $N^{0.240192}$ 项内的例外指数为 $0.0468$ 加任意小量，较远区至多 $N^{0.301248}$ 项时为 $0.02295$ 加任意小量。不能直接改写为全局指数。下一步检验是否存在所有起点共用的异常差值集合。
+
+### 2026-12-16 · 第 219 轮 · 异常差值集合
+
+[同时移动两列起点](../notes/219-common-differences.md)后，按分离系数的绝对质量筛出共用差值。由此可对所有例外子集证明加性能量下界，非零差不重复时指数减半。一般例外集缺少差值重数上界。下一步回到第三块上端，核查大傅里叶系数的有理逼近与两频率的格点计数。
