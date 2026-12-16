@@ -45,7 +45,9 @@
 
 常数取上述倍比段的自然端点，使 $\ell\le 10H$，或相应增大平凡情形的常数。取既约 $c/d$， $1\le d\le H$， $|d\theta-c|\ll1/H$。下文分两种情况。
 
-### 分母至少为 $K/H$
+### 非共振中心
+
+先设 $d\ge K/H$。
 
 令 $B(t)=\sum b_x\mathrm e(xt)$， $g_\ell=(D,\ell)$。由按 $g\mid D$ 数倍数， $\sum_{\ell\asymp L}g_\ell\lesssim L$。带权柯西给出
 
@@ -64,7 +66,9 @@
 
 展开后分别用 $K/H\le d\le H$， $K/H\ll L\ll H$。由 $\int|B|^2\lesssim X$ 得到 (3)。这部分可以放宽到整个逆像，无须用 $\mathfrak m$。
 
-### 分母小于 $K/H$
+### 共振中心
+
+现在 $d < K/H$。
 
 逆像中每一点可写成 $\alpha=u/k+\beta$，其中 $u/k$ 为 $(c+id)/(dD)$ 约分后的结果。因此
 
