@@ -262,10 +262,14 @@ flowchart TD
     HBL --> HBE["任意公差的项数指数超过 5/16<br/>整个余项的例外数有幂次节省"]
     HBM --> HBE
     HBE --> ARU
+    HBM --> FBC["光滑商改取临界线四次矩<br/>约掉商长度并平衡四个指数"]
+    HBL --> FBE["任意公差且项数指数超过 2/7<br/>整个余项的例外数有幂次节省"]
+    FBC --> FBE
+    FBE --> ARU
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169,175,178,193 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
@@ -825,3 +829,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 225 轮 · 用带特征的大值估计越过三分之一次幂
 
 [用带特征的大值估计越过三分之一次幂](../notes/225-hybrid-box.md)把全域短段的非平凡范围扩至项数指数大于 $5/16$。临界盒把标记和短除数合并，在所有中心同用特征族大值定理及光滑商六次矩。下一步按逼近分母与公差选择辅助约数。此路线仍允许个别偶数例外。
+
+### 2026-12-16 · 第 226 轮 · 光滑商四次矩与四个同时取等的指数
+
+[光滑商四次矩与四个同时取等的指数](../notes/226-fourth-balance.md)以光滑商的临界线四次矩替换六次矩。与标记端的大值界合并后，可消去商长度。任意公差等差段的非平凡范围扩到项数指数超过 $2/7$。下端四个上界指数同时触及预算，须检查短除数和导子的进一步限制。仍缺指定偶数的下界。
