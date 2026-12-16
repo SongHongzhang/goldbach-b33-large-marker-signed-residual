@@ -231,9 +231,9 @@ flowchart TD
     F --> ARC["原素数标记保留完整右除数<br/>第二块例外指数 0.1093 加任意小量"]
     SPC --> ARC
     ARC --> K
-    G --> ARP["第三块按小标记长度选内组<br/>例外估计只到 ρ 小于 64/103 − 1/16"]
+    G --> ARP["第三块的单指标估计<br/>适用至 ρ 小于 64/103 − 1/16"]
     SPC --> ARP
-    ARP --> ARU["第三块上端及各例外整数仍待证"]
+    ARP --> ARU["第三块上端已有全局例外界<br/>各例外整数的符号仍待证"]
     ARU --> K
     ARC --> SPE["短等差段中按实际频率计重<br/>第二块至多 N 的 0.240192 次幂项时<br/>例外指数降至 0.0468 加任意小量"]
     SPC2 --> SPE
@@ -244,13 +244,15 @@ flowchart TD
     G --> LGR["第三块上端接近傅里叶上界的点<br/>对外标记柯西得到三维格点"]
     LGR --> LGD["一维由十次矩排除<br/>二维强迫分母计数的平方和很大"]
     LGD --> LGM["光滑商与短除数分别取矩<br/>排除二维聚集"]
-    LGM --> LGA["待恢复硬截点、合计小分母弧<br/>并检验全局例外指数"]
-    LGA --> ARU
+    LGM --> LGA["合用共同弧与硬截点<br/>在上端大值集外用平方积分"]
+    A --> LGF["整个复数余项与原素数区域<br/>例外指数严格低于 11/24"]
+    LGA --> LGF
+    LGF --> ARU
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM paper
-    class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU,LGA pending
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF paper
+    class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169,175,178,193 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
@@ -793,3 +795,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 221 轮 · 排除上端大值聚集
 
 [素数标记和光滑商的混合矩](../notes/221-denominator-moments.md)给出共用分母计数的上界，与前一节的必要下界冲突。主特征的极点由避弧和分母大小分头控制。由此在小弧外，接近原上确界的大值个数省固定幂次。下一步恢复完整商、交叉门槛和小分母弧，检验全局例外数。
+
+### 2026-12-16 · 第 222 轮 · 整个余项的全局例外数
+
+[共同弧与移动截点](../notes/222-global-exception.md)把光滑商的大值界传回完整的复数余项，涵盖第三块上端。任意固定对数精度下的全局例外指数从 $11/24$ 降低一个固定正数。更短的标记区间仍可用前面的强界。只要指定偶数可能落在例外集中，逐个偶数的合计下界仍待证。下一步检验剩余频率对稀疏目标整数的加权平均，以及对单个整数能否另保留相位。
