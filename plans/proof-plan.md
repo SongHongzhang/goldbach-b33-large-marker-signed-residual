@@ -371,7 +371,7 @@ flowchart TD
     MD301 -.-> X38["㊳ 对未命中项逐个取绝对值<br/>三素数项的实部正负两侧都超标"]
     MM301 --> MC306["整行平方与单侧频率投影<br/>删去大公因子和短频"]
     MC306 --> CK307["两变量延拓与精确修正<br/>单侧局部零频消失"]
-    CK307 --> CE307["待证 · 无互素限制的混合平方省幂"]
+    CE307["待证 · 无互素限制的混合平方省幂"]
     CE307 --> MD301
     CK307 --> SA308["普通和的分数平移<br/>分离实相位，保留共同素模"]
     SA308 --> DB309["正性允许放大外长<br/>逐行校正互素密度"]
@@ -392,7 +392,7 @@ flowchart TD
     FK319 --> GR321["无伸缩时先恢复完整正半定矩阵<br/>每个固定行分别选择相位"]
     GR321 --> ZR321["待证 · 中段逐对绝对平均<br/>或无行权的长变量四次和"]
     PR313 --> CL322["先对小模数用柯西<br/>长变量对可按行删除，排除短比值"]
-    CL322 --> HC322["待证 · 仅需长变量内积的一次绝对平均<br/>每对先合计剩余的小模数"]
+    HC322["待证 · 仅需长变量内积的一次绝对平均<br/>每对先合计剩余的小模数"]
     ZR321 --> HC322
     HC322 --> MD301
     BN319 -.-> X41["㊶ 仅对中段逐对分开取范数<br/>两份平方质量仍能重合"]
@@ -525,12 +525,14 @@ flowchart TD
     M394 --> M396["旧型反序还原为共同尖点系数<br/>三变量和取零均值，显式相位只看整数比"]
     M396 --> M400["仅算术检验 · 周期零点去掉交叉项<br/>一支首项恢复原半径与四投影比例"]
     M400 -.-> X51["〔51〕只控全谱减局部单位元的余项<br/>余项已小，单位元仍恢复原异端目标"]
-    M400 --> O360["待证 · 异端平均与局部单位元积分<br/>从共同整数上的径向权寻找新估计"]
+    M400 --> M404["两支移线与频率矩恢复射线积分<br/>合并符号返回伸缩平方"]
+    M404 -.-> X52["〔52〕只改非单位频率压短整数支集<br/>逐对原窗唯一最稀疏"]
+    M404 --> O360["待证 · 异端平均与原伸缩平方<br/>检验近邻分数的共同整数基"]
     O360 --> O359
-    class M400,M396,M394,M386,M383,M381,M378,M377,M376,M375,M373,M371,M370,M369,M368,M367,M360,M359,M358,M356,M355,M354,M353,M352,M351,M350,M349,M348,M347,M346,M345,M344,M343,M342,M341,M340,M339,M338,PG337,FS336,IM335,TL334,LS332,SL331,RS330,DS328,ST327,RT326,EX326,RL323,RS324,CL322,GR321,FK319,RC314,RS316,PR313,B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC,CWW,AMP,CUF,ALLF,EXR,USM,CLY,CDDV,CND,HBT,EBT,TBT,PCP,PCI,PCG,MDT,MDG,DLG,DLF,ART,SHP,QEG,RDR,TPG,IDV,RCP,MSP,SWI,SWV,SPA,PED,SHR,TSW,WIT,ERM,SMC260,RBG261,TPD262,INW263,DMX264,QMT265,MW266,SM267,SI268,HT269,RS270,TS272,MA273,SF275,RM276,PW278,DH278,ES281,SF283,PB284,WD287,BC288,SB289,SS290,SH291,PG292,AB293,SL294,RM295,LF296,SG297,UB298,MW299,MM301,RR303,MC306,CK307,SA308,DB309,SDM paper
+    class M404,M400,M396,M394,M386,M383,M381,M378,M377,M376,M375,M373,M371,M370,M369,M368,M367,M360,M359,M358,M356,M355,M354,M353,M352,M351,M350,M349,M348,M347,M346,M345,M344,M343,M342,M341,M340,M339,M338,PG337,FS336,IM335,TL334,LS332,SL331,RS330,DS328,ST327,RT326,EX326,RL323,RS324,CL322,GR321,FK319,RC314,RS316,PR313,B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC,CWW,AMP,CUF,ALLF,EXR,USM,CLY,CDDV,CND,HBT,EBT,TBT,PCP,PCI,PCG,MDT,MDG,DLG,DLF,ART,SHP,QEG,RDR,TPG,IDV,RCP,MSP,SWI,SWV,SPA,PED,SHR,TSW,WIT,ERM,SMC260,RBG261,TPD262,INW263,DMX264,QMT265,MW266,SM267,SI268,HT269,RS270,TS272,MA273,SF275,RM276,PW278,DH278,ES281,SF283,PB284,WD287,BC288,SB289,SS290,SH291,PG292,AB293,SL294,RM295,LF296,SG297,UB298,MW299,MM301,RR303,MC306,CK307,SA308,DB309,SDM paper
     class O360,O359,O356,O355,O354,O353,O352,O351,O350,O349,O348,O346,O345,O344,O343,O342,O341,O340,O339,O338,PO337,FO336,IO335,TO334,LH332,SK331,OS330,DX328,OS327,PT326,SP324,HC322,ZR321,BN319,PF310,PA317,PE313,CE307,MD301,UT298,H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU,DLT,ARK,LNR,TPB,IDH pending
-    class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26,X27,X28,X29,X30,X31,X32,X33,X34,X35,X36,X37,X38,X39,X40,X41,X42,X43,X44,X45,X46,X47,X48,X49,X50,X51 excluded
-    linkStyle 0,3,4,7,11,41,47,55,64,67,70,71,75,77,81,82,83,86,91,109,139,144,147,151,153,164,264,269,278,290,293,315,320,326,329,330,349,354,363,381,382,396,429,440,445,470,474,478,480,485,497 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
+    class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26,X27,X28,X29,X30,X31,X32,X33,X34,X35,X36,X37,X38,X39,X40,X41,X42,X43,X44,X45,X46,X47,X48,X49,X50,X51,X52 excluded
+    linkStyle 0,3,4,7,11,41,47,55,64,67,70,71,75,77,81,82,83,86,91,109,139,144,147,151,153,164,264,269,278,290,293,315,320,326,329,330,349,354,362,379,380,394,427,438,443,468,472,476,478,483,495,497 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
 
 **双侧约数反演。** [由大素数的商反演两侧的权](../notes/249-short-interpolation.md)给出直接处理完整矩形的另一条路线。取 $D$ 为平方根除以充分大的固定次对数。消去含大于 $n/D$ 的素因子的点后，余权的反射下界与原目标等价。[可移动的除数区间](../notes/252-sparse-windows.md)与[逐行分离](../notes/253-conductor-reassembly.md)还可直接删去命中区间的点。恰有一枚小素因子的正值至少有三枚短素因子，粗数正值至少有四枚。[按约数个数排序](../notes/254-sparse-parts.md)还可同时删去小素因子部分落入调和稀疏集合的点。[两个截点配对](../notes/255-paired-edges.md)把含极小素因子的非零点限制到两段除数窗口。[放宽双线性权的长度](../notes/256-short-rows.md)后，最大素因子不超过 $U$ 的行也能处理。[允许少数素数通过筛](../notes/257-tolerant-sieve.md)后，在不同小素因子数至多 $0.003\log L$ 时，删极小素因子与近根除数无需小素因子部分的大小限制。[合并同一除数的系数](../notes/258-witness-weights.md)后，含极小素因子这支可提高到 $0.0034\log L$。[缩短反演截点并合并模数](../notes/259-edge-removal.md)后，对含极小素因子的点，不限种数即可去掉 $D$ 窗口。只剩 $U$ 窗口的带符号和。[用最小公倍数截断，提出整个光滑部分](../notes/260-smooth-cut.md)后， $U$ 窗口只需在剩下的粗因子上找除数。[只限制粗因子的种数](../notes/261-rough-budget.md)时，在 $Y=\exp(L^{0.015})$ 的例子中只要求 $(Y,U]$ 内至多 $0.0015\log L$ 种素因子。[用两个素因子的差分消去三因子代价](../notes/262-two-prime-difference.md)后，同一例子中种数上限升为 $0.00165\log L$。[在反演系数内部再找一个短窗口](../notes/263-inner-window.md)，最小素因子在 $Y$ 与 $\exp(L^{0.016})$ 之间的点可另按 $0.0036\log L$ 的上限删除。[用短区间约数个数的最大值控制整个余权](../notes/264-divisor-maximum.md)，将逐点代价改成 $L(1+\omega(m))^2 Q(m)^3$，其中 $Q$ 只数区间比不超过最小素因子的平方自由约数。[固定一个约数，按约分后素因子的跨度估计三次矩](../notes/265-window-moment.md)，三次矩不再损失固定次对数，指定近根窗口的上限提高到 $0.0037\log L$ 且只计到筛限。[合并随光滑部分移动的窗口](../notes/266-moving-window.md)后，可只用一侧的调和和控制两种反射，近根处可对两个素因子段分别限制种数。[短区间约数最大值的调和矩精确指数](../notes/267-sharp-moment.md)给出权重限制的准确边界。三次矩的临界值是 $3/7$，一阶矩为 $1$。[保留小素因子段的截断积分，去掉近根条件](../notes/268-smooth-integral.md)后，小段非空时可直接在 $U$ 窗口限制两段种数。[用完全乘性权恢复截断和的全部支集指数](../notes/269-harmonic-tilt.md)后，移动窗口的允许指数由 $\eta/2$ 提高到 $\eta$，指定近根窗口的种数上限可取 $0.010\log L$。[从补除数的实际截点扩大平方根窄带](../notes/270-reverse-scale.md)后，反演允许 $0 < \xi < \delta < \eta/(2-\eta)$，删点另验各自条件。[平方根窄带的非负上界在四种符号下都达到同一指数](../notes/271-band-obstruction.md)。超过该宽度必须改变第 53 轮的放宽步骤或保留抵消。[筛前保留两枚标记](../notes/272-three-sieve.md)后，第 79 轮短变量估计与第 252 轮三重筛给出 $0 < \xi < \delta < \eta$。
@@ -578,6 +580,8 @@ flowchart TD
 ㊽ [两个特定的平移向量](../notes/360-character-window.md)。全空间算子界被零坐标上的集中排除。平凡特征和零实频率下，两个单位范数级的平滑向量只取出两个既约分母均为一的层，中心指数为 101.28。所需的素数向量剔除了零分子，未受此反例否定。
 
 ㊾ [长元比值扭曲](../notes/366-twisted-kernel.md)与[四次项的符号差](../notes/367-sign-product.md)。若用有限个固定测试函数的常系数组合在整个正象限消去共同首项，则符号乘积的首项也消失，见后一篇式 (2)。局部消去、改变实频率尺度或引入参数权不在此限。
+
+〔52〕[短窗的稀疏性](../notes/405-sparse-ray.md)。对每对不同素数保持所有单位频率时，任意非零修正都会增加非零余数的数目和模长之和。未排除利用实际核在不同单位频率间相消的方法。
 
 〔51〕[局部积分与原平均](../notes/403-negative-ray.md)。在指定的两组不交素数、消失矩和频带平均下，全谱减去按单位元密度定义的局部积分已在误差内。仅改善这个差值不能消掉原主项。这个限制没有给局部积分本身作下界，也没有逐个估计其余 Weyl 项。
 
@@ -1660,4 +1664,8 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 
 ### 2026-12-17 · 第 402 至 403 轮 · 单位元局部积分恢复异端平均
 
-[正支右移](../notes/402-positive-ray.md)由两端的微分零点保证。[负支高阶消去](../notes/403-negative-ray.md)后，局部单位元积分恢复原异端平均，误差至多为 B 的负 80 次幂。由此得到全谱减局部项的合计估计，排除〔51〕。下一步从共同整数上的径向权入手，与原伸缩平方比较长度和自由参数。
+[正支右移](../notes/402-positive-ray.md)由两端的微分零点保证。[负支高阶消去](../notes/403-negative-ray.md)后，局部单位元积分恢复原异端平均，误差至多为 B 的负 80 次幂。由此得到全谱减局部项的合计估计，排除〔51〕。
+
+### 2026-12-17 · 第 404 至 405 轮 · 返回伸缩平方
+
+[两种频率的反演](../notes/404-ray-fourier.md)还原第 339 轮的伸缩平方，中心长度为 B 的 153.7 次幂。[非单位频率的修正](../notes/405-sparse-ray.md)无法缩短支集，排除〔52〕。下一步保留各个单位频率的实际相位，按相邻分数改用一组共同整数坐标。
