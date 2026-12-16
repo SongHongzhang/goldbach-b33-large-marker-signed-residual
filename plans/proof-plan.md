@@ -185,13 +185,16 @@ flowchart TD
     LCN --> UCN["合选左右标记各一枚素数<br/>双筛保留整份右加数上唯一的有效对"]
     UCN -.-> X24["㉔ 合并同一右商后只用正部非负<br/>实际负部仍超过线性尺度"]
     UCN --> DR
+    UCN --> MGN["负行必须复用右侧大素数<br/>扩大负行范围后仍可保留两种符号"]
+    MGN -.-> X25["㉕ 先合并每个左加数的全部表示<br/>默认选列下负部仍超过线性尺度"]
+    MGN --> DR
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX pending
-    class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24 excluded
-    linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169,175 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
+    class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25 excluded
+    linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169,175,178 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
 
 **小标记不超过平方根。** [跨两侧合选子积](../notes/099-joint-short.md)结合[逐模三变量比较](../notes/101-staged-markers.md)和[三变量的实际长度](../notes/102-box-lengths.md)，在 $\alpha+\rho\le S$ 时给出任意次对数节省，任意固定 $S < 197/176$。缩短左除数后，未命中任何合格子积的小标记只有一个长自由因子。余下高乘积情形要检查两次完成中短因子的合计长度。
@@ -263,6 +266,8 @@ flowchart TD
 **㉓ 对任意粗因子权删掉两枚层。** [按光滑部分分格](../notes/184-smooth-projection.md)后，[上段差分](../notes/185-upper-layers.md)在三枚及以上可逐格删去短支。两枚时在右行 $ZX$、左列 $P$ 上选权抵消粗因子的符号，短支达到 $n^2/\varphi(n)$ 的量级。只排除这种任意权估计，保留原莫比乌斯符号或比较实际长支仍可尝试。
 
 **㉔ 合并同一右商后只用正部非负。** [带内的两种符号](../notes/187-inside-window.md)都达到负段的对数指数。[双筛排除第二对](../notes/188-unique-cut.md)后，即使在上段公式中将每个右商的所有粗因子和素数合并，负部也远超线性尺度。只针对第 186 轮的默认选列。这批项能由跨侧子积估计，未给剩余偏差提供反例。
+
+**㉕ 合并每个左加数的所有表示后只估负部。** [比较右标记](../notes/189-marker-grouping.md)时，能抵消的负行必须共享大素数，至多影响两份指定正行。合并全部表示后两个符号仍都达到同一超线性对数指数。只针对第 186 轮默认选列、整个较远区上段公式。若先去掉有可用跨侧子积的部分，该下界不再适用。
 
 **仍待解决的部分。** [第 34 轮](../notes/034-box-energy.md)至[第 36 轮](../notes/036-multiple-projection.md)缩小了例外集，尚需控制每个指定偶数。图中的橙色步骤仍然开放。以上反例均未否定冻结命题。
 
@@ -652,3 +657,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 188 轮 · 合并上段同一右商仍有两份大质量
 
 [带内下界](../notes/187-inside-window.md)补齐两段计数的共同指数。[唯一有效对](../notes/188-unique-cut.md)把这个障碍移到合并后的上段计数。下一步先合并右标记，检验四行符号能否消去下界子集。
+
+### 2026-12-16 · 第 189 轮 · 同一左加数的全部表示
+
+[逐加数合并](../notes/189-marker-grouping.md)后负部仍大，故停止在这个上段公式上单独压低负部。见证盒有可用的左右子积，下一步先在长短差上剔除这类项，再对残余构型检验按光滑部分分格的估计。
