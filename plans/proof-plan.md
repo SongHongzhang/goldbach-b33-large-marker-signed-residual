@@ -198,15 +198,18 @@ flowchart TD
     SDN --> PBD["实际计数至少三分之二集中在<br/>单素数和两枚大素数两类"]
     PBD --> SWB["三个短除数计数夹住带内合数构型<br/>两种符号都有大质量"]
     SWB --> SLP["左加数迫使所有标记复用大素数<br/>没有负系数右行可以抵消"]
-    SLP -.-> X26["㉖ 联合带内仍只压负部<br/>高阶保留合数列时下界仍超支"]
-    SLP --> DR
+    RLX --> PTB["左商中指定一枚素数<br/>四素数加数迫使左侧只用单素数"]
+    PTB --> ACC["按光滑部分分配两族加数<br/>合并全部表示后两种质量均超线性"]
+    SLP --> ACC
+    ACC -.-> X26["㉖ 联合带内逐格选列后只压负部<br/>任意逐行逐格比例均失败"]
+    ACC --> DR
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26 excluded
-    linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169,175,178,190 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
+    linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169,175,178,193 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
 
 **小标记不超过平方根。** [跨两侧合选子积](../notes/099-joint-short.md)结合[逐模三变量比较](../notes/101-staged-markers.md)和[三变量的实际长度](../notes/102-box-lengths.md)，在 $\alpha+\rho\le S$ 时给出任意次对数节省，任意固定 $S < 197/176$。缩短左除数后，未命中任何合格子积的小标记只有一个长自由因子。余下高乘积情形要检查两次完成中短因子的合计长度。
@@ -281,7 +284,7 @@ flowchart TD
 
 **㉕ 合并每个左加数的所有表示后只估负部。** [比较右标记](../notes/189-marker-grouping.md)时，能抵消的负行必须共享大素数，至多影响两份指定正行。合并全部表示后两个符号仍都达到同一超线性对数指数。只针对第 186 轮默认选列、整个较远区上段公式。若先去掉有可用跨侧子积的部分，该下界不再适用。
 
-**㉖ 在完整移动带内合并后只压负部。** [两类左标记的份额](../notes/194-pair-bounds.md)只控制合计。改用[三个短除数计数](../notes/195-surviving-box.md)和[同一加数上的全部表示](../notes/196-shared-large-prime.md)，得到带内的另一族见证。只针对默认选列或在指定光滑族中保留足够合数权的选列，未排除高阶只取单素数或比较两种符号。
+**㉖ 在完整移动带内合并后只压负部。** [两类左标记的份额](../notes/194-pair-bounds.md)只控制合计。改用[三个短除数计数](../notes/195-surviving-box.md)和[同一加数上的全部表示](../notes/196-shared-large-prime.md)，得到带内的另一族见证。再用[左商中的一枚素因子](../notes/198-prime-test-box.md)检测单素数列，[两族合用](../notes/199-all-cell-choices.md)覆盖每行按粗因子和光滑部分任意选取的比例。限于原粗度和完整移动带，不限制先删去可估的长短差、按其它变量选列或保留符号相消。
 
 **仍待解决的部分。** [第 34 轮](../notes/034-box-energy.md)至[第 36 轮](../notes/036-multiple-projection.md)缩小了例外集，尚需控制每个指定偶数。图中的橙色步骤仍然开放。以上反例均未否定冻结命题。
 
@@ -691,3 +694,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 196 轮 · 完整联合检验后仍有两种大质量
 
 [共享左侧大素数](../notes/196-shared-large-prime.md)迫使剩余位置太小，无法与负系数右行共存。即使剔除已有估计的带外长短差，默认选列仍需正负抵消。下一步在高阶格只用单素数列，检验能否用右商光滑部分的联合约束处理，保留其余区域。
+
+### 2026-12-16 · 第 199 轮 · 单素数与合数两族覆盖所有逐格选列
+
+[同商基准的两种分组](../notes/197-quotient-margins.md)仍须检验实际整除条件。[四素数加数](../notes/198-prime-test-box.md)上，一条反号行为空，另一条的质量至多为指定行的 63% 加误差。[按光滑部分分配](../notes/199-all-cell-choices.md)后，高阶只用单素数也不能单压负部。该见证利用了可控偏差。下一步按实际带宽提高左商最小素因子的下限，先在带符号长短差中删去这一批加数，再研究未删部分。
