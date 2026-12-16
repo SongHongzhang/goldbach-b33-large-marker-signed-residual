@@ -294,10 +294,14 @@ flowchart TD
     CSB --> SHF
     SHF --> OG
     SHF --> AC
+    SHF --> EXC["大素数立方剩余部分<br/>素数二次矩与自由商四次矩跨层计数"]
+    EXC --> EXR["待控 · 对数幂个本原特征的原权能量<br/>三因子须在同一盒同时取大值"]
+    EXR --> OG
+    class EXR pending
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169,175,178,193 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
@@ -321,7 +325,7 @@ flowchart TD
 
 **原权分区也可按导子截断。** [合并非零移位后分两段数差值](../notes/140-marker-variance.md)，较小标记上端 $s\le93/169$ 时，可去掉 $0 < c < \min(1,2-2s)$ 对应的低导子或共同网格低分母，前缀一致。 $H_1$ 可取每个固定 $c < 1$， $H_2$ 可到 $c < 0.9532$。大导子和超出标记上端的部分仍需合计。
 
-**全和的另一条路线。** 在删去低标记整条带之后，可以直接使用[奇特征投影](../notes/094-odd-projection.md)。高导子奇特征能量的上界与三块合计下界各自足够。结合一般导子的 Weyl 界与[大值集上的混合矩](../notes/100-conductor-moments.md)，已经可以删去导子不超过 $n^c$ 的部分，其中 $0 < c < 13/16$ 固定。[分开导子中重数至少三的素数幂](../notes/228-conductor-split.md)后，对这些素数幂之积不超过 $n^{19/252}$ 的导子，可把范围扩大到任意固定 $0 < c < 6/7$。[保留重素因子的最后一层](../notes/229-conductor-layers.md)后，这个限制可放宽为仅计每个素数重数超过二次的部分，乘积至多 $n^{19/84}$。[分组差分与高素数幂上的逆立方相位](../notes/231-smooth-conductor.md)给出另一类可删导子。只要最大素因子比 $n^{13/48}$ 小一个固定幂次，导子指数可取到任意固定 $c < 6/7$。[让差分和平移共用同一个乘子](../notes/232-shared-multiplier.md)把这一限制缩到只看重数至少三的素因子。若另加 Dirichlet GRH，门槛可推到 $n^{1-o(1)}$。这些估计仍缺少与对角量系数一相匹配的上界。也可[加入偶特征并估计主特征](../notes/095-frequency-layers.md)，在模 $n$ 的傅里叶展开中同时去掉约化分母不超过相应门槛的频率，余项是复平方的带符号和。
+**全和的另一条路线。** 在删去低标记整条带之后，可以直接使用[奇特征投影](../notes/094-odd-projection.md)。高导子奇特征能量的上界与三块合计下界各自足够。结合一般导子的 Weyl 界与[大值集上的混合矩](../notes/100-conductor-moments.md)，已经可以删去导子不超过 $n^c$ 的部分，其中 $0 < c < 13/16$ 固定。[分开导子中重数至少三的素数幂](../notes/228-conductor-split.md)后，对这些素数幂之积不超过 $n^{19/252}$ 的导子，可把范围扩大到任意固定 $0 < c < 6/7$。[保留重素因子的最后一层](../notes/229-conductor-layers.md)后，这个限制可放宽为仅计每个素数重数超过二次的部分，乘积至多 $n^{19/84}$。[分组差分与高素数幂上的逆立方相位](../notes/231-smooth-conductor.md)给出另一类可删导子。只要最大素因子比 $n^{13/48}$ 小一个固定幂次，导子指数可取到任意固定 $c < 6/7$。[让差分和平移共用同一个乘子](../notes/232-shared-multiplier.md)把这一限制缩到只看重数至少三的素因子。[把各层的大值集中到同一份本原特征清单](../notes/233-extreme-characters.md)后，在 $c < 6/7$ 段仅须另估对数幂个本原特征的原权能量。若另加 Dirichlet GRH，门槛可推到 $n^{1-o(1)}$。这些估计仍缺少与对角量系数一相匹配的上界。也可[加入偶特征并估计主特征](../notes/095-frequency-layers.md)，在模 $n$ 的傅里叶展开中同时去掉约化分母不超过相应门槛的频率，余项是复平方的带符号和。
 
 ### 图中各条路线为什么被排除
 
@@ -881,3 +885,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 232 轮 · 让差分和平移共用同一个乘子
 
 [让差分和平移共用同一个乘子](../notes/232-shared-multiplier.md)在各差分步中保留同一个乘子，最后才按乘子平均。导子指数低于 $6/7$ 时，仅需另外处理一个大素数立方乘小余因子。下一步检验能否直接利用短商从零起算以及同一特征下另外两个因子的结构。
+
+### 2026-12-16 · 第 233 轮 · 把各层的大值集中到同一份本原特征清单
+
+[把各层的大值集中到同一份本原特征清单](../notes/233-extreme-characters.md)允许每个本原特征选择自己的层和频率。短商平方后的长度超过所有层的平方根，用跨模数的行和可将固定幂次门槛提升至对数门槛。下一步检验三因子同时大值是否还强制短除数接近上端，或需要更强的单特征估计。
