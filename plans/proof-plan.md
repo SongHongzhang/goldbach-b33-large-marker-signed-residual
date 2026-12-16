@@ -407,10 +407,12 @@ flowchart TD
     RM276 --> PW278["分段后逐模平方<br/>两窗平移 1/16，右标记可至 0.522"]
     PW278 --> DH278["逐行删去两窗任一命中的商<br/>先消平均，再按首次命中去重"]
     DH278 --> K
+    DH278 --> ES281["右标记至 0.510，两窗均避开<br/>非粗左商只配指数大于 0.06122 的右除数"]
+    ES281 --> K
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC,CWW,AMP,CUF,ALLF,EXR,USM,CLY,CDDV,CND,HBT,EBT,TBT,PCP,PCI,PCG,MDT,MDG,DLG,DLF,ART,SHP,QEG,RDR,TPG,IDV,RCP,MSP,SWI,SWV,SPA,PED,SHR,TSW,WIT,ERM,SMC260,RBG261,TPD262,INW263,DMX264,QMT265,MW266,SM267,SI268,HT269,RS270,TS272,MA273,SF275,RM276,PW278,DH278,SDM paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC,CWW,AMP,CUF,ALLF,EXR,USM,CLY,CDDV,CND,HBT,EBT,TBT,PCP,PCI,PCG,MDT,MDG,DLG,DLF,ART,SHP,QEG,RDR,TPG,IDV,RCP,MSP,SWI,SWV,SPA,PED,SHR,TSW,WIT,ERM,SMC260,RBG261,TPD262,INW263,DMX264,QMT265,MW266,SM267,SI268,HT269,RS270,TS272,MA273,SF275,RM276,PW278,DH278,ES281,SDM paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU,DLT,ARK,LNR,TPB,IDH pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26,X27,X28,X29,X30,X31,X32,X33 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169,175,178,193,309,314,325,338,341,385,391 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
@@ -1181,4 +1183,8 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 
 ### 2026-12-16 · 第 276 至 279 轮 · 从一个前缀改为两个可用窗口
 
-[逐模中心化](../notes/276-right-moduli.md)分开了右除数和素数模的系数。[显式密度](../notes/277-fibre-density.md)再用左商最大素因子处理小导子。[分段后逐模平方](../notes/278-parallel-windows.md)使较长的因子指数窗与较短的一段相差 $1/16$。这允许在右标记超过 $n^{0.507}$ 后继续研究含指定约数的左商，且左标记可到原上端。[首次命中去重](../notes/279-first-divisor-hit.md)按整个光滑部分和其余素因子的位置表选出一个分解。保留完整右权时能逐行删去命中任一窗口的左商。下一步检验窗口随标记移动的误差，以及同时避开两窗的商。
+[逐模中心化](../notes/276-right-moduli.md)分开了右除数和素数模的系数。[显式密度](../notes/277-fibre-density.md)再用左商最大素因子处理小导子。[分段后逐模平方](../notes/278-parallel-windows.md)使较长的因子指数窗与较短的一段相差 $1/16$。这允许在右标记超过 $n^{0.507}$ 后继续研究含指定约数的左商，且左标记可到原上端。[首次命中去重](../notes/279-first-divisor-hit.md)按整个光滑部分和其余素因子的位置表选出一个分解。保留完整右权时能逐行删去命中任一窗口的左商。[让窗口逐行移动](../notes/280-moving-hits.md)时，用公因子密度支付端点格的代价。
+
+### 2026-12-16 · 第 281 轮 · 两窗外的右除数斜截点
+
+[两条斜线](../notes/281-edge-slopes.md)给出原标记上的单侧归约。先扣除已可控的完整标记区。在剩余行内，较小标记不超过 $n^{0.510}$ 时，未命中两窗的左粗数仍配完整右权，其余非零左商只配 $j>n^{0.06122}$ 的右除数。依据是先用带线性相位的莫比乌斯和处理移动截点的平均，再按一枚或两枚左素因子的乘积选择谱估计。下一步检验真实方程上剩余两项的符号质量。
