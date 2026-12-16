@@ -193,10 +193,12 @@ flowchart TD
     BTN --> DR
     BTN --> MLN["标记截面先平均，最小三枚作差分<br/>移动带只余实际长支，三枚起逐格选列"]
     MLN --> DR
+    MLN --> SDN["四行截面递减，两列低阶差分同号<br/>在每一格按短支比例扣除共同部分"]
+    SDN --> DR
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169,175,178 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
@@ -674,3 +676,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 191–192 轮 · 不再给移动带补宽
 
 [先对移动面取截面](../notes/191-moving-layers.md)，再以粗因子的区间质量控制第三次差分。完整移动带保留原光滑范围，三枚及以上仍可逐格选列。[只消掉粗因子符号](../notes/192-two-prime-variation.md)就能读出两枚层的端点差，仍是线性尺度。下一步比较两列的截面变化与实际长支。
+
+### 2026-12-16 · 第 193 轮 · 移动带内逐格配平
+
+[两枚大素数提供的截面](../notes/193-section-decay.md)足以抵消调和分母的变化。低三层两列的差分同号，高层短支可逐格忽略，因此可以逐格扣去两列合计的相应份额。下一步利用整除计数的非负限制检验各格偏差的允许范围。
