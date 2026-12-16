@@ -206,11 +206,12 @@ flowchart TD
     VRC --> VRS["积分递推控制变粗度密度比<br/>低三层逐格配平，高层可任意选列"]
     VRS --> DR
     VRC --> LRS["左商按小区间逐剩余类配平<br/>每列独立保留实际右模数"]
-    LRS --> DR
+    LRS --> GRM["匹配到对数阶矩，参考权仍正<br/>移去左商频率的小分母邻域"]
+    GRM --> DR
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169,175,178,193 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
@@ -707,6 +708,6 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 
 [内组公因子有一段空档](../notes/200-variable-roughness.md)。保留旧估计放宽前的四次根后，可在完整移动带逐列提高左商的最小素因子下限。第 198 轮的整族加数从长短差中移出，第㉖条的单素数见证不再适用。[积分递推](../notes/201-rough-section.md)给出变化密度的统一下界，移动截面除以素数位置指数后仍不增。按新截面重算比例，低三层可配平，高层可任意选列。下一步检验能否用带有指定素因子的左商构造逐个外参数的零和权。
 
-### 2026-12-16 · 第 202 轮 · 左商每个小区间内精确配平
+### 2026-12-16 · 第 202–203 轮 · 左商每个小区间内精确配平
 
-[在可转短的双素数族上配平](../notes/202-local-residues.md)后，每列的长短差都有只用真实整除的公式。可同时使左商在任意固定对数幂以内的所有模数上逐剩余类总权为零。配平权带符号，仍须控制大模的取样偏差。下一步检验能否兼顾给定阶数的矩和非负参考权，量化小分母附近的频率范围。
+[在可转短的双素数族上配平](../notes/202-local-residues.md)后，每列的长短差都有只用真实整除的公式。可同时使左商在任意固定对数幂以内的所有模数上逐剩余类总权为零。配平权带符号，仍须控制大模的取样偏差。[将矩阶数提高到对数尺度](../notes/203-growing-moments.md)仍能保持正参考权，进而移去左商频率在小分母附近的整段。下一步检验余下频率对不同右模数的重合与近邻，保留真实移位相位。
