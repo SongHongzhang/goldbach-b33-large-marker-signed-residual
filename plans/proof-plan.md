@@ -188,10 +188,13 @@ flowchart TD
     UCN --> MGN["负行必须复用右侧大素数<br/>扩大负行范围后仍可保留两种符号"]
     MGN -.-> X25["㉕ 先合并每个左加数的全部表示<br/>默认选列下负部仍超过线性尺度"]
     MGN --> DR
+    ULN --> BTN["反演后的短因子整块分组<br/>逐格删带外偏差，静态带只余长支"]
+    JBX --> BTN
+    BTN --> DR
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169,175,178 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
@@ -661,3 +664,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 189 轮 · 同一左加数的全部表示
 
 [逐加数合并](../notes/189-marker-grouping.md)后负部仍大，故停止在这个上段公式上单独压低负部。见证盒有可用的左右子积，下一步先在长短差上剔除这类项，再对残余构型检验按光滑部分分格的估计。
+
+### 2026-12-16 · 第 190 轮 · 先选列再用联合带
+
+[逐列删去带外长短差](../notes/190-band-transfer.md)可以保留按粗因子和光滑部分选取的格权。第 189 轮指定盒在静态带之外，其下界不能转用。下一步在移动带的补集上单独算短支，检验能否保持只在光滑部分为一时换列的公式。
