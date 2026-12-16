@@ -356,17 +356,19 @@ flowchart TD
     SWV --> SDM["用最大素因子分离行权<br/>两侧直接删去命中点"]
     SDM --> SPA["小素因子部分调和稀疏<br/>两重筛与约数排序可同时删点"]
     SPA --> IDH
+    SPA --> PED["在 U 和 D 处按极小素因子配对<br/>小素因子部分受控时两种窗口均可删"]
+    PED --> IDH
     SDM --> IDH
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC,CWW,AMP,CUF,ALLF,EXR,USM,CLY,CDDV,CND,HBT,EBT,TBT,PCP,PCI,PCG,MDT,MDG,DLG,DLF,ART,SHP,QEG,RDR,TPG,IDV,RCP,MSP,SWI,SWV,SPA,SDM paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC,CWW,AMP,CUF,ALLF,EXR,USM,CLY,CDDV,CND,HBT,EBT,TBT,PCP,PCI,PCG,MDT,MDG,DLG,DLF,ART,SHP,QEG,RDR,TPG,IDV,RCP,MSP,SWI,SWV,SPA,PED,SDM paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU,DLT,ARK,LNR,TPB,IDH pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26,X27,X28,X29,X30,X31 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169,175,178,193,309,314,325,338,341 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
 
-**双侧约数反演。** [由大素数的商反演两侧的权](../notes/249-short-interpolation.md)给出直接处理完整矩形的另一条路线。取 $D$ 为平方根除以充分大的固定次对数。消去含大于 $n/D$ 的素因子的点后，余权的反射下界与原目标等价。[可移动的除数区间](../notes/252-sparse-windows.md)与[逐行分离](../notes/253-conductor-reassembly.md)还可直接删去命中区间的点。恰有一枚小素因子的正值至少有三枚短素因子，粗数正值至少有四枚。[按约数个数排序](../notes/254-sparse-parts.md)还可同时删去小素因子部分落入调和稀疏集合的点。
+**双侧约数反演。** [由大素数的商反演两侧的权](../notes/249-short-interpolation.md)给出直接处理完整矩形的另一条路线。取 $D$ 为平方根除以充分大的固定次对数。消去含大于 $n/D$ 的素因子的点后，余权的反射下界与原目标等价。[可移动的除数区间](../notes/252-sparse-windows.md)与[逐行分离](../notes/253-conductor-reassembly.md)还可直接删去命中区间的点。恰有一枚小素因子的正值至少有三枚短素因子，粗数正值至少有四枚。[按约数个数排序](../notes/254-sparse-parts.md)还可同时删去小素因子部分落入调和稀疏集合的点。[两个截点配对](../notes/255-paired-edges.md)把含极小素因子的非零点限制到两段除数窗口。
 
 **小标记不超过平方根。** [跨两侧合选子积](../notes/099-joint-short.md)结合[逐模三变量比较](../notes/101-staged-markers.md)和[三变量的实际长度](../notes/102-box-lengths.md)，在 $\alpha+\rho\le S$ 时给出任意次对数节省，任意固定 $S < 197/176$。缩短左除数后，未命中任何合格子积的小标记只有一个长自由因子。余下高乘积情形要检查两次完成中短因子的合计长度。
 
@@ -1040,3 +1042,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 254 轮 · 按约数个数排序，删去调和质量小的整族
 
 [两重筛](../notes/254-sparse-parts.md)把小素因子部分作为一整项固定。交换两侧，按较小的约数个数求和，避免要求新集合对除数封闭。已计入与原删点的交叉反射。下一步检查小素因子配对留下的两个截点。
+
+### 2026-12-16 · 第 255 轮 · 极小素因子迫使两个截点之一附近有除数
+
+[精确到整数截点的配对](../notes/255-paired-edges.md)同时适用于标记和反演权。在小素因子部分不超过固定的 $n^\kappa$、 $\kappa < 1/7$ 且不同小素因子数为 $o(\log L)$ 时，两种窗口可以一起处理。下一步直接对除数窗口筛选，尝试消去大小限制。
