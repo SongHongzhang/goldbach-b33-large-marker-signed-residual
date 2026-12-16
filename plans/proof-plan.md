@@ -520,8 +520,8 @@ flowchart TD
     M377 --> M378["二次相位沿两条直线分解<br/>频率降至 B 的 27 次幂，恢复四种权"]
     M378 --> M381["实频段上同端平方有一致主项<br/>联合矩定位到近重根，谱尾任意次幂小"]
     M381 --> M383["射线原函数给出两端消失矩<br/>判别式幂与符号投影消去算子修正"]
-    M383 --> M386["两个零阶匹配项<br/>角积分取出原来的素数比值"]
-    M386 --> O360["待证 · 带远根相位的异端谱平均<br/>两平移和与径向变换"]
+    M383 --> M386["消去正阶修正，保留两个匹配项<br/>角积分与远根展开给出立方分母"]
+    M386 --> O360["待证 · 归一化指标 U/u³、V/p³<br/>共同谱平均中的异端抵消"]
     O360 --> O359
     class M386,M383,M381,M378,M377,M376,M375,M373,M371,M370,M369,M368,M367,M360,M359,M358,M356,M355,M354,M353,M352,M351,M350,M349,M348,M347,M346,M345,M344,M343,M342,M341,M340,M339,M338,PG337,FS336,IM335,TL334,LS332,SL331,RS330,DS328,ST327,RT326,EX326,RL323,RS324,CL322,GR321,FK319,RC314,RS316,PR313,B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC,CWW,AMP,CUF,ALLF,EXR,USM,CLY,CDDV,CND,HBT,EBT,TBT,PCP,PCI,PCG,MDT,MDG,DLG,DLF,ART,SHP,QEG,RDR,TPG,IDV,RCP,MSP,SWI,SWV,SPA,PED,SHR,TSW,WIT,ERM,SMC260,RBG261,TPD262,INW263,DMX264,QMT265,MW266,SM267,SI268,HT269,RS270,TS272,MA273,SF275,RM276,PW278,DH278,ES281,SF283,PB284,WD287,BC288,SB289,SS290,SH291,PG292,AB293,SL294,RM295,LF296,SG297,UB298,MW299,MM301,RR303,MC306,CK307,SA308,DB309,SDM paper
     class O360,O359,O356,O355,O354,O353,O352,O351,O350,O349,O348,O346,O345,O344,O343,O342,O341,O340,O339,O338,PO337,FO336,IO335,TO334,LH332,SK331,OS330,DX328,OS327,PT326,SP324,HC322,ZR321,BN319,PF310,PA317,PE313,CE307,MD301,UT298,H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU,DLT,ARK,LNR,TPB,IDH pending
@@ -1636,6 +1636,6 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 
 [射线原函数](../notes/383-ray-moments.md)把补偿项放在所有实际半径之外。把导数均分给两个测试后，原来的临界局部只需要对沿共同平移的任意固定阶导数估计异端平均。合成的额外代价是对数幂。[直接插入判别式幂](../notes/384-disc-power.md)后，横向展开与算子修正的总阶数由逆幂矩指定，低阶符号消去使修正全部落空。极小判别式区域可以略去，未排除全部非温参数。
 
-### 2026-12-17 · 第 385 至 389 轮 · 两个匹配项与素数比值
+### 2026-12-17 · 第 385 至 390 轮 · 从两个近根到立方分母
 
-[双 Mellin 留数](../notes/385-near-residues.md)分开两个近根次序，固定谱参数后，外层实频率从平移幂中消去。[两个测试与插值](../notes/386-root-modes.md)控制每个次序的同端谱平方，判别式幂在此处不再带来额外损失。原先需保留总阶至十二。升阶乘的分母只使用互异的正整数平移，[在输入端求逆](../notes/387-mellin-inverse.md)后，所有正阶项在频率矩和符号投影下消去。[移动径向导数](../notes/388-radial-match.md)再使四种零阶配对减为两种。温谱要保留相反次序，非温谱保留相同次序。[移动频率窗并反演](../notes/389-angle-slice.md)取出角变量 3 log(u/p)。剩下式 (2) 要控制带远根相位的两个平移和。下一步检验能否消去远根 Gamma 因子的 Stirling 修正，再分析原系数上的加性扭曲。
+[双 Mellin 留数](../notes/385-near-residues.md)分开两个近根次序，固定谱参数后，外层实频率从平移幂中消去。[两个测试与插值](../notes/386-root-modes.md)控制每个次序的同端谱平方，判别式幂在此处不再带来额外损失。原先需保留总阶至十二。升阶乘的分母只使用互异的正整数平移，[在输入端求逆](../notes/387-mellin-inverse.md)后，所有正阶项在频率矩和符号投影下消去。[移动径向导数](../notes/388-radial-match.md)再使四种零阶配对减为两种。温谱要保留相反次序，非温谱保留相同次序。[移动频率窗并反演](../notes/389-angle-slice.md)取出角变量 3 log(u/p)。[远根 Gamma 修正](../notes/390-far-gamma.md)在同一平均下消去，余下相位比较 U/u³ 与 V/p³。仍须证明第 390 轮式 (2)。下一步对同余窗展开乘法特征，检查对偶变换能否抵消立方分母，须保留平凡特征、旧型与连续谱。
