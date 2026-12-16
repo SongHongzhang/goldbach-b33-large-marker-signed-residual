@@ -22,8 +22,9 @@ flowchart TD
     E -.-> X5["⑤ 只估负行<br/>正负两侧都很大"]
     E --> ET["两个长因子都超过分界<br/>保留右素数，逐模比较三变量"]
     E --> EJ["其余展开右标记<br/>合选子积或两次完成"]
-    ET --> H["H₁ 剩余 α + ρ > S，S &lt; 197/176<br/>单长因子仍受长度限制"]
-    EJ --> H
+    ET --> SG297["按较小标记选三变量分支，两次完成可交换方向<br/>乘积边界 F 为两条斜线的较大值"]
+    EJ --> SG297
+    SG297 --> H["H₁ 剩余 α + ρ > F － δ<br/>临界盒 ρ = 85/176 处两条三变量限制均取等"]
     H --> K["分区路线的缺口<br/>逐偶数证明三块合计 ≥ −o(n)"]
     G --> GR["先扣除第 103 轮可控区<br/>ρ ≤ 0.507 时合用两种谱估计<br/>其余按 α + ρ 分开"]
     GR --> Q["α + ρ ≤ 1.0468<br/>保留两个自由因子再换小标记"]
@@ -439,15 +440,15 @@ flowchart TD
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC,CWW,AMP,CUF,ALLF,EXR,USM,CLY,CDDV,CND,HBT,EBT,TBT,PCP,PCI,PCG,MDT,MDG,DLG,DLF,ART,SHP,QEG,RDR,TPG,IDV,RCP,MSP,SWI,SWV,SPA,PED,SHR,TSW,WIT,ERM,SMC260,RBG261,TPD262,INW263,DMX264,QMT265,MW266,SM267,SI268,HT269,RS270,TS272,MA273,SF275,RM276,PW278,DH278,ES281,SF283,PB284,WD287,BC288,SB289,SS290,SH291,PG292,AB293,SL294,RM295,LF296,SDM paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC,CWW,AMP,CUF,ALLF,EXR,USM,CLY,CDDV,CND,HBT,EBT,TBT,PCP,PCI,PCG,MDT,MDG,DLG,DLF,ART,SHP,QEG,RDR,TPG,IDV,RCP,MSP,SWI,SWV,SPA,PED,SHR,TSW,WIT,ERM,SMC260,RBG261,TPD262,INW263,DMX264,QMT265,MW266,SM267,SI268,HT269,RS270,TS272,MA273,SF275,RM276,PW278,DH278,ES281,SF283,PB284,WD287,BC288,SB289,SS290,SH291,PG292,AB293,SL294,RM295,LF296,SG297,SDM paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU,DLT,ARK,LNR,TPB,IDH pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26,X27,X28,X29,X30,X31,X32,X33,X34,X35,X36 excluded
-    linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169,175,178,193,309,314,325,338,341,385,391,400,405,406 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
+    linkStyle 0,3,4,7,11,41,47,55,66,69,74,75,79,81,85,86,87,90,97,120,157,165,170,176,179,194,310,315,326,339,342,386,392,401,406,407 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
 
 **双侧约数反演。** [由大素数的商反演两侧的权](../notes/249-short-interpolation.md)给出直接处理完整矩形的另一条路线。取 $D$ 为平方根除以充分大的固定次对数。消去含大于 $n/D$ 的素因子的点后，余权的反射下界与原目标等价。[可移动的除数区间](../notes/252-sparse-windows.md)与[逐行分离](../notes/253-conductor-reassembly.md)还可直接删去命中区间的点。恰有一枚小素因子的正值至少有三枚短素因子，粗数正值至少有四枚。[按约数个数排序](../notes/254-sparse-parts.md)还可同时删去小素因子部分落入调和稀疏集合的点。[两个截点配对](../notes/255-paired-edges.md)把含极小素因子的非零点限制到两段除数窗口。[放宽双线性权的长度](../notes/256-short-rows.md)后，最大素因子不超过 $U$ 的行也能处理。[允许少数素数通过筛](../notes/257-tolerant-sieve.md)后，在不同小素因子数至多 $0.003\log L$ 时，删极小素因子与近根除数无需小素因子部分的大小限制。[合并同一除数的系数](../notes/258-witness-weights.md)后，含极小素因子这支可提高到 $0.0034\log L$。[缩短反演截点并合并模数](../notes/259-edge-removal.md)后，对含极小素因子的点，不限种数即可去掉 $D$ 窗口。只剩 $U$ 窗口的带符号和。[用最小公倍数截断，提出整个光滑部分](../notes/260-smooth-cut.md)后， $U$ 窗口只需在剩下的粗因子上找除数。[只限制粗因子的种数](../notes/261-rough-budget.md)时，在 $Y=\exp(L^{0.015})$ 的例子中只要求 $(Y,U]$ 内至多 $0.0015\log L$ 种素因子。[用两个素因子的差分消去三因子代价](../notes/262-two-prime-difference.md)后，同一例子中种数上限升为 $0.00165\log L$。[在反演系数内部再找一个短窗口](../notes/263-inner-window.md)，最小素因子在 $Y$ 与 $\exp(L^{0.016})$ 之间的点可另按 $0.0036\log L$ 的上限删除。[用短区间约数个数的最大值控制整个余权](../notes/264-divisor-maximum.md)，将逐点代价改成 $L(1+\omega(m))^2 Q(m)^3$，其中 $Q$ 只数区间比不超过最小素因子的平方自由约数。[固定一个约数，按约分后素因子的跨度估计三次矩](../notes/265-window-moment.md)，三次矩不再损失固定次对数，指定近根窗口的上限提高到 $0.0037\log L$ 且只计到筛限。[合并随光滑部分移动的窗口](../notes/266-moving-window.md)后，可只用一侧的调和和控制两种反射，近根处可对两个素因子段分别限制种数。[短区间约数最大值的调和矩精确指数](../notes/267-sharp-moment.md)给出权重限制的准确边界。三次矩的临界值是 $3/7$，一阶矩为 $1$。[保留小素因子段的截断积分，去掉近根条件](../notes/268-smooth-integral.md)后，小段非空时可直接在 $U$ 窗口限制两段种数。[用完全乘性权恢复截断和的全部支集指数](../notes/269-harmonic-tilt.md)后，移动窗口的允许指数由 $\eta/2$ 提高到 $\eta$，指定近根窗口的种数上限可取 $0.010\log L$。[从补除数的实际截点扩大平方根窄带](../notes/270-reverse-scale.md)后，反演允许 $0 < \xi < \delta < \eta/(2-\eta)$，删点另验各自条件。[平方根窄带的非负上界在四种符号下都达到同一指数](../notes/271-band-obstruction.md)。超过该宽度必须改变第 53 轮的放宽步骤或保留抵消。[筛前保留两枚标记](../notes/272-three-sieve.md)后，第 79 轮短变量估计与第 252 轮三重筛给出 $0 < \xi < \delta < \eta$。
 
-**小标记不超过平方根。** [跨两侧合选子积](../notes/099-joint-short.md)结合[逐模三变量比较](../notes/101-staged-markers.md)和[三变量的实际长度](../notes/102-box-lengths.md)，在 $\alpha+\rho\le S$ 时给出任意次对数节省，任意固定 $S < 197/176$。缩短左除数后，未命中任何合格子积的小标记只有一个长自由因子。余下高乘积情形要检查两次完成中短因子的合计长度。
+**小标记不超过平方根。** [跨两侧合选子积](../notes/099-joint-short.md)结合[逐模三变量比较](../notes/101-staged-markers.md)和[三变量的实际长度](../notes/102-box-lengths.md)，在 $\alpha+\rho\le S$ 时给出任意次对数节省，任意固定 $S < 197/176$。缩短左除数后，未命中任何合格子积的小标记只有一个长自由因子。再用[双向完成与两条斜边](../notes/297-sloped-gate.md)，上限提高至 $F(\rho)-\delta$，其中 $F(\rho)=\max(151/128-\rho/8,(23/8+\rho)/3)$， $\delta>0$ 任意固定。临界点及更高的乘积仍未消去。
 
 **平方根以上的剩余计数。** 在两个标记都超过平方根时，[提出内组的最大平方约数](../notes/093-square-windows.md)后，[一同变换正负差值](../notes/097-signed-transform.md)可用于标记展开的中间步骤。任取固定有理数 $0 < \delta\le0.00005$，在 $\alpha+\rho\le17/16-2\delta$ 内可[归约到四枚素因子](../notes/098-quarter-window.md)，最小指数 $u>1/4-\delta/2$。保留 $S,T$ 两条限制，另要求两模数的指数差 $v < \delta+2(u-1/4)+2(u-1/4)_+$。平衡边界和更高乘积仍待估计。三个区域保留共同移位，只需合计下界。
 
@@ -579,7 +580,7 @@ Z_{pq}=(\log p)(\log q)
 
 | 部分 | 所余区域的划分 | 尚待解决 |
 | --- | --- | --- |
-| $H_1$ | $\rho\le 1/2$ | 只需 $\alpha+\rho>S$，固定 $S < 197/176$，检验[长变量谱估计](../notes/064-long-spectrum.md)能否保留右侧平均 |
+| $H_1$ | $\rho\le 1/2$ | 只需 $\alpha+\rho>F(\rho)-\delta$， $\delta>0$ 固定，检验[两斜边交点](../notes/297-sloped-gate.md)能否保留右除数平均 |
 | $H_2$ | $\rho>1/2,\ \alpha\le0.5234$ | 已缩至 $\rho>0.507$，四素因子分支仍带两个莫比乌斯系数，先检查两侧长度接近时的合计偏差 |
 | $H_3$ | $\rho>1/2,\ \alpha>0.5234$ | 先扣除[平方根右侧的可控区域](../notes/103-root-right.md)。[两段之间](../notes/104-middle-four.md)单独归约到四素数。其余 $\alpha+\rho\le17/16-2\delta$ 时已归约到四素因子，无需移位有指定大小的约数。[移动子积上端](../notes/105-moving-ceiling.md)在部分区域把归约扩至 $1.0778$。更平衡的部分已分离出[双自由整数修正](../notes/106-divisor-steps.md)。更大乘积仍需处理，尤其是两指数都约为 $0.6$ 的部分 |
 
@@ -1267,3 +1268,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 296 轮 · 逐右标记分层替换左商
 
 [最小短素因子](../notes/296-least-factor.md)把每个非零值层中未命中短素因子的部分压到光滑数尾和。对原截断， $q\le n^{15/32}L^{-D}$ 时可逐右标记把左商权换成粗数指示，门槛可升至 $\min(n^{0.080},n/(q^2L^{2D}))$。这里的逐行方向与第 275 轮不同。右商仍变号，且更大的 $q$ 尚未覆盖。下一步检查能否利用右商因子扩大这个范围。
+
+### 2026-12-16 · 第 297 轮 · 缩小小标记不超过平方根时的缺口
+
+[两条斜边](../notes/297-sloped-gate.md)用双向完成解除一侧自由长度的附加限制。三变量分支在上升线以下自动为空，在下降线以下留有逐模余量。新边界 $F(\rho)$ 的最小值仍是 $197/176$，仅在 $\rho=85/176$ 处取到。此前固定上限的结论继续成立。下一步检查临界盒的模数分解和非逐模估计，三块合计下界仍未证。
