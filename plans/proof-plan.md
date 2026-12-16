@@ -312,14 +312,20 @@ flowchart TD
     USM --> CLY
     CLY --> CDDV["有固定幂次约数且低于 1/9 次幂<br/>改辅助约数可越过 6/7"]
     CDDV --> OG
-    CLY --> CND["其余导子的中盒<br/>还须检验标记的乘积结构"]
+    CLY --> CND["其余导子的中盒<br/>用标记的乘积结构继续筛选"]
+    CND --> HBT["展开标记，互补乘积取大值<br/>每个正长度因子都超过导子 1/3 次幂"]
+    HBT --> EBT["原始权去掉顶端标记与极短除数交集<br/>余下可越过 6/7"]
+    EBT --> OG
+    HBT --> TBT["三光滑因子同长，指数 7/18<br/>还须压低临界层特征数"]
+    TBT --> OG
+    TBT -.-> X27["㉗ 单靠普通乘积矩升阶<br/>所有整数阶均容许该点"]
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC,CWW,AMP,CUF,ALLF,EXR,USM,CLY,CDDV paper
-    class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU,CND pending
-    class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26 excluded
-    linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169,175,178,193 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC,CWW,AMP,CUF,ALLF,EXR,USM,CLY,CDDV,CND,HBT,EBT paper
+    class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU,TBT pending
+    class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26,X27 excluded
+    linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169,175,178,193,310 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
 
 **小标记不超过平方根。** [跨两侧合选子积](../notes/099-joint-short.md)结合[逐模三变量比较](../notes/101-staged-markers.md)和[三变量的实际长度](../notes/102-box-lengths.md)，在 $\alpha+\rho\le S$ 时给出任意次对数节省，任意固定 $S < 197/176$。缩短左除数后，未命中任何合格子积的小标记只有一个长自由因子。余下高乘积情形要检查两次完成中短因子的合计长度。
@@ -340,7 +346,7 @@ flowchart TD
 
 **原权分区也可按导子截断。** [合并非零移位后分两段数差值](../notes/140-marker-variance.md)，较小标记上端 $s\le93/169$ 时，可去掉 $0 < c < \min(1,2-2s)$ 对应的低导子或共同网格低分母，前缀一致。 $H_1$ 可取每个固定 $c < 1$， $H_2$ 可到 $c < 0.9532$。大导子和超出标记上端的部分仍需合计。
 
-**全和的另一条路线。** 在删去低标记整条带之后，可以直接使用[奇特征投影](../notes/094-odd-projection.md)。高导子奇特征能量的上界与三块合计下界各自足够。结合一般导子的 Weyl 界与[大值集上的混合矩](../notes/100-conductor-moments.md)，已经可以删去导子不超过 $n^c$ 的部分，其中 $0 < c < 13/16$ 固定。[分开导子中重数至少三的素数幂](../notes/228-conductor-split.md)后，对这些素数幂之积不超过 $n^{19/252}$ 的导子，可把范围扩大到任意固定 $0 < c < 6/7$。[保留重素因子的最后一层](../notes/229-conductor-layers.md)后，这个限制可放宽为仅计每个素数重数超过二次的部分，乘积至多 $n^{19/84}$。[分组差分与高素数幂上的逆立方相位](../notes/231-smooth-conductor.md)给出另一类可删导子。只要最大素因子比 $n^{13/48}$ 小一个固定幂次，导子指数可取到任意固定 $c < 6/7$。[让差分和平移共用同一个乘子](../notes/232-shared-multiplier.md)把这一限制缩到只看重数至少三的素因子。[把各层的大值集中到同一份本原特征清单](../notes/233-extreme-characters.md)后，在 $c < 6/7$ 段一度只需另估对数幂个本原特征的原权能量。[在原始系数中截出大素数立方的短商范围](../notes/234-cubic-window.md)把这一小组特征的原始系数限制到标记指数至少 $73/112-o(1)$、约化短除数指数至少 $1/21-o(1)$ 的部分。[乘上单位再作两次差分，消去大素数立方的例外](../notes/235-cubic-amplifier.md)现已消去这组例外。对任何固定 $0 < c < 6/7$，全部 $f\le n^c$ 的原权奇能量都有幂次节省。[中盒的大值层与可用的导子约数](../notes/237-critical-layers.md)进一步将具有 $f^\rho\le d\le f^{1/9-\rho}$ 的约数的导子扩至 $6/7+\delta(\rho)$，其中 $0 < \rho < 1/18$。若另加 Dirichlet GRH，门槛可推到 $n^{1-o(1)}$。这些估计仍缺少与对角量系数一相匹配的上界。也可[加入偶特征并估计主特征](../notes/095-frequency-layers.md)，在模 $n$ 的傅里叶展开中同时去掉约化分母不超过相应门槛的频率，余项是复平方的带符号和。
+**全和的另一条路线。** 在删去低标记整条带之后，可以直接使用[奇特征投影](../notes/094-odd-projection.md)。高导子奇特征能量的上界与三块合计下界各自足够。结合一般导子的 Weyl 界与[大值集上的混合矩](../notes/100-conductor-moments.md)，已经可以删去导子不超过 $n^c$ 的部分，其中 $0 < c < 13/16$ 固定。[分开导子中重数至少三的素数幂](../notes/228-conductor-split.md)后，对这些素数幂之积不超过 $n^{19/252}$ 的导子，可把范围扩大到任意固定 $0 < c < 6/7$。[保留重素因子的最后一层](../notes/229-conductor-layers.md)后，这个限制可放宽为仅计每个素数重数超过二次的部分，乘积至多 $n^{19/84}$。[分组差分与高素数幂上的逆立方相位](../notes/231-smooth-conductor.md)给出另一类可删导子。只要最大素因子比 $n^{13/48}$ 小一个固定幂次，导子指数可取到任意固定 $c < 6/7$。[让差分和平移共用同一个乘子](../notes/232-shared-multiplier.md)把这一限制缩到只看重数至少三的素因子。[把各层的大值集中到同一份本原特征清单](../notes/233-extreme-characters.md)后，在 $c < 6/7$ 段一度只需另估对数幂个本原特征的原权能量。[在原始系数中截出大素数立方的短商范围](../notes/234-cubic-window.md)把这一小组特征的原始系数限制到标记指数至少 $73/112-o(1)$、约化短除数指数至少 $1/21-o(1)$ 的部分。[乘上单位再作两次差分，消去大素数立方的例外](../notes/235-cubic-amplifier.md)现已消去这组例外。对任何固定 $0 < c < 6/7$，全部 $f\le n^c$ 的原权奇能量都有幂次节省。[中盒的大值层与可用的导子约数](../notes/237-critical-layers.md)进一步将具有 $f^\rho\le d\le f^{1/9-\rho}$ 的约数的导子扩至 $6/7+\delta(\rho)$，其中 $0 < \rho < 1/18$。[只剩三个等长的光滑因子能同时取到上限](../notes/238-balanced-triple.md)进一步表明，固定 $0 < \epsilon < 1/16$，只要去掉标记大于 $n^{2/3-\epsilon}$ 且短除数小于 $n^\epsilon$ 的交集，相应原权对所有导子都可越过 $6/7$。若另加 Dirichlet GRH，门槛可推到 $n^{1-o(1)}$。这些估计仍缺少与对角量系数一相匹配的上界。也可[加入偶特征并估计主特征](../notes/095-frequency-layers.md)，在模 $n$ 的傅里叶展开中同时去掉约化分母不超过相应门槛的频率，余项是复平方的带符号和。
 
 ### 图中各条路线为什么被排除
 
@@ -397,6 +403,8 @@ flowchart TD
 **㉖ 在完整移动带内合并后只压负部。** [两类左标记的份额](../notes/194-pair-bounds.md)只控制合计。改用[三个短除数计数](../notes/195-surviving-box.md)和[同一加数上的全部表示](../notes/196-shared-large-prime.md)，得到带内的另一族见证。再用[左商中的一枚素因子](../notes/198-prime-test-box.md)检测单素数列，[两族合用](../notes/199-all-cell-choices.md)覆盖每行按粗因子和光滑部分任意选取的比例。限于原粗度和完整移动带，不限制先删去可估的长短差、按其它变量选列或保留符号相消。
 
 **仍待解决的部分。** [第 34 轮](../notes/034-box-energy.md)至[第 36 轮](../notes/036-multiple-projection.md)缩小了例外集，尚需控制每个指定偶数。图中的橙色步骤仍然开放。以上反例均未否定冻结命题。
+
+**㉗ 在等长点继续提高普通乘积矩的阶数。** [只剩三个等长的光滑因子能同时取到上限](../notes/238-balanced-triple.md)的末节令层大小指数为 $2/3$，三个模平方指数都为 $1/6$。对任意非负整数阶，普通乘积矩的指数约束全部成立。这个检验只排除了单靠这些约束取得固定幂次节省，带系数的真实矩仍可改进。
 
 ## 目标与范围
 
@@ -916,3 +924,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 237 轮 · 中盒的大值层与可用的导子约数
 
 [中盒的大值层与可用的导子约数](../notes/237-critical-layers.md)利用统一短和排除长盒，在中盒同时保留二、四、六次矩。临界时长度指数至多为 $7/9$，可在大值估计中改选辅助约数，第一次对一类导子把原权能量门槛推过 $6/7$。素数导子仍留下。下一步拆开标记，检查各因子和其余乘积的同步大值。
+
+### 2026-12-16 · 第 238 轮 · 只剩三个等长的光滑因子能同时取到上限
+
+[只剩三个等长的光滑因子能同时取到上限](../notes/238-balanced-triple.md)通过截断的卷积恒等式把所有长因子化为自由整数。对每个因子以外的乘积用大值界，排除所有不等长的临界组合。剩下三个长度同为导子 $7/18$ 次幂的光滑因子。下一步检查能否利用等长时真实的系数与模乘积碰撞来减少特征个数。
