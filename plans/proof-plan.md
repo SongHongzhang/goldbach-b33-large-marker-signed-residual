@@ -524,7 +524,7 @@ flowchart TD
     M386 --> M394["零相位同端平方吸收平凡及整除项<br/>只需估计非平凡本原扭曲"]
     M394 --> M396["旧型反序还原为共同尖点系数<br/>三变量和取零均值，显式相位只看整数比"]
     M396 --> M400["仅算术检验 · 周期零点去掉交叉项<br/>一支首项恢复原半径与四投影比例"]
-    M400 --> O360["待证 · 保留谱系数的异端平均<br/>先核对球谱反演中单位元的实际权"]
+    M400 --> O360["待证 · 保留谱系数的异端平均<br/>已核首项常数，待控其余支与非单位元"]
     O360 --> O359
     class M400,M396,M394,M386,M383,M381,M378,M377,M376,M375,M373,M371,M370,M369,M368,M367,M360,M359,M358,M356,M355,M354,M353,M352,M351,M350,M349,M348,M347,M346,M345,M344,M343,M342,M341,M340,M339,M338,PG337,FS336,IM335,TL334,LS332,SL331,RS330,DS328,ST327,RT326,EX326,RL323,RS324,CL322,GR321,FK319,RC314,RS316,PR313,B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC,CWW,AMP,CUF,ALLF,EXR,USM,CLY,CDDV,CND,HBT,EBT,TBT,PCP,PCI,PCG,MDT,MDG,DLG,DLF,ART,SHP,QEG,RDR,TPG,IDV,RCP,MSP,SWI,SWV,SPA,PED,SHR,TSW,WIT,ERM,SMC260,RBG261,TPD262,INW263,DMX264,QMT265,MW266,SM267,SI268,HT269,RS270,TS272,MA273,SF275,RM276,PW278,DH278,ES281,SF283,PB284,WD287,BC288,SB289,SS290,SH291,PG292,AB293,SL294,RM295,LF296,SG297,UB298,MW299,MM301,RR303,MC306,CK307,SA308,DB309,SDM paper
     class O360,O359,O356,O355,O354,O353,O352,O351,O350,O349,O348,O346,O345,O344,O343,O342,O341,O340,O339,O338,PO337,FO336,IO335,TO334,LH332,SK331,OS330,DX328,OS327,PT326,SP324,HC322,ZR321,BN319,PF310,PA317,PE313,CE307,MD301,UT298,H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU,DLT,ARK,LNR,TPB,IDH pending
@@ -1653,4 +1653,4 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 
 ### 2026-12-17 · 第 397 至 400 轮 · 长段消去后仍有原半径
 
-[对偶主长度](../notes/397-dual-length.md)超过两素数乘积。在不含谱系数的共同整数检验中，[有限傅里叶变换](../notes/398-periodic-diagonal.md)消去长段，[周期零点](../notes/399-periodic-poles.md)消去两种混合配对。但[一支同向首项](../notes/400-dual-return.md)重现原来的素模参数、半径和四种符号投影的相对系数。尚未证明该项等于完整谱公式的单位元贡献，其他项也可能抵消。下一步核对实际球谱反演的密度、基向量归一化和径向常数，避免由无谱系数的检验推断异端省幂。
+[对偶主长度](../notes/397-dual-length.md)超过两素数乘积。在不含谱系数的共同整数检验中，[有限傅里叶变换](../notes/398-periodic-diagonal.md)消去长段，[周期零点](../notes/399-periodic-poles.md)消去两种混合配对。但[一支同向首项](../notes/400-dual-return.md)重现原来的素模参数、半径和四种符号投影的相对系数。第 401 轮按[球谱密度](../notes/401-ray-density.md)补齐新尖点的体积、两次序和公共常数，在远离重根的温谱上恢复截断的射线乘子。下一步处理正支、高阶项与截断。仍未在全谱公式中单独展开非单位元，不能据此推断异端省幂。
