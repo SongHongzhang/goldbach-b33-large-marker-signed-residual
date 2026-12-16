@@ -257,10 +257,15 @@ flowchart TD
     LGRS --> LGS
     A --> LGS
     LGS --> ARU
+    LGS --> HBL["低盒利用分母整除限制<br/>高盒保留逆像加权"]
+    LGRS --> HBM["中间盒的全部中心改取平方根分母<br/>带特征大值估计合用商六次矩"]
+    HBL --> HBE["任意公差的项数指数超过 5/16<br/>整个余项的例外数有幂次节省"]
+    HBM --> HBE
+    HBE --> ARU
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169,175,178,193 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
@@ -816,3 +821,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 224 轮 · 任意公差的短等差段中，整个余项的例外数
 
 [任意公差的短等差段中，整个余项的例外数](../notes/224-short-progression.md)将局部平方积分用于整个复数余项。公差带来的原像重数由带权柯西抵消，剩余中心只需在公差与逼近分母之积的因子上取矩。至多 $N^{55/144}$ 项时上界为 $N^{1/3+\epsilon}$。下一步检查长度指数降到 $1/3$ 时的高乘积盒及共振范围。单个偶数仍可落在例外集。
+
+### 2026-12-16 · 第 225 轮 · 用带特征的大值估计越过三分之一次幂
+
+[用带特征的大值估计越过三分之一次幂](../notes/225-hybrid-box.md)把全域短段的非平凡范围扩至项数指数大于 $5/16$。临界盒把标记和短除数合并，在所有中心同用特征族大值定理及光滑商六次矩。下一步按逼近分母与公差选择辅助约数。此路线仍允许个别偶数例外。
