@@ -225,10 +225,13 @@ flowchart TD
     S0 --> SPC["固定一个目标整数<br/>将其余目标的移位放入同一个平方"]
     SPC --> SPC2["单指标谱估计<br/>四素数项例外指数 0.08545 加任意小量"]
     SPC2 --> XSG
+    E --> BRW["窄段下方两份短除数同作内组<br/>碰撞保留变换衰减"]
+    BRW --> BRG["逐个小素数选大素数区间<br/>H₁ 超过对数门槛的仅对数幂个整数"]
+    BRG --> H
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2 paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169,175,178,193 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
@@ -748,3 +751,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 215 轮 · 从等差移位到任意例外集
 
 四素数项不能沿用修正项的小内组。改把[任意不同的非零移位](../notes/215-sparse-shifts.md)放在一次平方内，差值只作一个谱指标。结合第 214 轮，较远区原计数在每个倍比段只剩至多规模为段长的 0.08545 次方乘任意小幂次的例外集。完全碰撞仍限制可用的最小集合大小。下一步检验原素数标记的适用范围，逐个偶数仍须处理碰撞或另取路线。
+
+### 2026-12-16 · 第 216 轮 · 第一块的例外集
+
+回到[平方根下方的原标记](../notes/216-below-root.md)。在已能逐点处理的窄段下方，两份内除数的碰撞费用只损失对数幂，故可用实际的指数间距。每个小标记可独立选区间，第一块在任意固定对数精度下至多有对数幂个例外整数。此处仍缺例外整数上的下界。下一步对平方根上方的原标记重新核算任意移位的范围。
