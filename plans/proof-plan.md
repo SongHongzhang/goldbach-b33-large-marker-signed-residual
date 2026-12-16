@@ -270,10 +270,17 @@ flowchart TD
     LGH --> PSB
     PSB --> PSM["固定低阶幂和并用带权离散限制<br/>多项式参数长度指数超过 2 除以 7k"]
     PSM --> ARU
+    OC --> CSB["标记乘约化除数至五分之七次幂<br/>四项估计覆盖导子指数小于 6/7"]
+    FBC --> CSB
+    OC --> CSL["长乘积盒用商六次矩与特征商行和<br/>只在对角项分解导子并用短和界"]
+    CSB --> CSF["导子中重数至少三的素数幂之积<br/>至多 n 的 19/252 次幂时可删至 c 小于 6/7"]
+    CSL --> CSF
+    CSF --> OG
+    CSF --> AC
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169,175,178,193 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
@@ -297,7 +304,7 @@ flowchart TD
 
 **原权分区也可按导子截断。** [合并非零移位后分两段数差值](../notes/140-marker-variance.md)，较小标记上端 $s\le93/169$ 时，可去掉 $0 < c < \min(1,2-2s)$ 对应的低导子或共同网格低分母，前缀一致。 $H_1$ 可取每个固定 $c < 1$， $H_2$ 可到 $c < 0.9532$。大导子和超出标记上端的部分仍需合计。
 
-**全和的另一条路线。** 在删去低标记整条带之后，可以直接使用[奇特征投影](../notes/094-odd-projection.md)。高导子奇特征能量的上界与三块合计下界各自足够。结合一般导子的 Weyl 界与[大值集上的混合矩](../notes/100-conductor-moments.md)，已经可以删去导子不超过 $n^c$ 的部分，其中 $0 < c < 13/16$ 固定。若另加 Dirichlet GRH，门槛可推到 $n^{1-o(1)}$。两种情况下仍缺少与对角量系数一相匹配的上界。也可[加入偶特征并估计主特征](../notes/095-frequency-layers.md)，在模 $n$ 的傅里叶展开中同时去掉约化分母不超过相应门槛的频率，余项是复平方的带符号和。
+**全和的另一条路线。** 在删去低标记整条带之后，可以直接使用[奇特征投影](../notes/094-odd-projection.md)。高导子奇特征能量的上界与三块合计下界各自足够。结合一般导子的 Weyl 界与[大值集上的混合矩](../notes/100-conductor-moments.md)，已经可以删去导子不超过 $n^c$ 的部分，其中 $0 < c < 13/16$ 固定。[分开导子中重数至少三的素数幂](../notes/228-conductor-split.md)后，对这些素数幂之积不超过 $n^{19/252}$ 的导子，可把范围扩大到任意固定 $0 < c < 6/7$。若另加 Dirichlet GRH，门槛可推到 $n^{1-o(1)}$。这些估计仍缺少与对角量系数一相匹配的上界。也可[加入偶特征并估计主特征](../notes/095-frequency-layers.md)，在模 $n$ 的傅里叶展开中同时去掉约化分母不超过相应门槛的频率，余项是复平方的带符号和。
 
 ### 图中各条路线为什么被排除
 
@@ -841,3 +848,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 227 轮 · 从等差段到整系数多项式的取值
 
 [从等差段到整系数多项式的取值](../notes/227-polynomial-samples.md)将每个盒对的局部质量转为等差频率上的二次型上界。固定低阶幂和可避免各组频率必须分离的额外假设。二次参数长度指数超过 $1/7$ 时已有幂次节省。尚不能由加性能量下界推出稠密多项式取样。下一步回到指定偶数的奇投影，对照导子和短除数的范围。
+
+### 2026-12-16 · 第 228 轮 · 逐个偶数扩大可删去的奇特征导子范围
+
+[逐个偶数扩大可删去的奇特征导子范围](../notes/228-conductor-split.md)改用短、中、长三段估计。逐个偶数可删去导子指数低于 $6/7$ 且 $g(f)\le n^{19/252}$ 的奇特征。旧的全导子 $13/16$ 界仍有效。下一步在长乘积盒处理更大的立方部分，并检查能否避开每个特征的逐点估计。
