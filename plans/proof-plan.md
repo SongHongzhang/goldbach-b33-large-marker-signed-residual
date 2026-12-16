@@ -444,12 +444,13 @@ flowchart TD
     MW299 --> H
     UT298 -.-> X37["㊲ 任意乘积权加任意短边符号<br/>正比例的单位参数达到临界大小"]
     UB298 --> MM301["固定大素数，对小模数逐个选单位参数<br/>三边合乘有窗口约数时已控"]
-    MM301 --> MD301["待证 · 无窗口约数部分的小模数平均及还原"]
-    MD301 --> H
+    MM301 --> MD301["待证 R · 无窗口约数部分的有理移位平均"]
+    MD301 --> RR303["按真实分母合并权，R 足以越过交点"]
+    RR303 --> H
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC,CWW,AMP,CUF,ALLF,EXR,USM,CLY,CDDV,CND,HBT,EBT,TBT,PCP,PCI,PCG,MDT,MDG,DLG,DLF,ART,SHP,QEG,RDR,TPG,IDV,RCP,MSP,SWI,SWV,SPA,PED,SHR,TSW,WIT,ERM,SMC260,RBG261,TPD262,INW263,DMX264,QMT265,MW266,SM267,SI268,HT269,RS270,TS272,MA273,SF275,RM276,PW278,DH278,ES281,SF283,PB284,WD287,BC288,SB289,SS290,SH291,PG292,AB293,SL294,RM295,LF296,SG297,UB298,MW299,MM301,SDM paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC,CWW,AMP,CUF,ALLF,EXR,USM,CLY,CDDV,CND,HBT,EBT,TBT,PCP,PCI,PCG,MDT,MDG,DLG,DLF,ART,SHP,QEG,RDR,TPG,IDV,RCP,MSP,SWI,SWV,SPA,PED,SHR,TSW,WIT,ERM,SMC260,RBG261,TPD262,INW263,DMX264,QMT265,MW266,SM267,SI268,HT269,RS270,TS272,MA273,SF275,RM276,PW278,DH278,ES281,SF283,PB284,WD287,BC288,SB289,SS290,SH291,PG292,AB293,SL294,RM295,LF296,SG297,UB298,MW299,MM301,RR303,SDM paper
     class MD301,UT298,H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU,DLT,ARK,LNR,TPB,IDH pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26,X27,X28,X29,X30,X31,X32,X33,X34,X35,X36,X37 excluded
     linkStyle 0,3,4,7,11,41,47,55,66,69,74,75,79,81,85,86,87,90,97,120,157,165,170,176,179,194,310,315,326,339,342,386,392,401,406,407,433 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
@@ -1292,6 +1293,6 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 
 [合并权下界](../notes/299-merged-weights.md)排除了同时舍弃前两边的独立结构和第三边光滑性的统一幂次估计。对三份光滑权，字符正交给出共用的单位参数例外集，仍不能排除指定移位落在其中。下一步保留光滑因子，检验能否扣掉乘积能量中的均匀部分，并研究实际模数上的例外命中。
 
-### 2026-12-16 · 第 301–302 轮 · 保留小模数的平均
+### 2026-12-16 · 第 301–303 轮 · 保留小模数的平均
 
-[导子分组](../notes/300-conductor-mean.md)改进了联合例外数，仍可能漏掉指定移位。[混合平均](../notes/301-mixed-moduli.md)改为固定大素数，在平方内同时留下小模数和一个乘积因子，允许逐模选单位参数。令 $B=n^{1/176}$。[首次达到下界](../notes/302-divisor-window.md)把单个素因子的条件放宽到三边乘积有任一 $[B^{22},B^{26}]$ 内的约数。未命中项包括三边均为大素数的情形。下一步核对只估未命中项的小模数平均如何还原到标记问题。全体逐模估计 (U) 仍是一条独立的充分路线。
+[导子分组](../notes/300-conductor-mean.md)改进了联合例外数，仍可能漏掉指定移位。[混合平均](../notes/301-mixed-moduli.md)改为固定大素数，在平方内同时留下小模数和一个乘积因子，允许逐模选单位参数。令 $B=n^{1/176}$。[首次达到下界](../notes/302-divisor-window.md)把单个素因子的条件放宽到三边乘积有任一 $[B^{22},B^{26}]$ 内的约数。未命中项包括三边均为大素数的情形。[实际分母](../notes/303-rational-residue.md)把越过交点的充分条件缩到未命中项在真实有理移位上的加权平均 (R)，可同时合计两种模数因子和分母。下一步在小模数可拆时改选约数窗口。全体逐模估计 (U) 仍是一条独立的充分路线。
