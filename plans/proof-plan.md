@@ -342,14 +342,19 @@ flowchart TD
     LNR --> TPG["素数模两步消元<br/>同时考察首端和它的逆"]
     TPG --> TPB["待排除短倍数集中或<br/>两边共同分母高度均过平方根"]
     TPB --> OG
+    C --> IDV["改动近根标记并作约数反演<br/>两侧消去大于 n/D 的素因子"]
+    IDV --> IDH["反演后的缺口<br/>逐偶数证明余权反射 ≥ −o(n)"]
+    IDH --> J
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC,CWW,AMP,CUF,ALLF,EXR,USM,CLY,CDDV,CND,HBT,EBT,TBT,PCP,PCI,PCG,MDT,MDG,DLG,DLF,ART,SHP,QEG,RDR,TPG paper
-    class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU,DLT,ARK,LNR,TPB pending
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC,CWW,AMP,CUF,ALLF,EXR,USM,CLY,CDDV,CND,HBT,EBT,TBT,PCP,PCI,PCG,MDT,MDG,DLG,DLF,ART,SHP,QEG,RDR,TPG,IDV paper
+    class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU,DLT,ARK,LNR,TPB,IDH pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26,X27,X28,X29 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169,175,178,193,309,314,325 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
+
+**双侧约数反演。** [由大素数的商反演两侧的权](../notes/249-short-interpolation.md)给出直接处理完整矩形的另一条路线。取 $D$ 为平方根除以充分大的固定次对数。消去含大于 $n/D$ 的素因子的点后，余权的反射下界与原目标等价。
 
 **小标记不超过平方根。** [跨两侧合选子积](../notes/099-joint-short.md)结合[逐模三变量比较](../notes/101-staged-markers.md)和[三变量的实际长度](../notes/102-box-lengths.md)，在 $\alpha+\rho\le S$ 时给出任意次对数节省，任意固定 $S < 197/176$。缩短左除数后，未命中任何合格子积的小标记只有一个长自由因子。余下高乘积情形要检查两次完成中短因子的合计长度。
 
@@ -995,3 +1000,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 248 轮 · 消去共同单位，再同时考察一个比值和它的逆
 
 [消去共同单位，再同时考察一个比值和它的逆](../notes/248-two-step-paths.md)保留共用中间点的两条关系的系数公因子，按其大小分路。公因子大时，短倍数的像集缩小。否则，分母计数平方和与取逆的乘积约束迫使两边高度均至少为 $q^{7/13-o(1)}$。下一步检验这两种集中能否与特征组的相位和能量相容。
+
+### 2026-12-16 · 第 249 轮 · 由大素数的商反演两侧的权
+
+[由大素数的商反演两侧的权](../notes/249-short-interpolation.md)从完整矩形出发，用变差估计处理混合反射，在中国剩余定理的密度中按除数大小交换求和。两侧可同时消去大于 $n/D$ 的素因子，一侧还可任意减去满足变差界的短除数和。下一步比较近根标记取零和负号时的正支撑。
