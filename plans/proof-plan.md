@@ -444,7 +444,9 @@ flowchart TD
     O338 --> PO337
     M338 --> M339["细分剩余类，伸缩后加入相位<br/>频率可指定为差商的倍数模 P"]
     M339 --> M424["素数行投影可删，四个顶点分别求和<br/>每组至多 B 的 26.82 次幂个指标，重复顶点已控"]
-    M424 --> O424["待证 · 四个互异素数的矩形和<br/>四次迹界代回伸缩平方足够，先分乘法特征"]
+    M424 --> O424["待证 · 四个互异素数的矩形和<br/>最大伸缩已删强相关特征对，仍缺异模抵消"]
+    M424 -.-> X56["〔56〕靠单端二阶和估计删掉指标碰撞<br/>同模模型中有无碰撞均留下主量"]
+    O424 --> PO337
     M339 --> O339["待证 · 减去对角后的环和<br/>四次迹允许两因子乘积达到 B 的 41.9 次幂"]
     O339 --> PO337
     M339 --> M340["同余格点改写为两个长变量<br/>乘法正交与四核相关控制低秩部分"]
@@ -515,11 +517,9 @@ flowchart TD
     M369 --> M370["两次正弦代换反演两种射线积分<br/>归一化输入按倍比段可和"]
     M370 --> M371["卷积与极化合成原权<br/>总成本至多 B 的 0.002 次幂"]
     M371 -.-> X50["㊿ 频率平均前直接用谱柯西<br/>同端对角过大，收缩谱区仍有对数质量"]
-    M371 --> M373["每个中心局部化到近二重根的谱区<br/>单位尺度有任意阶矩，三个区域分离"]
-    M373 --> M375["按本端指标伸缩测试函数，精确插值<br/>单个中心即可消掉低阶项"]
+    M371 --> M375["每个中心局部化到近二重根，三区分离<br/>单位尺度任意阶矩与本端伸缩插值消去低阶项"]
     M375 --> M376["真实平移窗排除小模数<br/>可用 B 的 187 次幂附近的有限频段"]
-    M376 --> M377["改用长正平移和两端对数微分<br/>各个频率已筛出目标分母"]
-    M377 --> M378["二次相位沿两条直线分解<br/>频率降至 B 的 27 次幂，恢复四种权"]
+    M376 --> M378["长正平移与两端对数微分筛出目标分母<br/>二次相位降至 B 的 27 次幂，恢复四种权"]
     M378 --> M381["实频段上同端平方有一致主项<br/>联合矩定位到近重根，谱尾任意次幂小"]
     M381 --> M383["射线原函数给出两端消失矩<br/>判别式幂与符号投影消去算子修正"]
     M383 --> M386["消去正阶修正，保留两个匹配项<br/>角积分与远根展开给出立方分母"]
@@ -537,10 +537,10 @@ flowchart TD
     M420 -.-> X55["〔55〕每类共用投影清单吸收第二端能量<br/>主尺度上 B 的五次幂组仅覆盖极少部分"]
     M420 --> O360["待证 · 两个素数间的带符号相关<br/>检验按第一素数选方向或共同权的大正特征值"]
     O360 --> O359
-    class M424,M420,M408,M406,M404,M400,M396,M394,M386,M383,M381,M378,M377,M376,M375,M373,M371,M370,M369,M368,M367,M360,M359,M358,M356,M355,M354,M353,M352,M351,M350,M349,M348,M347,M346,M345,M344,M343,M342,M341,M340,M339,M338,PG337,FS336,IM335,TL334,LS332,SL331,RS330,DS328,ST327,RT326,EX326,RL323,RS324,CL322,GR321,FK319,RC314,RS316,PR313,B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC,CWW,AMP,CUF,ALLF,EXR,USM,CLY,CDDV,CND,HBT,EBT,TBT,PCP,PCI,PCG,MDT,MDG,DLG,DLF,ART,SHP,QEG,RDR,TPG,IDV,RCP,MSP,SWI,SWV,SPA,PED,SHR,TSW,WIT,ERM,SMC260,RBG261,TPD262,INW263,DMX264,QMT265,MW266,SM267,SI268,HT269,RS270,TS272,MA273,SF275,RM276,PW278,DH278,ES281,SF283,PB284,WD287,BC288,SB289,SS290,SH291,PG292,AB293,SL294,RM295,LF296,SG297,UB298,MW299,MM301,RR303,MC306,CK307,SA308,DB309,SDM paper
+    class M424,M420,M408,M406,M404,M400,M396,M394,M386,M383,M381,M378,M376,M375,M371,M370,M369,M368,M367,M360,M359,M358,M356,M355,M354,M353,M352,M351,M350,M349,M348,M347,M346,M345,M344,M343,M342,M341,M340,M339,M338,PG337,FS336,IM335,TL334,LS332,SL331,RS330,DS328,ST327,RT326,EX326,RL323,RS324,CL322,GR321,FK319,RC314,RS316,PR313,B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC,CWW,AMP,CUF,ALLF,EXR,USM,CLY,CDDV,CND,HBT,EBT,TBT,PCP,PCI,PCG,MDT,MDG,DLG,DLF,ART,SHP,QEG,RDR,TPG,IDV,RCP,MSP,SWI,SWV,SPA,PED,SHR,TSW,WIT,ERM,SMC260,RBG261,TPD262,INW263,DMX264,QMT265,MW266,SM267,SI268,HT269,RS270,TS272,MA273,SF275,RM276,PW278,DH278,ES281,SF283,PB284,WD287,BC288,SB289,SS290,SH291,PG292,AB293,SL294,RM295,LF296,SG297,UB298,MW299,MM301,RR303,MC306,CK307,SA308,DB309,SDM paper
     class O424,O360,O359,O356,O355,O354,O353,O352,O351,O350,O349,O348,O346,O345,O344,O343,O342,O341,O340,O339,O338,PO337,FO336,IO335,TO334,LH332,SK331,OS330,DX328,OS327,PT326,SP324,HC322,ZR321,BN319,PF310,PA317,PE313,CE307,MD301,UT298,H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU,DLT,ARK,LNR,TPB,IDH pending
-    class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26,X27,X28,X29,X30,X31,X32,X33,X34,X35,X36,X37,X38,X39,X40,X41,X42,X43,X44,X45,X46,X47,X48,X49,X50,X51,X52,X53,X54,X55 excluded
-    linkStyle 0,3,4,7,11,40,46,54,63,66,69,70,74,76,80,81,82,85,90,108,138,143,146,150,152,163,260,264,273,284,287,309,314,320,323,324,343,347,355,371,372,386,421,432,437,462,466,470,472,477,489,491,494,495,497 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
+    class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26,X27,X28,X29,X30,X31,X32,X33,X34,X35,X36,X37,X38,X39,X40,X41,X42,X43,X44,X45,X46,X47,X48,X49,X50,X51,X52,X53,X54,X55,X56 excluded
+    linkStyle 0,3,4,7,11,40,46,54,63,66,69,70,74,76,80,81,82,85,90,108,138,143,146,150,152,163,260,264,273,284,287,309,314,320,323,324,343,347,355,371,372,386,413,423,434,439,464,468,472,474,479,489,491,494,495,497 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
 
 **双侧约数反演。** [由大素数的商反演两侧的权](../notes/249-short-interpolation.md)给出直接处理完整矩形的另一条路线。取 $D$ 为平方根除以充分大的固定次对数。消去含大于 $n/D$ 的素因子的点后，余权的反射下界与原目标等价。[可移动的除数区间](../notes/252-sparse-windows.md)与[逐行分离](../notes/253-conductor-reassembly.md)还可直接删去命中区间的点。恰有一枚小素因子的正值至少有三枚短素因子，粗数正值至少有四枚。[按约数个数排序](../notes/254-sparse-parts.md)还可同时删去小素因子部分落入调和稀疏集合的点。[两个截点配对](../notes/255-paired-edges.md)把含极小素因子的非零点限制到两段除数窗口。[放宽双线性权的长度](../notes/256-short-rows.md)后，最大素因子不超过 $U$ 的行也能处理。[允许少数素数通过筛](../notes/257-tolerant-sieve.md)后，在不同小素因子数至多 $0.003\log L$ 时，删极小素因子与近根除数无需小素因子部分的大小限制。[合并同一除数的系数](../notes/258-witness-weights.md)后，含极小素因子这支可提高到 $0.0034\log L$。[缩短反演截点并合并模数](../notes/259-edge-removal.md)后，对含极小素因子的点，不限种数即可去掉 $D$ 窗口。只剩 $U$ 窗口的带符号和。[用最小公倍数截断，提出整个光滑部分](../notes/260-smooth-cut.md)后， $U$ 窗口只需在剩下的粗因子上找除数。[只限制粗因子的种数](../notes/261-rough-budget.md)时，在 $Y=\exp(L^{0.015})$ 的例子中只要求 $(Y,U]$ 内至多 $0.0015\log L$ 种素因子。[用两个素因子的差分消去三因子代价](../notes/262-two-prime-difference.md)后，同一例子中种数上限升为 $0.00165\log L$。[在反演系数内部再找一个短窗口](../notes/263-inner-window.md)，最小素因子在 $Y$ 与 $\exp(L^{0.016})$ 之间的点可另按 $0.0036\log L$ 的上限删除。[用短区间约数个数的最大值控制整个余权](../notes/264-divisor-maximum.md)，将逐点代价改成 $L(1+\omega(m))^2 Q(m)^3$，其中 $Q$ 只数区间比不超过最小素因子的平方自由约数。[固定一个约数，按约分后素因子的跨度估计三次矩](../notes/265-window-moment.md)，三次矩不再损失固定次对数，指定近根窗口的上限提高到 $0.0037\log L$ 且只计到筛限。[合并随光滑部分移动的窗口](../notes/266-moving-window.md)后，可只用一侧的调和和控制两种反射，近根处可对两个素因子段分别限制种数。[短区间约数最大值的调和矩精确指数](../notes/267-sharp-moment.md)给出权重限制的准确边界。三次矩的临界值是 $3/7$，一阶矩为 $1$。[保留小素因子段的截断积分，去掉近根条件](../notes/268-smooth-integral.md)后，小段非空时可直接在 $U$ 窗口限制两段种数。[用完全乘性权恢复截断和的全部支集指数](../notes/269-harmonic-tilt.md)后，移动窗口的允许指数由 $\eta/2$ 提高到 $\eta$，指定近根窗口的种数上限可取 $0.010\log L$。[从补除数的实际截点扩大平方根窄带](../notes/270-reverse-scale.md)后，反演允许 $0 < \xi < \delta < \eta/(2-\eta)$，删点另验各自条件。[平方根窄带的非负上界在四种符号下都达到同一指数](../notes/271-band-obstruction.md)。超过该宽度必须改变第 53 轮的放宽步骤或保留抵消。[筛前保留两枚标记](../notes/272-three-sieve.md)后，第 79 轮短变量估计与第 252 轮三重筛给出 $0 < \xi < \delta < \eta$。
@@ -590,6 +590,8 @@ flowchart TD
 ㊾ [长元比值扭曲](../notes/366-twisted-kernel.md)与[四次项的符号差](../notes/367-sign-product.md)。若用有限个固定测试函数的常系数组合在整个正象限消去共同首项，则符号乘积的首项也消失，见后一篇式 (2)。局部消去、改变实频率尺度或引入参数权不在此限。
 
 〔55〕[平方协方差与差商异常集](../notes/421-square-covariance.md)。在行列式商的主尺度上，每个模 $j$ 的素数类即使用 $B^5$ 组投影，每组至多 $rB^{6.15}$ 维并允许各列带差商线性相位，也只能覆盖第二端核总能量的消失比例。这排除了靠共用清单吸收几乎全部能量的方案。各第一素数单独选投影，以及直接估计有符号内积的办法仍待检验。
+
+〔56〕[同模二阶和的四顶点对齐](../notes/426-uniform-vertex.md)。保留每端的实际二阶和、单端调制上界和乘法完整变换，统一模数并使用四种伸缩后，对面指标相等、相反以及四个绝对值全不同的类均可达到总量的量级。该例改变了顶点模数和系数，未否定真实异模矩形界。
 
 〔54〕[实值等模模型](../notes/417-flat-slope.md)。同一素数和斜率只赋一个值，即使核有界、零均值，完整变换在非零频率处模长正确，原平方仍可超出预算。反例保留逐线傅里叶上界，未保留实际逆元相位。只排除依赖这些条件的统一估计。
 
@@ -1711,3 +1713,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-17 · 第 422 至 424 轮 · 从边上的共同指标转到顶点分别求和
 
 [依素数变化的投影](../notes/422-edge-covariance.md)仍缺不同模数的相关估计。回到[伸缩平方](../notes/339-prime-shear.md)，用[乘法特征](../notes/423-prime-projection.md)控制长指标矩阵的平方误差。另一素数坐标上的投影可以逐行删去。新分支直接对完整双线性和使用[四顶点矩形条件](../notes/424-edge-rectangle.md)式 (1)，各顶点独立合计指标，重复顶点已有余量。每组较短时用逐项完成即可，长矩阵的截断也不必作为新的假设。仍须估计四个互异素数的带符号和。下一步分开各顶点的乘法特征，检查平凡特征和指标相等的贡献。
+
+### 2026-12-17 · 第 425 至 426 轮 · 分开特征相关与整数碰撞
+
+最大伸缩下，[特征的第 22 次矩](../notes/425-vertex-character.md)允许删去平凡特征和共同短区间上相关过大的特征对。反演前的整数指标重复不随之消失。〔56〕排除只靠单端估计处理这些指标的方案。保留各顶点的真实素模，下一步在相邻两点的矩阵上合计特征，检验混合迹。
