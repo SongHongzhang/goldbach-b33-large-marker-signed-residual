@@ -174,13 +174,18 @@ flowchart TD
     SBX --> NMX["负段逐偶数达到上界的对数指数<br/>仍须比较两段或保留合计"]
     NMX -.-> X22["㉒ 光滑合并后只用正段非负<br/>负段仍超过线性尺度"]
     NMX --> DR
+    RIN --> SPN["按光滑部分保留符号<br/>大于一时逐格消去固定比短支"]
+    NMX --> SPN
+    SPN --> ULN["右素数只留上段，按不同小素因子个数分层<br/>三枚及以上可逐格删短支"]
+    ULN -.-> X23["㉓ 任意粗因子权下也删两枚层<br/>短支可达线性尺度"]
+    ULN --> DR
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX pending
-    class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22 excluded
-    linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
+    class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23 excluded
+    linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
 
 **小标记不超过平方根。** [跨两侧合选子积](../notes/099-joint-short.md)结合[逐模三变量比较](../notes/101-staged-markers.md)和[三变量的实际长度](../notes/102-box-lengths.md)，在 $\alpha+\rho\le S$ 时给出任意次对数节省，任意固定 $S < 197/176$。缩短左除数后，未命中任何合格子积的小标记只有一个长自由因子。余下高乘积情形要检查两次完成中短因子的合计长度。
@@ -248,6 +253,8 @@ flowchart TD
 **㉑ 按短因子逐项换列后丢开长模计数。** [模平均和内部参数盒](../notes/162-baseline-size.md)给出整个较远区的短模基准量级 $n(\log n)^2\varphi(n)/n$。只用长模计数非负不能推出所需下界。该估计不排除保留短因子抵消后重新比较。
 
 **㉒ 光滑合并后只用正段非负。** [精确换列](../notes/180-smooth-balance.md)把两份质量都降到次于 $n\log n$ 的尺度。[加权矩](../notes/181-tilted-moment.md)和[孤立跳点](../notes/182-isolated-cut.md)结合[精确筛选](../notes/183-negative-mass.md)，证明每个充分大偶数的负段至少为 $n(\log n)^{0.9139}$。这排除了只丢开正段的做法。正负两段的差以及其它区域的补偿都未定。
+
+**㉓ 对任意粗因子权删掉两枚层。** [按光滑部分分格](../notes/184-smooth-projection.md)后，[上段差分](../notes/185-upper-layers.md)在三枚及以上可逐格删去短支。两枚时在右行 $ZX$、左列 $P$ 上选权抵消粗因子的符号，短支达到 $n^2/\varphi(n)$ 的量级。只排除这种任意权估计，保留原莫比乌斯符号或比较实际长支仍可尝试。
 
 **仍待解决的部分。** [第 34 轮](../notes/034-box-energy.md)至[第 36 轮](../notes/036-multiple-projection.md)缩小了例外集，尚需控制每个指定偶数。图中的橙色步骤仍然开放。以上反例均未否定冻结命题。
 
@@ -625,3 +632,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 183 轮 · 负段在每个充分大偶数上的对数指数
 
 [本轮推导](../notes/183-negative-mass.md)用加权二阶矩给出两段的上界。孤立除数和精确筛选给出负段的逐偶数下界，两界只有二重对数幂的差距。排除光滑合并后只用正段非负的方案。下一步在换列前保留两种符号，用光滑因子的有限差分检验哪些基准可以整体消去。
+
+### 2026-12-16 · 第 185 轮 · 逐格消去的边界
+
+[固定比归一化](../notes/184-smooth-projection.md)允许在换列前分格。[删掉下段](../notes/185-upper-layers.md)后，短支按不同小素因子个数作有限差分。在任意有界格权下只须保留零、一、二层，不能同法删除二层。下一步保留粗因子的莫比乌斯系数，计算低阶层与奇异级数的关系，再对照实际整除计数。
