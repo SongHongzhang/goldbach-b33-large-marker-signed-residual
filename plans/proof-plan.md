@@ -209,11 +209,13 @@ flowchart TD
     LRS --> GRM["匹配到对数阶矩，参考权仍正<br/>移去左商频率的小分母邻域"]
     GRM --> RPS["各缺项都转同一短支<br/>右侧大位置全部进入精确分母"]
     RPS --> UDN["固定列下分母集中在 qU 下方<br/>保留至多两种粗度和共同移位相位"]
-    UDN --> DR
+    UDN --> SNB["固定两个左商，保留移位<br/>逐对分母控制近邻差值弧"]
+    SNB --> MAB["左商前缀一致估计配合同余计数<br/>逐模可删任意对数幂条自然长度弧"]
+    MAB --> DR
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169,175,178,193 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
@@ -717,3 +719,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 204–206 轮 · 局部配平与右侧精确分母并用
 
 [合并等频](../notes/204-merged-frequencies.md)后仍有大量异频近邻。[缩短模数](../notes/205-right-positions.md)使每个缺少大素数的计数都可转同一短支，故能在逐段配平后要求右侧大素数全部进入分母。[固定左列](../notes/206-upper-denominator.md)时用短截断和与零点排除估计集中右分母。分母不能总是确定左商粗度，同一分母对应至多两种选择。下一步在近邻差的网格上先合计真实移位相位，再判断能否放回左商权。仍须处理全频合计、四素数项及其它区域。
+
+### 2026-12-16 · 第 207–209 轮 · 每个模数可独立删弧
+
+[两个固定左商的近邻和](../notes/207-shifted-neighbours.md)在分子合计后只需对数幂预算。用[左商每个前缀的一致估计](../notes/208-uniform-prefixes.md)和短段约数矩，可以[让每个模数独立选择弧的位置](../notes/209-moving-arcs.md)，包括任意对数幂条自然长度弧。该估计仍未覆盖满圆。下一步检验在原频率上共用一组区间时，能否借右列的非零移位相关删除更多区间，再比较两类频率的适用范围。
