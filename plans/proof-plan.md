@@ -519,8 +519,8 @@ flowchart TD
     M376 --> M377["改用长正平移和两端对数微分<br/>各个频率已筛出目标分母"]
     M377 --> M378["二次相位沿两条直线分解<br/>频率降至 B 的 27 次幂，恢复四种权"]
     M378 --> M381["实频段上同端平方有一致主项<br/>联合矩定位到近重根，谱尾任意次幂小"]
-    M381 --> M383["在实际半径之外截断射线原函数<br/>两端均可指定任意固定个消失矩"]
-    M383 --> O360["待证 · 近重根区的异端谱平均<br/>常数投影在中心仍差 B 的 5.09 次幂"]
+    M381 --> M383["射线原函数给出两端消失矩<br/>判别式幂与符号投影消去算子修正"]
+    M383 --> O360["待证 · 避开极小判别式后的异端谱平均<br/>仍需控制判别式幂，保留素数相位"]
     O360 --> O359
     class M383,M381,M378,M377,M376,M375,M373,M371,M370,M369,M368,M367,M360,M359,M358,M356,M355,M354,M353,M352,M351,M350,M349,M348,M347,M346,M345,M344,M343,M342,M341,M340,M339,M338,PG337,FS336,IM335,TL334,LS332,SL331,RS330,DS328,ST327,RT326,EX326,RL323,RS324,CL322,GR321,FK319,RC314,RS316,PR313,B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC,CWW,AMP,CUF,ALLF,EXR,USM,CLY,CDDV,CND,HBT,EBT,TBT,PCP,PCI,PCG,MDT,MDG,DLG,DLF,ART,SHP,QEG,RDR,TPG,IDV,RCP,MSP,SWI,SWV,SPA,PED,SHR,TSW,WIT,ERM,SMC260,RBG261,TPD262,INW263,DMX264,QMT265,MW266,SM267,SI268,HT269,RS270,TS272,MA273,SF275,RM276,PW278,DH278,ES281,SF283,PB284,WD287,BC288,SB289,SS290,SH291,PG292,AB293,SL294,RM295,LF296,SG297,UB298,MW299,MM301,RR303,MC306,CK307,SA308,DB309,SDM paper
     class O360,O359,O356,O355,O354,O353,O352,O351,O350,O349,O348,O346,O345,O344,O343,O342,O341,O340,O339,O338,PO337,FO336,IO335,TO334,LH332,SK331,OS330,DX328,OS327,PT326,SP324,HC322,ZR321,BN319,PF310,PA317,PE313,CE307,MD301,UT298,H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU,DLT,ARK,LNR,TPB,IDH pending
@@ -1631,6 +1631,6 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 
 [同一高度上的投影](../notes/379-common-height.md)保留模逆相位。分数中心的新高度未增大两个右微分的总频率。[长平移谱平方](../notes/380-shift-gram.md)给出一致对角主项，㊿ 所指的对角损失在此频段仍然存在。[两个谱变量的联合矩](../notes/381-wall-moments.md)将估计范围限制在两根接近的谱区，截断宽度可以是 B 的任意固定正次幂。常数投影在中心参数处仍需再省 5.09 个指数单位，其他三种投影还需利用符号。[温谱下界](../notes/382-wall-band.md)表明只靠判别式缩小支集无法普遍省幂。三块单侧合计仍待证。
 
-### 2026-12-17 · 第 383 轮 · 用有消失矩的测试恢复原权
+### 2026-12-17 · 第 383 至 384 轮 · 从消失矩到判别式幂
 
-[射线原函数](../notes/383-ray-moments.md)把补偿项放在所有实际半径之外。把导数均分给两个测试后，原来的临界局部只需要对沿共同平移的任意固定阶导数估计异端平均。合成的额外代价是对数幂。下一步直接在谱上乘判别式的幂，核对低阶修正和小判别式区域的贡献。
+[射线原函数](../notes/383-ray-moments.md)把补偿项放在所有实际半径之外。把导数均分给两个测试后，原来的临界局部只需要对沿共同平移的任意固定阶导数估计异端平均。合成的额外代价是对数幂。[直接插入判别式幂](../notes/384-disc-power.md)后，横向展开与算子修正的总阶数由逆幂矩指定，低阶符号消去使修正全部落空。极小判别式区域可以略去，未排除全部非温参数。下一步针对该文式 (2) 研究两个近根各自的位置能否帮助保留异端相位。
