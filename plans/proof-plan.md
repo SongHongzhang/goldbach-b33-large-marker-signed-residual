@@ -172,7 +172,6 @@ flowchart TD
     MGN -.-> X25["㉕ 先合并每个左加数的全部表示<br/>默认选列下负部仍超过线性尺度"]
     MGN --> DR
     ULN --> BTN["反演后的短因子整块分组<br/>逐格删带外偏差，静态带只余长支"]
-    JBX --> BTN
     BTN --> MLN["标记截面先平均，最小三枚作差分<br/>移动带只余实际长支，三枚起逐格选列"]
     MLN --> SDN["四行截面递减，两列低阶差分同号<br/>在每一格按短支比例扣除共同部分"]
     SDN --> PBD["实际计数至少三分之二集中在<br/>单素数和两枚大素数两类"]
@@ -200,7 +199,6 @@ flowchart TD
     OSC --> GES["任意固定对数精度<br/>每倍比段修正项至多对数幂个例外"]
     CMT --> GES
     GES --> XSG["仍须逐个控制例外整数<br/>以及四素数项"]
-    S0 --> XSG
     XSG --> DR
     S0 --> SPC["固定一个目标整数<br/>将其余目标的移位放入同一个平方"]
     SPC --> SPC2["单指标谱估计<br/>四素数项例外指数 0.08545 加任意小量"]
@@ -210,7 +208,6 @@ flowchart TD
     BRG --> H
     F --> ARC["原素数标记保留完整右除数<br/>第二块例外指数 0.1093 加任意小量"]
     SPC --> ARC
-    ARC --> K
     G --> ARP["第三块的单指标估计<br/>适用至 ρ 小于 64/103 − 1/16"]
     SPC --> ARP
     ARP --> ARU["第三块上端已有全局例外界<br/>各例外整数的符号仍待证"]
@@ -228,13 +225,10 @@ flowchart TD
     LGA --> LGF
     LGF --> LGH["原式的所有例外子集<br/>共用差值权与各阶加性能量下界"]
     CDD --> LGH
-    LGH --> ARU
     LGA --> LGP["共同弧上合并标记和短除数<br/>非共振按公差公因子加权"]
     LGM --> LGRS["共振按分母取混合二阶矩<br/>单列主特征留数"]
     LGP --> LGS["任意公差的短段<br/>项数指数超过 1/3 时有幂次节省"]
     LGRS --> LGS
-    A --> LGS
-    LGS --> ARU
     LGS --> HBL["低盒利用分母整除限制<br/>高盒保留逆像加权"]
     LGRS --> HBM["中间盒的全部中心改取平方根分母<br/>带特征大值估计合用商六次矩"]
     HBL --> HBE["任意公差的项数指数超过 5/16<br/>整个余项的例外数有幂次节省"]
@@ -243,7 +237,6 @@ flowchart TD
     HBM --> FBC["光滑商改取临界线四次矩<br/>约掉商长度并平衡四个指数"]
     HBL --> FBE["任意公差且项数指数超过 2/7<br/>整个余项的例外数有幂次节省"]
     FBC --> FBE
-    FBE --> ARU
     FBE --> PSB["每对盒的正测度控制任意起点<br/>等差频率上的平方积分"]
     LGH --> PSB
     PSB --> PSM["固定低阶幂和并用带权离散限制<br/>多项式参数长度指数超过 2 除以 7k"]
@@ -277,7 +270,6 @@ flowchart TD
     CUF --> EXR
     SHF --> ALLF["全部导子指数小于 6/7<br/>逐个偶数删去，固定幂次节省"]
     CUF --> ALLF
-    ALLF --> OG
     ALLF --> AC
     CUF --> USM["合并三种短和<br/>长盒对角覆盖指数小于 13/14"]
     ALLF --> CLY["临界大值层同时取等<br/>标记乘短除数的长度至多为导子的 7/9 次幂"]
@@ -509,12 +501,16 @@ flowchart TD
     O355 --> O354
     M355 --> M356["同余网格上的五点插值<br/>低导子由五阶导数控制"]
     M356 -.-> X46["㊻ 单端逐网格插值并压低范数<br/>素数 j 时中心至少为 41.05 次幂"]
-    M356 --> O356["待证 · 两端联合选取分母<br/>只需排除同一细分层上的错误配对"]
+    M356 --> O356["待证 · 两端联合选取分母<br/>允许先求和再吸收错误配对"]
     O356 --> O354
-    class M356,M355,M354,M353,M352,M351,M350,M349,M348,M347,M346,M345,M344,M343,M342,M341,M340,M339,M338,PG337,FS336,IM335,TL334,LS332,SL331,RS330,DS328,ST327,RT326,EX326,RL323,RS324,CL322,GR321,FK319,RC314,RS316,PR313,B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC,CWW,AMP,CUF,ALLF,EXR,USM,CLY,CDDV,CND,HBT,EBT,TBT,PCP,PCI,PCG,MDT,MDG,DLG,DLF,ART,SHP,QEG,RDR,TPG,IDV,RCP,MSP,SWI,SWV,SPA,PED,SHR,TSW,WIT,ERM,SMC260,RBG261,TPD262,INW263,DMX264,QMT265,MW266,SM267,SI268,HT269,RS270,TS272,MA273,SF275,RM276,PW278,DH278,ES281,SF283,PB284,WD287,BC288,SB289,SS290,SH291,PG292,AB293,SL294,RM295,LF296,SG297,UB298,MW299,MM301,RR303,MC306,CK307,SA308,DB309,SDM paper
-    class O356,O355,O354,O353,O352,O351,O350,O349,O348,O346,O345,O344,O343,O342,O341,O340,O339,O338,PO337,FO336,IO335,TO334,LH332,SK331,OS330,DX328,OS327,PT326,SP324,HC322,ZR321,BN319,PF310,PA317,PE313,CE307,MD301,UT298,H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU,DLT,ARK,LNR,TPB,IDH pending
-    class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26,X27,X28,X29,X30,X31,X32,X33,X34,X35,X36,X37,X38,X39,X40,X41,X42,X43,X44,X45,X46 excluded
-    linkStyle 0,3,4,7,11,41,47,55,64,67,70,71,75,77,81,82,83,86,93,113,145,151,155,159,161,173,281,286,295,307,310,332,337,343,346,347,366,371,380,398,399,413,448,461,466,493 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
+    M356 --> M358["两端既约近邻可同层配对<br/>左右对角矩阵分解两个剩余类"]
+    M358 -.-> X47["㊼ 双剩余类逐点低范数筛选<br/>单位对上联合插值中心至少为 43.6 次幂"]
+    M358 --> O358["待证 · 先对小指标求和<br/>用留下的辅助单位记录模数比值"]
+    O358 --> O356
+    class M358,M356,M355,M354,M353,M352,M351,M350,M349,M348,M347,M346,M345,M344,M343,M342,M341,M340,M339,M338,PG337,FS336,IM335,TL334,LS332,SL331,RS330,DS328,ST327,RT326,EX326,RL323,RS324,CL322,GR321,FK319,RC314,RS316,PR313,B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC,CWW,AMP,CUF,ALLF,EXR,USM,CLY,CDDV,CND,HBT,EBT,TBT,PCP,PCI,PCG,MDT,MDG,DLG,DLF,ART,SHP,QEG,RDR,TPG,IDV,RCP,MSP,SWI,SWV,SPA,PED,SHR,TSW,WIT,ERM,SMC260,RBG261,TPD262,INW263,DMX264,QMT265,MW266,SM267,SI268,HT269,RS270,TS272,MA273,SF275,RM276,PW278,DH278,ES281,SF283,PB284,WD287,BC288,SB289,SS290,SH291,PG292,AB293,SL294,RM295,LF296,SG297,UB298,MW299,MM301,RR303,MC306,CK307,SA308,DB309,SDM paper
+    class O358,O356,O355,O354,O353,O352,O351,O350,O349,O348,O346,O345,O344,O343,O342,O341,O340,O339,O338,PO337,FO336,IO335,TO334,LH332,SK331,OS330,DX328,OS327,PT326,SP324,HC322,ZR321,BN319,PF310,PA317,PE313,CE307,MD301,UT298,H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU,DLT,ARK,LNR,TPB,IDH pending
+    class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26,X27,X28,X29,X30,X31,X32,X33,X34,X35,X36,X37,X38,X39,X40,X41,X42,X43,X44,X45,X46,X47 excluded
+    linkStyle 0,3,4,7,11,41,47,55,64,67,70,71,75,77,81,82,83,86,93,113,145,151,155,159,161,172,273,278,287,299,302,324,329,335,338,339,358,363,372,390,391,405,440,453,458,485,489 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
 
 **双侧约数反演。** [由大素数的商反演两侧的权](../notes/249-short-interpolation.md)给出直接处理完整矩形的另一条路线。取 $D$ 为平方根除以充分大的固定次对数。消去含大于 $n/D$ 的素因子的点后，余权的反射下界与原目标等价。[可移动的除数区间](../notes/252-sparse-windows.md)与[逐行分离](../notes/253-conductor-reassembly.md)还可直接删去命中区间的点。恰有一枚小素因子的正值至少有三枚短素因子，粗数正值至少有四枚。[按约数个数排序](../notes/254-sparse-parts.md)还可同时删去小素因子部分落入调和稀疏集合的点。[两个截点配对](../notes/255-paired-edges.md)把含极小素因子的非零点限制到两段除数窗口。[放宽双线性权的长度](../notes/256-short-rows.md)后，最大素因子不超过 $U$ 的行也能处理。[允许少数素数通过筛](../notes/257-tolerant-sieve.md)后，在不同小素因子数至多 $0.003\log L$ 时，删极小素因子与近根除数无需小素因子部分的大小限制。[合并同一除数的系数](../notes/258-witness-weights.md)后，含极小素因子这支可提高到 $0.0034\log L$。[缩短反演截点并合并模数](../notes/259-edge-removal.md)后，对含极小素因子的点，不限种数即可去掉 $D$ 窗口。只剩 $U$ 窗口的带符号和。[用最小公倍数截断，提出整个光滑部分](../notes/260-smooth-cut.md)后， $U$ 窗口只需在剩下的粗因子上找除数。[只限制粗因子的种数](../notes/261-rough-budget.md)时，在 $Y=\exp(L^{0.015})$ 的例子中只要求 $(Y,U]$ 内至多 $0.0015\log L$ 种素因子。[用两个素因子的差分消去三因子代价](../notes/262-two-prime-difference.md)后，同一例子中种数上限升为 $0.00165\log L$。[在反演系数内部再找一个短窗口](../notes/263-inner-window.md)，最小素因子在 $Y$ 与 $\exp(L^{0.016})$ 之间的点可另按 $0.0036\log L$ 的上限删除。[用短区间约数个数的最大值控制整个余权](../notes/264-divisor-maximum.md)，将逐点代价改成 $L(1+\omega(m))^2 Q(m)^3$，其中 $Q$ 只数区间比不超过最小素因子的平方自由约数。[固定一个约数，按约分后素因子的跨度估计三次矩](../notes/265-window-moment.md)，三次矩不再损失固定次对数，指定近根窗口的上限提高到 $0.0037\log L$ 且只计到筛限。[合并随光滑部分移动的窗口](../notes/266-moving-window.md)后，可只用一侧的调和和控制两种反射，近根处可对两个素因子段分别限制种数。[短区间约数最大值的调和矩精确指数](../notes/267-sharp-moment.md)给出权重限制的准确边界。三次矩的临界值是 $3/7$，一阶矩为 $1$。[保留小素因子段的截断积分，去掉近根条件](../notes/268-smooth-integral.md)后，小段非空时可直接在 $U$ 窗口限制两段种数。[用完全乘性权恢复截断和的全部支集指数](../notes/269-harmonic-tilt.md)后，移动窗口的允许指数由 $\eta/2$ 提高到 $\eta$，指定近根窗口的种数上限可取 $0.010\log L$。[从补除数的实际截点扩大平方根窄带](../notes/270-reverse-scale.md)后，反演允许 $0 < \xi < \delta < \eta/(2-\eta)$，删点另验各自条件。[平方根窄带的非负上界在四种符号下都达到同一指数](../notes/271-band-obstruction.md)。超过该宽度必须改变第 53 轮的放宽步骤或保留抵消。[筛前保留两枚标记](../notes/272-three-sieve.md)后，第 79 轮短变量估计与第 252 轮三重筛给出 $0 < \xi < \delta < \eta$。
@@ -556,6 +552,8 @@ flowchart TD
 ㊸ [在两个素数处同时删去奇异向量](../notes/341-double-compression.md)。若只用固定任一端点后的算子范数，两侧可取同一有限傅里叶矩阵的列，完全对齐。这个例子没有两个不同素数的局部核，不能否定实际内积上界。
 
 ㊻ [五个近邻网格给出单端插值的范数下界](../notes/356-grid-barrier.md)。第一端独自排除全部错误网格时，即使重选短平移系数，素数 j、w 为一且保留整段目标分子的中心范数仍至少是 B 的 41.05 次幂（允许趋零的指数误差）。这只排除单端逐网格低范数实现，不排除两端联合筛选或在求和后吸收误差。
+
+㊼ [同层既约近邻](../notes/357-paired-grid.md)与[两个剩余类的联合插值下界](../notes/358-joint-orbit.md)。若在有限群中，权由两个模数剩余类在单位对上实现，或在第 358 轮集合 E 上条件平均实现，则允许两端联合选分母仍不能直接把范数压到中心预算。素数 j、w 为一且保留整段目标时，中心下界指数为 43.6，允许趋零误差。只在小指标求和留下的矩阵上实现权或在整个和中吸收误差仍待检验。
 
 ㊺ [两端共同平移与固定差商的限制](../notes/347-shared-lines.md)。固定非零差商时，每个素数至多有一个前驱和后继，沿链递推即可选权达到绝对值和。这个障碍不排除单边内不同频率的抵消，也不适用于多个差商组成的环。
 
@@ -1543,3 +1541,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 356 轮 · 五个近邻网格给出单端插值的范数下界
 
 [五个近邻网格给出单端插值的范数下界](../notes/356-grid-barrier.md)。五个近邻网格迫使第一端单独选分母时付出高导子代价。限制在实际网格上插值仍有下界，两端联合筛选尚未排除。下一步检验两端联合取样是否仍有共同近邻，先将同层约束写成 V=t v、W′=t v′，核对两个分母与 Mt 的互素。
+
+### 2026-12-16 · 第 357 至 358 轮 · 两端联合取样的限制
+
+[既约分母](../notes/357-paired-grid.md)使近邻能同时进入最小层。[双剩余类正交分解](../notes/358-joint-orbit.md)把第 356 轮只针对单端的限制延伸到联合筛选。下一步先检验辅助单位的同余关系，再核对只用模数比值留下多少错误配对。完整长元和的目标上界不变。
