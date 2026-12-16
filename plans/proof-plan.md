@@ -333,13 +333,16 @@ flowchart TD
     DLT --> ART["三次迹必须有三个同层比值<br/>模长指数 7/13，层大小 8/13"]
     ART --> ARK["待排除短线性关系计数达上限<br/>两个单位与它们的商都在同一层"]
     ARK --> OG
+    ARK -.-> X29["㉙ 只靠三比值、奇性和二四次矩<br/>短分数模型在光滑核上仍触线"]
+    ARK --> SHP["六次矩排除短分数完全同相<br/>待处理三份真实特征和的相位"]
+    SHP --> OG
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
     class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC,CWW,AMP,CUF,ALLF,EXR,USM,CLY,CDDV,CND,HBT,EBT,TBT,PCP,PCI,PCG,MDT,MDG,DLG,DLF,ART paper
-    class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU,DLT,ARK pending
-    class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26,X27,X28 excluded
-    linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169,175,178,193,309,314 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
+    class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU,DLT,ARK,SHP pending
+    class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26,X27,X28,X29 excluded
+    linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169,175,178,193,309,314,325 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
 
 **小标记不超过平方根。** [跨两侧合选子积](../notes/099-joint-short.md)结合[逐模三变量比较](../notes/101-staged-markers.md)和[三变量的实际长度](../notes/102-box-lengths.md)，在 $\alpha+\rho\le S$ 时给出任意次对数节省，任意固定 $S < 197/176$。缩短左除数后，未命中任何合格子积的小标记只有一个长自由因子。余下高乘积情形要检查两次完成中短因子的合计长度。
@@ -421,6 +424,8 @@ flowchart TD
 **㉗ 在等长点继续提高普通乘积矩的阶数。** [只剩三个等长的光滑因子能同时取到上限](../notes/238-balanced-triple.md)的末节令层大小指数为 $2/3$，三个模平方指数都为 $1/6$。对任意非负整数阶，普通乘积矩的指数约束全部成立。这个检验只排除了单靠这些约束取得固定幂次节省，带系数的真实矩仍可改进。
 
 **㉘ 固定四个因子后就取绝对值。** [正负移位的公因子和唯一比值](../notes/240-signed-rays.md)证明余下两因子的比值和符号至多一种。删去小移位、大公因子等特殊情形后，绝对值总和仍至少为 $H^6 f^{-1-o(1)}$。结论只排除提前对各组取绝对值。
+
+**㉙ 只由集合对称性和二四次矩改进三比值上界。** [短分数达到三比值计数上界](../notes/244-short-fractions.md)用共同素数分母构造达到上界的关系，再把符号和光滑权放回三非零频核，仍能达到同一指数。真实特征组的六次矩排除了该模型，尚缺在三份特征和的乘积中使用这个约束的方法。
 
 ## 目标与范围
 
@@ -964,3 +969,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 243 轮 · 三次迹只需检验同一集合中的三个比值
 
 [三次迹只需检验同一集合中的三个比值](../notes/243-three-ratios.md)说明整个特征集的乘法能量已经达到必然下界的指数，只有去掉单位元等特殊贡献后才可能继续节省。端点还要求同一集合容纳两个单位和它们的商，短线性关系达到只计两个变量时的上界。下一步检查三者共用短关系时的额外限制。
+
+### 2026-12-16 · 第 244 轮 · 短分数达到三比值计数上界
+
+[短分数达到三比值计数上界](../notes/244-short-fractions.md)否定了只在短关系中加入取商和对称条件就能节省的设想。即使保留光滑频率核，也须使用真实特征组的额外约束。下一步检验相位能否在共同分母上通过矩阵迹处理。
