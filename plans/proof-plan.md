@@ -202,11 +202,12 @@ flowchart TD
     PTB --> ACC["按光滑部分分配两族加数<br/>合并全部表示后两种质量均超线性"]
     SLP --> ACC
     ACC -.-> X26["㉖ 联合带内逐格选列后只压负部<br/>任意逐行逐格比例均失败"]
-    ACC --> DR
+    ACC --> VRC["保留内组公因子的四次根节省<br/>按右标记提高左商粗度，删四素数见证"]
+    VRC --> DR
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169,175,178,193 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
@@ -698,3 +699,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 199 轮 · 单素数与合数两族覆盖所有逐格选列
 
 [同商基准的两种分组](../notes/197-quotient-margins.md)仍须检验实际整除条件。[四素数加数](../notes/198-prime-test-box.md)上，一条反号行为空，另一条的质量至多为指定行的 63% 加误差。[按光滑部分分配](../notes/199-all-cell-choices.md)后，高阶只用单素数也不能单压负部。该见证利用了可控偏差。下一步按实际带宽提高左商最小素因子的下限，先在带符号长短差中删去这一批加数，再研究未删部分。
+
+### 2026-12-16 · 第 200 轮 · 按右标记提高左商下限
+
+[内组公因子有一段空档](../notes/200-variable-roughness.md)。保留旧估计放宽前的四次根后，可在完整移动带逐列提高左商的最小素因子下限。第 198 轮的整族加数从长短差中移出，第㉖条的单素数见证不再适用。下一步在变化的粗数密度下重验各阶短支和配平。
