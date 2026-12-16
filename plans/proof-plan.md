@@ -437,6 +437,7 @@ flowchart TD
     FS336 -.-> X60["〔60〕逐加性频率取绝对值，中心超支 B 的 2.5 次幂<br/>原指数 53 连续窗外对多数偶数仍超支 B 的 0.16 次幂"]
     FS336 --> FO336["待证 · 与 (R) 等价的窗外配对，逼近分母指数 50.95 至 56.0002<br/>新窗分子差、其余频率及分子平均中的异模相关"]
     FO336 --> MD301
+    FO336 -.-> X61["〔61〕逐比值补全行倒数，用非负碰撞计二次矩<br/>同一小模数对在新窗上端仍超支 B 的 1.49 次幂"]
     FS336 --> M432["共同乘积上保留小模数权，按类合并素数列<br/>可删任意秩至多 B 的 5.9 次幂的共同左投影"]
     M432 -.-> X59["〔59〕靠周期和加性频率模长压低任意投影<br/>模型可同时达到秩和频率密度的代价"]
     M432 --> O432["待证 · 压缩矩阵的中段与原权配对<br/>奇异值在 B 的负 2.55 与正 2.55 次幂之间"]
@@ -522,8 +523,7 @@ flowchart TD
     M369 --> M371["正弦代换反演射线，倍比段可和<br/>卷积与极化合成原权，成本至多 B 的 0.002 次幂"]
     M371 -.-> X50["㊿ 频率平均前直接用谱柯西<br/>同端对角过大，收缩谱区仍有对数质量"]
     M371 --> M375["每个中心局部化到近二重根，三区分离<br/>单位尺度任意阶矩与本端伸缩插值消去低阶项"]
-    M375 --> M378["平移窗排除小模数，长正平移筛分母<br/>二次相位降至 B 的 27 次幂附近，恢复四权"]
-    M378 --> M381["实频段上同端平方有一致主项<br/>联合矩定位到近重根，谱尾任意次幂小"]
+    M375 --> M381["平移窗筛分母，二次相位降至 B 的 27 次幂附近，恢复四权<br/>同端平方主项与联合矩定位近重根，谱尾任意次幂小"]
     M381 --> M386["射线消失矩、判别式和符号投影消去修正<br/>两匹配项经角积分与远根展开给出立方分母"]
     M386 --> M396["零相位平方吸收平凡及整除项，旧型反序<br/>在共同尖点取零均值，相位只看整数比"]
     M396 --> M400["仅算术检验 · 周期零点去掉交叉项<br/>一支首项恢复原半径与四投影比例"]
@@ -537,10 +537,10 @@ flowchart TD
     M420 -.-> X55["〔55〕每类共用投影清单吸收第二端能量<br/>主尺度上 B 的五次幂组仅覆盖极少部分"]
     M420 --> O360["待证 · 两个素数间的带符号相关<br/>检验按第一素数选方向或共同权的大正特征值"]
     O360 --> O359
-    class M432,M424,M420,M408,M404,M400,M396,M386,M381,M378,M375,M371,M369,M367,M360,M359,M358,M356,M355,M354,M353,M352,M351,M350,M349,M347,M346,M345,M344,M343,M342,M341,M340,M339,M338,PG337,FS336,IM335,TL334,LS332,SL331,RS330,DS328,ST327,RT326,EX326,RL323,RS324,CL322,GR321,FK319,RC314,RS316,PR313,B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC,CWW,AMP,CUF,ALLF,EXR,USM,CLY,CDDV,CND,HBT,EBT,TBT,PCP,PCI,PCG,MDT,MDG,DLG,DLF,ART,SHP,QEG,RDR,TPG,IDV,RCP,MSP,SWI,SWV,SPA,PED,SHR,TSW,WIT,ERM,SMC260,RBG261,TPD262,INW263,DMX264,QMT265,MW266,SM267,SI268,HT269,RS270,TS272,MA273,SF275,RM276,PW278,DH278,ES281,SF283,PB284,WD287,BC288,SB289,SS290,SH291,PG292,AB293,SL294,RM295,LF296,SG297,UB298,MW299,MM301,RR303,MC306,CK307,SA308,DB309,SDM paper
+    class M432,M424,M420,M408,M404,M400,M396,M386,M381,M375,M371,M369,M367,M360,M359,M358,M356,M355,M354,M353,M352,M351,M350,M349,M347,M346,M345,M344,M343,M342,M341,M340,M339,M338,PG337,FS336,IM335,TL334,LS332,SL331,RS330,DS328,ST327,RT326,EX326,RL323,RS324,CL322,GR321,FK319,RC314,RS316,PR313,B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC,CWW,AMP,CUF,ALLF,EXR,USM,CLY,CDDV,CND,HBT,EBT,TBT,PCP,PCI,PCG,MDT,MDG,DLG,DLF,ART,SHP,QEG,RDR,TPG,IDV,RCP,MSP,SWI,SWV,SPA,PED,SHR,TSW,WIT,ERM,SMC260,RBG261,TPD262,INW263,DMX264,QMT265,MW266,SM267,SI268,HT269,RS270,TS272,MA273,SF275,RM276,PW278,DH278,ES281,SF283,PB284,WD287,BC288,SB289,SS290,SH291,PG292,AB293,SL294,RM295,LF296,SG297,UB298,MW299,MM301,RR303,MC306,CK307,SA308,DB309,SDM paper
     class O432,O424,O360,O359,O356,O355,O354,O353,O352,O351,O350,O349,O348,O346,O345,O344,O343,O342,O341,O340,O339,O338,PO337,FO336,IO335,TO334,LH332,SK331,OS330,DX328,OS327,PT326,SP324,HC322,ZR321,BN319,PF310,PA317,PE313,CE307,MD301,UT298,H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU,DLT,ARK,LNR,TPB,IDH pending
-    class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26,X27,X28,X29,X30,X31,X32,X33,X34,X35,X36,X37,X38,X39,X40,X41,X42,X43,X44,X45,X46,X47,X48,X49,X50,X51,X52,X53,X54,X55,X56,X57,X58,X59,X60 excluded
-    linkStyle 0,3,4,7,11,40,46,54,63,66,69,70,74,76,80,81,82,85,90,108,138,143,146,150,152,163,260,264,273,284,287,309,314,320,323,324,343,347,355,371,372,386,403,407,418,419,422,430,441,446,470,474,478,480,483,490,492,494,495,497 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
+    class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26,X27,X28,X29,X30,X31,X32,X33,X34,X35,X36,X37,X38,X39,X40,X41,X42,X43,X44,X45,X46,X47,X48,X49,X50,X51,X52,X53,X54,X55,X56,X57,X58,X59,X60,X61 excluded
+    linkStyle 0,3,4,7,11,40,46,54,63,66,69,70,74,76,80,81,82,85,90,108,138,143,146,150,152,163,260,264,273,284,287,309,314,320,323,324,343,347,355,371,372,386,403,406,408,419,420,423,431,442,447,471,475,479,481,484,490,492,494,495,497 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
 
 **双侧约数反演。** [由大素数的商反演两侧的权](../notes/249-short-interpolation.md)给出直接处理完整矩形的另一条路线。取 $D$ 为平方根除以充分大的固定次对数。消去含大于 $n/D$ 的素因子的点后，余权的反射下界与原目标等价。[可移动的除数区间](../notes/252-sparse-windows.md)与[逐行分离](../notes/253-conductor-reassembly.md)还可直接删去命中区间的点。恰有一枚小素因子的正值至少有三枚短素因子，粗数正值至少有四枚。[按约数个数排序](../notes/254-sparse-parts.md)还可同时删去小素因子部分落入调和稀疏集合的点。[两个截点配对](../notes/255-paired-edges.md)把含极小素因子的非零点限制到两段除数窗口。[放宽双线性权的长度](../notes/256-short-rows.md)后，最大素因子不超过 $U$ 的行也能处理。[允许少数素数通过筛](../notes/257-tolerant-sieve.md)后，在不同小素因子数至多 $0.003\log L$ 时，删极小素因子与近根除数无需小素因子部分的大小限制。[合并同一除数的系数](../notes/258-witness-weights.md)后，含极小素因子这支可提高到 $0.0034\log L$。[缩短反演截点并合并模数](../notes/259-edge-removal.md)后，对含极小素因子的点，不限种数即可去掉 $D$ 窗口。只剩 $U$ 窗口的带符号和。[用最小公倍数截断，提出整个光滑部分](../notes/260-smooth-cut.md)后， $U$ 窗口只需在剩下的粗因子上找除数。[只限制粗因子的种数](../notes/261-rough-budget.md)时，在 $Y=\exp(L^{0.015})$ 的例子中只要求 $(Y,U]$ 内至多 $0.0015\log L$ 种素因子。[用两个素因子的差分消去三因子代价](../notes/262-two-prime-difference.md)后，同一例子中种数上限升为 $0.00165\log L$。[在反演系数内部再找一个短窗口](../notes/263-inner-window.md)，最小素因子在 $Y$ 与 $\exp(L^{0.016})$ 之间的点可另按 $0.0036\log L$ 的上限删除。[用短区间约数个数的最大值控制整个余权](../notes/264-divisor-maximum.md)，将逐点代价改成 $L(1+\omega(m))^2 Q(m)^3$，其中 $Q$ 只数区间比不超过最小素因子的平方自由约数。[固定一个约数，按约分后素因子的跨度估计三次矩](../notes/265-window-moment.md)，三次矩不再损失固定次对数，指定近根窗口的上限提高到 $0.0037\log L$ 且只计到筛限。[合并随光滑部分移动的窗口](../notes/266-moving-window.md)后，可只用一侧的调和和控制两种反射，近根处可对两个素因子段分别限制种数。[短区间约数最大值的调和矩精确指数](../notes/267-sharp-moment.md)给出权重限制的准确边界。三次矩的临界值是 $3/7$，一阶矩为 $1$。[保留小素因子段的截断积分，去掉近根条件](../notes/268-smooth-integral.md)后，小段非空时可直接在 $U$ 窗口限制两段种数。[用完全乘性权恢复截断和的全部支集指数](../notes/269-harmonic-tilt.md)后，移动窗口的允许指数由 $\eta/2$ 提高到 $\eta$，指定近根窗口的种数上限可取 $0.010\log L$。[从补除数的实际截点扩大平方根窄带](../notes/270-reverse-scale.md)后，反演允许 $0 < \xi < \delta < \eta/(2-\eta)$，删点另验各自条件。[平方根窄带的非负上界在四种符号下都达到同一指数](../notes/271-band-obstruction.md)。超过该宽度必须改变第 53 轮的放宽步骤或保留抵消。[筛前保留两枚标记](../notes/272-three-sieve.md)后，第 79 轮短变量估计与第 252 轮三重筛给出 $0 < \xi < \delta < \eta$。
@@ -598,6 +598,8 @@ flowchart TD
 〔58〕[独立均匀相位的四次迹](../notes/430-shear-cycle.md)。在伸缩平方中分别随机选相位，去对角四次迹的期望等于所有剩余类去对角四次迹的和再加非负项。原始项的系数为一。这限制了用期望直接控制四次迹的方案。[最优相位的谱比较](../notes/431-random-slice.md)还表明，在目标尺度上存在一组选法控制整个算子范数，等价于所有剩余类都满足该界，其中包括原始类。对给定权向量的二次型仍有改进空间。
 
 〔59〕[临界秩模型](../notes/433-critical-rows.md)。保留真实的小模数核、三因子权、无窗口约数条件和素数分组，仅对大素数列使用逐点界、列间内积界和临界逐列估计，仍可在约 B 的 6 次幂个方向上达到预算，至多差对数。这个模型未保留大素数周期和变换。[周期列的两种投影](../notes/435-periodic-projection.md)保留周期、加性零频消失和两边的逐点上界，仍能达到[稀疏频率与秩的乘积界](../notes/434-sparse-class.md)，至多差对数。后一结论只针对允许任意共同左投影的估计。
+
+〔61〕[固定比值后完整正交的代价](../notes/457-ratio-cost.md)。在分子平均的第二次平方中，对相同小模数对按比值逐组分离小模相位，然后用非负碰撞数做完整二次正交。即使任意分离且只付对角，正频率满盒在指数 55.99 时仍超支 1.49，允许任意小的指数损失。仅排除这种一致估计，未排除实际权的抵消或更高次矩。
 
 〔60〕[无窗口约数支集上的加性频率绝对和](../notes/436-window-resonance.md)。两枚窗口素数的乘积给出支集上恒为一的拉马努金和。在真实的小模数权和指定移位下，即使保留大素数处二阶和的实际模长，逐频率取绝对值也超过预算固定幂次。[大于三条边的单素数](../notes/439-outer-prime.md)使该下界也适用于未切窗口的三因子权，以及无窗口约数部分扣去整组窗口投影后的余项。[实频率平移](../notes/444-beyond-band.md)表明，即使投影涵盖九倍总长度平方根以内的所有分母和既约分子，只用原固定包络仍有同一损失。[连续窗外的下界](../notes/446-arc-remainder.md)对共同尺度的多数偶数及多数小素数仍有 0.16 的正指数。均限于指定非负权和中心尺度，没有对带符号原和给出下界。
 
@@ -1765,3 +1767,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-17 · 第 454 至 456 轮 · 较大分母的均值与两次平方
 
 [按素数指数分离积性权](../notes/454-split-factors.md)允许把窗口约数的估计用于新窗分子平均。若从完整平均出发，在整除变量上另作选择，可保留光滑求和。[相同模数的相关](../notes/455-equal-moduli.md)已在预算内，剩余损失来自不同小模数。将第二次平方改为[按大素数核的乘积分组](../notes/456-product-pair.md)，同相项及一批短比值项均可估掉，但会引入更多同余碰撞。下一步先检查其中小模数对相同的部分。即使分子平均解决，仍有新窗分子差与其他窗外频率。
+
+### 2026-12-17 · 第 457 轮 · 同一小模数对的二次正交限制
+
+[比值组上的质量分布](../notes/457-ratio-cost.md)排除逐组完整二次正交再按绝对值计碰撞的统一方案，见〔61〕。在中心的正频率盒上，先固定两份小模数余类甚至只剩单行。下一步检验比值格上的倒数四次矩，继续保留小模数相位。
