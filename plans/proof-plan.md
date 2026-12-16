@@ -423,10 +423,14 @@ flowchart TD
     SB289 --> K
     SB289 --> SS290["固定列再分短因子，按标记与最大素因子之积截断<br/>截断内例外指数 37/600 加任意小量"]
     SS290 --> K
+    SB289 --> SH291["双完整除数与稀疏频率对<br/>短等差段内例外指数 0.020 加任意小量"]
+    SB289 --> PG292["任意非零移位一起合计公因子<br/>平方根下方对数幂间隔，两组系数可选"]
+    PG292 --> K
+    SH291 --> K
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC,CWW,AMP,CUF,ALLF,EXR,USM,CLY,CDDV,CND,HBT,EBT,TBT,PCP,PCI,PCG,MDT,MDG,DLG,DLF,ART,SHP,QEG,RDR,TPG,IDV,RCP,MSP,SWI,SWV,SPA,PED,SHR,TSW,WIT,ERM,SMC260,RBG261,TPD262,INW263,DMX264,QMT265,MW266,SM267,SI268,HT269,RS270,TS272,MA273,SF275,RM276,PW278,DH278,ES281,SF283,PB284,WD287,BC288,SB289,SS290,SDM paper
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC,CWW,AMP,CUF,ALLF,EXR,USM,CLY,CDDV,CND,HBT,EBT,TBT,PCP,PCI,PCG,MDT,MDG,DLG,DLF,ART,SHP,QEG,RDR,TPG,IDV,RCP,MSP,SWI,SWV,SPA,PED,SHR,TSW,WIT,ERM,SMC260,RBG261,TPD262,INW263,DMX264,QMT265,MW266,SM267,SI268,HT269,RS270,TS272,MA273,SF275,RM276,PW278,DH278,ES281,SF283,PB284,WD287,BC288,SB289,SS290,SH291,PG292,SDM paper
     class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU,DLT,ARK,LNR,TPB,IDH pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26,X27,X28,X29,X30,X31,X32,X33,X34,X35,X36 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169,175,178,193,309,314,325,338,341,385,391,400,405,406 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
@@ -1232,3 +1236,9 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 [第 289 轮的移位平方](../notes/289-shift-bands.md)进一步将变化的右除数留在内和，减平均后各除数可独立选符号，小分母逐项消失。完整幂区间及原截断和可逐目标补回平均，右标记到 0.510 时例外指数降至 0.0825 加任意小量。剩余门槛来自完全碰撞，下一步检验固定列的部分因子能否移入内和。
 
 [第 290 轮的固定列分解](../notes/290-split-shift.md)在同一移位方法中加入第二个内因子。两种完整右权在补回全体平均后，除至多 $O(N^{37/600+\epsilon})$ 个例外，只剩 $qP^+(j)>(2N)^{0.510+1/24}$ 的中心项。此处不能删掉局部比较项。下一步检查移位的算术关系能否进一步控制双完整短除数的谱代价。
+
+[第 291 轮的稀疏频率对](../notes/291-short-bands.md)允许两枚标记跨过平方根。标记到 0.510 时，对每段至多 $N^{0.3088}$ 项的等差段，例外指数为 0.020 加任意小量。这里须保留每段的量词。
+
+### 2026-12-16 · 第 292 轮 · 任意移位的公因子一起平方
+
+[合计公因子](../notes/292-pool-gcd.md)把第 44 轮的等积计数用于任意非零移位，避免对碰撞先逐个公因子开方。两标记乘积低于 $N$ 一段对数幂倍数时可取任意固定的对数精度。由此在平方根下方只留对数幂间隔，标记和除数两组权可同时逐目标选定，仍有对数幂个例外。下一步在一个目标上比较两枚不同的短因子产生的移位。尚无逐个偶数下界。
