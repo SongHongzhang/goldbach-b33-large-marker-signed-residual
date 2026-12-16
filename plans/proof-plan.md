@@ -228,11 +228,18 @@ flowchart TD
     E --> BRW["窄段下方两份短除数同作内组<br/>碰撞保留变换衰减"]
     BRW --> BRG["逐个小素数选大素数区间<br/>H₁ 超过对数门槛的仅对数幂个整数"]
     BRG --> H
+    F --> ARC["原素数标记保留完整右除数<br/>第二块例外指数 0.1093 加任意小量"]
+    SPC --> ARC
+    ARC --> K
+    G --> ARP["第三块按小标记长度选内组<br/>例外估计只到 ρ 小于 64/103 − 1/16"]
+    SPC --> ARP
+    ARP --> ARU["第三块上端及各例外整数仍待证"]
+    ARU --> K
     classDef paper fill:#e7f1ff,stroke:#376492,color:#142f4d
     classDef pending fill:#fff1dc,stroke:#ad651c,color:#522f13
     classDef excluded fill:#fff0ef,stroke:#b33636,color:#782323
-    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG paper
-    class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG pending
+    class B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP paper
+    class H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26 excluded
     linkStyle 0,3,4,7,11,40,46,54,65,68,73,74,78,80,84,85,86,89,96,119,156,164,169,175,178,193 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
@@ -755,3 +762,7 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 ### 2026-12-16 · 第 216 轮 · 第一块的例外集
 
 回到[平方根下方的原标记](../notes/216-below-root.md)。在已能逐点处理的窄段下方，两份内除数的碰撞费用只损失对数幂，故可用实际的指数间距。每个小标记可独立选区间，第一块在任意固定对数精度下至多有对数幂个例外整数。此处仍缺例外整数上的下界。下一步对平方根上方的原标记重新核算任意移位的范围。
+
+### 2026-12-16 · 第 217 轮 · 平方根上方的原标记
+
+[分两次分离截点](../notes/217-above-root.md)，先在原除数上求密度，再对任意不同的移位合计。把一份右除数留在内组时，整个第二块在任意固定对数精度下的例外指数为 0.1093 加任意小量。内组取一时范围更宽，代价是例外指数增加 1/16。第三块的小标记上端及逐偶数下界均未解决。下一步考察上端的外变量与差值平均，避免将特殊例外集当作等差移位。
