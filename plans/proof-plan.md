@@ -535,7 +535,7 @@ flowchart TD
     M420 --> O360["待证 · 两个素数间的带符号相关<br/>检验按第一素数选方向或共同权的大正特征值"]
     O360 --> O359
     FO336 -.-> X65["〔65〕固定斜率只平移普通短区间<br/>单个字符使自由向量方差超支"]
-    FO336 -.-> X66["〔66〕两弧逐项保持三组原权<br/>近零段有超预算的项无法跨弧"]
+    FO336 -.-> X66["〔66〕两弧逐项保持三组原权<br/>近零段有超预算的项无法跨弧<br/>放开第一列权后，短平移表仍不足"]
     class M432,M424,M420,M408,M404,M400,M396,M381,M371,M367,M360,M358,M356,M355,M354,M353,M352,M351,M350,M349,M347,M346,M345,M343,M342,M341,M340,M339,M338,PG337,FS336,TL334,LS332,SL331,RS330,DS328,ST327,RT326,EX326,RL323,RS324,CL322,GR321,FK319,RC314,RS316,PR313,B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC,CWW,AMP,CUF,ALLF,EXR,USM,CLY,CDDV,CND,HBT,EBT,TBT,PCP,PCI,PCG,MDT,MDG,DLG,DLF,ART,SHP,QEG,RDR,TPG,IDV,RCP,MSP,SWI,SWV,SPA,PED,SHR,TSW,WIT,ERM,SMC260,RBG261,TPD262,INW263,DMX264,QMT265,MW266,SM267,SI268,HT269,RS270,TS272,MA273,SF275,RM276,PW278,DH278,ES281,SF283,PB284,WD287,BC288,SB289,SS290,SH291,PG292,AB293,SL294,RM295,LF296,SG297,UB298,MW299,MM301,RR303,MC306,CK307,SA308,DB309,SDM paper
     class O432,O424,O360,O359,O356,O355,O354,O353,O352,O351,O350,O349,O348,O346,O345,O344,O343,O342,O341,O340,O339,O338,PO337,FO336,IO335,TO334,LH332,SK331,OS330,DX328,OS327,PT326,SP324,HC322,ZR321,BN319,PF310,PA317,PE313,CE307,MD301,UT298,H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU,DLT,ARK,LNR,TPB,IDH pending
     class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26,X27,X28,X29,X30,X31,X32,X33,X34,X35,X36,X37,X38,X39,X40,X41,X42,X43,X44,X45,X46,X47,X48,X49,X50,X51,X52,X53,X54,X55,X56,X57,X58,X59,X60,X61,X62,X63,X64,X65,X66 excluded
@@ -608,7 +608,7 @@ flowchart TD
 
 〔65〕[固定斜率的短区间](../notes/546-quadratic-digits.md)。对自由相位向量取与斜率相同的加法字符，每次平移的补权和模长均接近模数，超过所需方差。只限制用普通短区间和任意向量二矩的方案。原分离权没有被排除。
 
-〔66〕[两弧的原权下标](../notes/552-rigid-pairs.md)。中心满盒八个小素数互异时，三组权的单项式将相位差确定到至多一个正负号，不能跨弧。近零段这批项的绝对质量已超过预算。只排除逐项恒等保权后对余项直接取模。
+〔66〕[两弧的原权下标](../notes/552-rigid-pairs.md)。中心满盒八个小素数互异时，三组权的单项式将相位差确定到至多一个正负号，不能跨弧。近零段这批项的绝对质量已超过预算。[第一列可变的平移](../notes/553-shift-count.md)表明即使放开第一列权，逐行指定至多 B 的 4.7 次方个非零平移及反射也覆盖不足。只排除这些逐项配对后对余项直接取模。
 
 〔60〕[无窗口约数支集上的加性频率绝对和](../notes/436-window-resonance.md)。两枚窗口素数的乘积给出支集上恒为一的拉马努金和。在真实的小模数权和指定移位下，即使保留大素数处二阶和的实际模长，逐频率取绝对值也超过预算固定幂次。[大于三条边的单素数](../notes/439-outer-prime.md)使该下界也适用于未切窗口的三因子权，以及无窗口约数部分扣去整组窗口投影后的余项。[实频率平移](../notes/444-beyond-band.md)表明，即使投影涵盖九倍总长度平方根以内的所有分母和既约分子，只用原固定包络仍有同一损失。[连续窗外的下界](../notes/446-arc-remainder.md)对共同尺度的多数偶数及多数小素数仍有 0.16 的正指数。均限于指定非负权和中心尺度，没有对带符号原和给出下界。
 
@@ -1877,6 +1877,6 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 
 [第 551 轮](../notes/551-two-arcs.md)从换核前的完整平方出发。对同一素数的所有行共用一次调制，保留小模数因子，因而仍能吸收同频率项。剩余矩形只须估计相位差接近零或半圈的部分，保留两段相反的符号和段内字符。逐项保权受限，见〔66〕。
 
-### 2026-12-17 · 第 552 轮 · 排除逐项恒等保权
+### 2026-12-17 · 第 552 至 553 轮 · 逐项配对的限制
 
-[第 552 轮](../notes/552-rigid-pairs.md)证明三组权同时不变时，两行与两频率的自由度不足，见〔66〕。下一步放开第一列权，估计非零移位在两个倒数差之间的重数。
+[第 552 轮](../notes/552-rigid-pairs.md)证明三组权同时不变时，两行与两频率的自由度不足，见〔66〕。[第 553 轮](../notes/553-shift-count.md)放开第一列权，用倒数和与差的二矩排除短平移表。下一步回到非零进位，检查由所有行共用的权组成的矩阵。
