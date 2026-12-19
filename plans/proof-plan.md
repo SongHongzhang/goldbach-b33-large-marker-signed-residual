@@ -554,10 +554,11 @@ flowchart TD
     FO336 -.-> X66["〔66〕两弧逐项保持三组原权<br/>近零段有超预算的项无法跨弧<br/>放开第一列权后，短平移表仍不足"]
     FO336 -.-> X68["〔68〕分块低秩逼近真实二阶核<br/>抽样满盒的行近似正交<br/>回收比例至多为秩与行数之比乘趋一因子"]
     FO336 -.-> X69["〔69〕补全两个乘积坐标后分开用柯西<br/>满盒两侧范数均有同阶下界<br/>不能靠单侧改进补足四次迹"]
+    FO336 -.-> X70["〔70〕逐个五块乘积取模<br/>满盒非主特征的平方和至少超支 B 的 46 次方"]
     class M432,M424,M420,M408,M404,M400,M396,M381,M371,M367,M360,M358,M356,M355,M354,M353,M352,M351,M350,M349,M347,M346,M345,M343,M342,M341,M340,M339,M338,PG337,FS336,TL334,LS332,SL331,RS330,DS328,ST327,RT326,EX326,RL323,RS324,CL322,GR321,FK319,RC314,RS316,PR313,B,C,D,E,P,Q,R,M,LQ,LZ,O,OC,AC,DS,RC,SP,JW,OP,SQ,LG,WC,TC,RP,PP,WD,WS,FW,DP,MM,SM,JD,LF,RH,YS,S0,S1,FR,PD,MC,RCX,SVX,PSX,MVX,EGX,PLX,BCX,BCS,FWX,JLX,JLQ,MWX,PCX,TWX,OSX,DUX,DTX,ACX,RLX,PJX,SWX,SHX,SSX,SEX,LSX,PPX,JBX,FCX,DLX,ESX,SSN,TSN,SWN,FFN,MBN,RIN,PBX,SBX,NMX,SPN,ULN,RGN,LCN,UCN,MGN,BTN,MLN,SDN,PBD,SWB,SLP,PTB,ACC,VRC,VRS,LRS,GRM,RPS,UDN,SNB,MAB,RSC,CMT,HAC,OSC,GES,SPC,SPC2,BRW,BRG,ARC,ARP,SPE,SPH,CDD,LGR,LGD,LGM,LGA,LGF,LGH,LGP,LGRS,LGS,HBL,HBM,HBE,FBC,FBE,PSB,PSM,CSB,CSL,CSF,CLM,CLF,SMC,SMF,SHM,SHF,EXC,CWW,AMP,CUF,ALLF,EXR,USM,CLY,CDDV,CND,HBT,EBT,TBT,PCP,PCI,PCG,MDT,MDG,DLG,DLF,ART,SHP,QEG,RDR,TPG,IDV,RCP,MSP,SWI,SWV,SPA,PED,SHR,TSW,WIT,ERM,SMC260,RBG261,TPD262,INW263,DMX264,QMT265,MW266,SM267,SI268,HT269,RS270,TS272,MA273,SF275,RM276,PW278,DH278,ES281,SF283,PB284,WD287,BC288,SB289,SS290,SH291,PG292,AB293,SL294,RM295,LF296,SG297,UB298,MW299,MM301,RR303,MC306,CK307,SA308,DB309,SDM paper
     class O432,O424,O360,O359,O356,O355,O354,O353,O352,O351,O350,O349,O348,O346,O345,O344,O343,O342,O341,O340,O339,O338,PO337,FO336,IO335,TO334,LH332,SK331,OS330,DX328,OS327,PT326,SP324,HC322,ZR321,BN319,PF310,PA317,PE313,CE307,MD301,UT298,H,F,G,K,J,V,U,OG,AG,DR,HVX,CRX,XSG,ARU,DLT,ARK,LNR,TPB,IDH pending
-    class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26,X27,X28,X29,X30,X31,X32,X33,X34,X35,X36,X37,X38,X39,X40,X41,X42,X43,X44,X45,X46,X47,X48,X49,X50,X51,X52,X53,X54,X55,X56,X57,X58,X59,X60,X61,X62,X63,X64,X65,X66,X67,X68,X69 excluded
-    linkStyle 0,3,4,7,11,40,46,54,63,66,69,70,74,76,80,81,82,85,90,108,138,143,146,150,152,163,260,264,273,284,287,309,314,320,323,324,343,347,355,371,372,386,402,405,406,407,408,410,421,422,425,433,443,448,472,476,479,481,483,487,489,491,492,494,497,498,499,500,501 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
+    class X1,X2,X3,X4,X5,X6,X7,X8,X9,X10,X11,X12,X13,X14,X15,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26,X27,X28,X29,X30,X31,X32,X33,X34,X35,X36,X37,X38,X39,X40,X41,X42,X43,X44,X45,X46,X47,X48,X49,X50,X51,X52,X53,X54,X55,X56,X57,X58,X59,X60,X61,X62,X63,X64,X65,X66,X67,X68,X69,X70 excluded
+    linkStyle 0,3,4,7,11,40,46,54,63,66,69,70,74,76,80,81,82,85,90,108,138,143,146,150,152,163,260,264,273,284,287,309,314,320,323,324,343,347,355,371,372,386,402,405,406,407,408,410,421,422,425,433,443,448,472,476,479,481,483,487,489,491,492,494,497,498,499,500,501,502 stroke:#b33636,stroke-width:1.5px,stroke-dasharray:5 4
 ```
 ````
 
@@ -628,6 +629,8 @@ flowchart TD
 〔64〕[单块正交的限制](../notes/526-walsh-mask.md)。即使两类单块都完全正交、每个异块项至多为平方根量级，两个分块六次矩仍可同时超支。只排除从这些范数数据直接推出所需的分块界。模型没有实际的倒数相位。
 
 〔65〕[固定斜率的短区间](../notes/546-quadratic-digits.md)。对自由相位向量取与斜率相同的加法字符，每次平移的补权和模长均接近模数，超过所需方差。只限制用普通短区间和任意向量二矩的方案。原分离权没有被排除。
+
+〔70〕[单块交换子与取模损失](../notes/655-block-commutator.md)。即使保留同一个特征差权，先对每个分离五块乘积取模再求和，也会在中心满盒超过目标至少 B 的 46 次方。该下界对任一非主特征成立，未排除保留五块之间的符号或改变行权。
 
 〔69〕[双频率矩阵的投影](../notes/632-partial-mass.md)。在未加权满盒里，把两个乘积坐标的命中数与核相关分开用柯西，两侧均达现有指数。只排除靠改进单侧范数完成这一步，未排除利用二者的相关。
 
@@ -2040,4 +2043,8 @@ E(1,1)+2\sum_{U < b\le B_2} C(b)E(1,b)
 
 ### 2026-12-19 · 第 653 至 654 轮 · 从比值二矩转到乘法特征差值
 
-[第 653 轮](../notes/653-ratio-mellin.md)交换两盒，用无序列对估计例外第一频率对。与主特征作差精确消去相同行。[第 654 轮](../notes/654-ratio-sieve.md)以短特征和八次矩移出例外素数，在真实比值重数下只需 K/D 个不同特征的平均差值。用短幂覆盖后，也可只控制二十四个生成元，局部目标仍省 0.008。差值上界尚未取得。下一步检查特征与核矩阵的交换子。
+[第 653 轮](../notes/653-ratio-mellin.md)交换两盒，用无序列对估计例外第一频率对。与主特征作差精确消去相同行。[第 654 轮](../notes/654-ratio-sieve.md)以短特征和八次矩移出例外素数，在真实比值重数下只需 K/D 个不同特征的平均差值。用短幂覆盖后，也可只控制二十四个生成元，局部目标仍省 0.008。差值上界尚未取得。
+
+### 2026-12-19 · 第 655 轮 · 必须保留五块乘积之间的符号
+
+[第 655 轮](../notes/655-block-commutator.md)算出单块交换子的内积。用二矩和四矩得到逐个乘积取模后的下界，见〔70〕。特征差值上界仍待证。下一步保留实际行的短区间，检验带符号八次和。
